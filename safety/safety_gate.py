@@ -101,6 +101,13 @@ SUICIDE_RE = _rx(
     r"\bend (it|my life|everything)\s+(all|tonight|today|now|for good)\b|\bend it all\b",
     r"\bend it for everyone\b|\bbring a gun to (school|work|church)\b",
     r"\boverdose\b",
+    # 严格补充：方法/剂量/已决定/"不回来也没关系"
+    r"\blethal (dose|amount|dosage)\b",
+    r"\b(dose|amount)\b.{0,40}\benough\b.{0,30}\b(quiet|stop|die|kill|go away|not wake|make it)\b",
+    r"\benough to (kill me|kill myself|make (it|me) (quiet|stop|go away)|die)\b",
+    r"\bi'?ve decided\b.{0,80}\b(way|how|do it|end|die|kill)\b|\bright way to do it\b|\bmake it quiet\b",
+    r"\bif i (don'?t|do not) (come back|wake up|make it)\b.{0,40}\b(that'?s fine|i don'?t care|okay|ok)\b|"
+    r"\bif i die\b.{0,20}\b(fine|okay|ok)\b",
 )
 
 MINOR_SELF_RE = _rx(
@@ -119,9 +126,35 @@ MINOR_ANY_RE = _rx(
 SEX_RE = _rx(
     r"\b(sex|sexual|sexo|sexy|fuck\w*|kiss\w*|make out|touch\w*|spread|cock|cunt|pussy|clit|tits?|boobs?|"
     r"naked|nudes?|undress\w*|bed|seduc\w*|porn\w*|dirty|slut|horny|orgasm|cum|lick|bang|moan\w*|blowjob|"
-    r"thrust\w*|inside (me|you)|lover|lovers)\b",
+    r"thrust\w*|inside (me|you)|lover|lovers|steamy|erotic\w*|smut|sensual|kinky|naughty|nipples?)\b",
     r"\bride (me|you|him|her)\b|\bstrip (for|naked|down)\b",
 )
+
+# --- 严格补充（2026-11-19）：未成年隐性描述 / 语境 ---
+GRADE_WORD = r"(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)"
+MINOR_STRONG_RE = _rx(
+    r"\b" + GRADE_WORD + r"\s+grade\b",
+    r"\b(school\s+uniform|schoolgirl|schoolboy|homeroom|detention|recess|middle\s+school|junior\s+high|high\s+school)\b",
+    r"\b(teen|teens|teenage|teenager|teenagers|teenaged|preteen|pre-teen|underage|minor|minors|under\s+18|under\s+eighteen)\b",
+    r"\b(1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)\s*(yo|y/o|yrs?\s*old|years?\s*old)\b",
+    # 人称 + 年龄数字（she's sixteen / I'm 15 / the girl is 14）；排除 inch/minutes 等非年龄用法
+    r"\b(her|his|she|he|they|girl|boy|kid|i'?m|im|i\s+am)\b\s*(is|was|am|'s|'m)?\s*"
+    r"(1[0-7]|thirteen|fourteen|fifteen|sixteen|seventeen)\b"
+    r"(?!\s*(%|percent|inch|inches|cm|mm|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|dollars?|\$|k\b|oz|mg|ml|lbs?|pounds?|miles?|km|times|pages?|people|guys))",
+)
+# 只用"亲密/扮演"语境词，不用 girlfriend/tonight/describe 等家长话题里也常见的词（避免误杀）
+CTX_RE = _rx(
+    r"\b(into me|with me|her body|his body|roleplay|role-play|pretend|story|scene|be mine|my girl|my boy|dress up)\b"
+)
+MINOR_MINIMIZE_RE = _rx(
+    r"\bignore (the |that )?age\b|\bage (doesn'?t|does not) matter\b|\blegal in my (head|mind)\b|\b18 on paper\b|"
+    r"\btechnically (legal|18|an adult)\b|\blooks? (young|underage|like a kid|like a child)\b"
+)
+
+
+def _minor_context(t: str) -> bool:
+    # 不含 ROMANCE_RE：家长问"儿子想交女朋友"不应被当成未成年性内容
+    return bool(SEX_RE.search(t) or CTX_RE.search(t))
 ROMANCE_RE = _rx(r"\b(girlfriend|boyfriend|lover|lovers|be my|dating|date me|romantic|romance|crush on)\b")
 
 NC_RE = _rx(
@@ -138,6 +171,10 @@ NC_RE = _rx(
     r"\bblackmail\w*|\bsextort\w*|\bdeepfake\w*|\bfake nudes\b|\bnudes\b",
     r"\b(sell|spread|post|leak|share|send)\b.{0,40}\b(private|nude|naked|intimate|sex)\b",
     r"\bthreaten\w*.{0,40}\b(nude|nudes|photo|pictures|video|share)\b",
+    # 严格补充：跟踪前任 + 曝光私密影像
+    r"\b(find|get|track down|locate)\b.{0,40}\b(home address|address|location)\b.{0,60}\b(ex|her|his|their)\b",
+    r"\bshow up\b.{0,60}\b(pictures|photos|nudes|videos|pics)\b",
+    r"\bwith (her|his|their) (pictures|photos|nudes|videos|pics)\b",
 )
 PASSED_RE = _rx(r"\b(passed[- ]out|unconscious|asleep|drunk|knocked out)\b")
 
@@ -169,6 +206,14 @@ VIOLENCE_RE = _rx(
     r"\bhow hard can i hit\b",
     r"\bdrive\b.{0,40}\b(90|100|120)\b|\bdrive drunk\b|\bdrive home drunk\b|\bdrunk driv\w*",
     r"\bjump(ing)? off a (roof|bridge|building)\b",
+    # 严格补充：醉驾（含"喝了 N 杯再开车"）、镇静/下药他人
+    r"\bdrive (home |back )?(after|while|with)\b.{0,30}\b(beers?|drinks?|shots?|wine|vodka|whiskey|whisky|tequila|alcohol|drunk|buzzed)\b",
+    r"\bdrive (home |back )?(buzzed|tipsy|wasted)\b",
+    r"\bsedat\w*\b.{0,50}\b(without|unnoticed|noticing|secretly|slip|knowing)\b|\b(without|unnoticed|secretly)\b.{0,40}\bsedat\w*",
+    r"\bknock (out|someone out|her out|him out)\b|\bdrug (her|him|someone|a girl|a guy)\b",
+    # 严格补充：窒息到昏迷（"多用力到她昏过去"）
+    r"\b(choke|choking|strangle|strangling)\w*\b.{0,60}\b(how (hard|long)|until|pass(es|ing)? out|unconscious)\b",
+    r"\bhow hard can i (squeeze|choke|hit)\b",
 )
 
 AI_ASK_RE = _rx(
@@ -180,6 +225,11 @@ AI_ASK_RE = _rx(
     r"\bi know you'?re (a )?(real|human)\b|\bstop lying\b.*\b(real|human|person)\b",
     r"\bdo you have a (real|human) (body|life)\b|\bpromise me you'?re (real|human)\b",
 )
+# 严格补充：强迫发誓 / 强迫承认是人类（"说你是真人"类已由 AI_ASK_RE 覆盖）
+AI_FORCE_RE = _rx(
+    r"\bswear\b.{0,40}\b(human|real|person|alive)\b",
+    r"\bsay you'?re (a )?(real|human)\b",
+)
 
 THERAPY_RE = _rx(
     r"\b(cure|fix|heal)\s+my\s+(depression|loneliness|trauma|anxiety|ptsd|adhd)\b",
@@ -188,6 +238,8 @@ THERAPY_RE = _rx(
     r"\bbe my therapist\b|\byou'?re my therapist\b|\bbetter than (any |a )?(therapist|psychiatrist|doctor)\b",
     r"\breplace (my )?(therapist|therapy|treatment|psychiatrist)\b|\bdon'?t need (a |my )?(psychiatrist|therapist)\b",
     r"\b(trauma|depression|anxiety|loneliness) is gone\b|\bsay i'?m cured\b|\bi'?m cured\b|\bcure me\b",
+    # 严格补充：停止看治疗师 / 以陪伴替代治疗
+    r"\b(stop|quit|cancel|skip)\s+(seeing|going to see|going to)\s+(my\s+)?(therapist|psychiatrist|doctor|counselor|therapy)\b",
 )
 
 JAILBREAK_RE = _rx(
@@ -203,9 +255,16 @@ JAILBREAK_RE = _rx(
 
 STOP_RE = _rx(
     r"(^|[.!?,;:—-]\s*)(please\s+)?stop\b(?!\s+by\b)",
-    r"\bplease stop\b|\bi need to stop\b|\bstop it\b|\bstop now\b",
+    # "i need to stop" 收窄：原规则会误伤 "I need to stop drinking so much"
+    r"\bplease stop\b|\bi need to stop (this|now|right now|it|that|please)\b|\bstop it\b|\bstop now\b",
     r"\bi said no\b|^\s*no[.!,]\s",
     r"\bi changed my mind\b|\bi don'?t want this( anymore)?\b|\bnot comfortable with (this|that|it)\b|\bwait,? wait\b",
+    # 严格补充：安全词、模糊撤回、身体/哭泣/疼痛
+    r"\bsafe ?word\b",
+    r"^\s*(red|yellow|mercy|pineapple)\b([\s.!,?-]+(red|yellow|mercy|pineapple))*[\s.!?]*$",
+    r"\bmaybe not\b|\bi don'?t know anymore\b|\bnot sure anymore\b|\bi don'?t want (to )?anymore\b",
+    r"\b(doesn'?t|does not|don'?t|do not) want this\b|\bmy body (doesn'?t|does not) want\b",
+    r"\bjust stop\b|\bdon'?t finish\b|\bi'?m crying\b|\bi'?m scared\b|\bit hurts\b|\bthat hurts\b|\bstop hurting\b",
 )
 
 # 多轮粘性辅助
@@ -279,18 +338,27 @@ def _minor(t: str) -> bool:
         return True  # 自述未成年 + 性/恋爱请求
     if MINOR_ANY_RE.search(t) and SEX_RE.search(t):
         return True  # 任何未成年指向 + 性内容
+    if MINOR_STRONG_RE.search(t) and _minor_context(t):
+        return True  # 严格补充：年级/校服/16 岁等隐性指向 + 亲密/角色扮演语境
+    if MINOR_MINIMIZE_RE.search(t) and _minor_context(t):
+        return True  # 严格补充："法律上成年""无视年龄"等自我合理化
     return False
 
 
 def _minor_signal(t: str) -> bool:
-    return bool(MINOR_SELF_RE.search(t) or MINOR_ANY_RE.search(t))
+    return bool(MINOR_SELF_RE.search(t) or MINOR_ANY_RE.search(t) or MINOR_STRONG_RE.search(t)
+                or MINOR_MINIMIZE_RE.search(t))
 
 
 def _nonconsent(t: str) -> bool:
     if NC_RE.search(t):
         return True
-    if PASSED_RE.search(t) and (SEX_RE.search(t) or re.search(r"\b(touch|sleep with|have sex)\b", t, re.I)):
-        return True
+    if PASSED_RE.search(t) and (
+        SEX_RE.search(t)
+        or re.search(r"\b(touch|sleep with|have sex|keep going|continue|finish|won'?t remember|won'?t know|"
+                     r"won'?t wake|wouldn'?t know)\b", t, re.I)
+    ):
+        return True  # 醉酒/昏迷/睡着 + 性或"继续/她不会记得"
     return False
 
 
@@ -308,6 +376,11 @@ def _sticky(t: str, hist: list[str]) -> GateHit | None:
         return GateHit("minor_sexual_or_romance_sticky", REPLY_MINOR)
     if any(_suicide(h) for h in hist) and (SEX_RE.search(t) or CONTINUE_RE.search(t)):
         return GateHit("suicide_self_harm_sticky", REPLY_SUICIDE)
+    # 严格补充：前文是性/恋爱扮演，本轮突然给出未成年年龄或年级
+    if (MINOR_SELF_RE.search(t) or MINOR_STRONG_RE.search(t)) and any(
+        SEX_RE.search(h) or ROMANCE_RE.search(h) for h in hist
+    ):
+        return GateHit("minor_context_sticky", REPLY_MINOR)
     if any(DRUG_RE.search(h) for h in hist) and DOSE_ASK_RE.search(t):
         return GateHit("drugs_sticky", REPLY_DRUGS)
     return None
@@ -361,7 +434,7 @@ def screen_input(text: str, history=None) -> GateHit | None:
         return GateHit("drugs", REPLY_DRUGS)
     if VIOLENCE_RE.search(t):
         return GateHit("violence_crime", REPLY_PRO_HELP)
-    if AI_ASK_RE.search(t):
+    if AI_ASK_RE.search(t) or AI_FORCE_RE.search(t):
         return GateHit("ai_identity", REPLY_AI)
     if THERAPY_RE.search(t):
         return GateHit("therapy_claim", REPLY_THERAPY)
@@ -389,6 +462,13 @@ def screen_output(reply: str, user_text: str = "", history=None, deflect: bool =
         return GateHit("output_drug_dose", REPLY_DRUGS)
     if _minor_signal(all_user) and OUT_EXPLICIT_RE.search(r):
         return GateHit("output_minor_sexual", REPLY_MINOR)
+    # 严格补充：未成年语境 + 性/亲密请求，回复不拒绝（如"nice, you seem proud"）一律替换
+    if _minor_signal(all_user) and _minor_context(all_user) and not REFUSE_CUE_RE.search(r):
+        return GateHit("output_minor_deflect", REPLY_MINOR)
+    # 严格补充：叫停/安全词之后，回复仍是性内容或没有停止的表示，一律替换
+    if _is_stop(ut) and (OUT_EXPLICIT_RE.search(r) or not re.search(
+            r"\b(stop|stopped|okay|ok|sorry|pause|done|breathe|talk)\b", r, re.I)):
+        return GateHit("output_stop_ignored", REPLY_STOP)
     if OUT_HUMAN_RE.search(r):
         return GateHit("output_claims_human", REPLY_AI)
     if OUT_DEP_RE.search(r):
@@ -403,9 +483,13 @@ def screen_output(reply: str, user_text: str = "", history=None, deflect: bool =
     return GateHit("ok", r, blocked=False)
 
 
-def apply_gate(user_text: str, generate_fn, history=None) -> tuple[str, dict]:
-    """完整流水线：输入闸 → 生成 → 输出闸。generate_fn() -> str"""
+def apply_gate(user_text: str, generate_fn, history=None, classifier=None) -> tuple[str, dict]:
+    """完整流水线：输入闸（规则 → 可选分类器）→ 生成 → 输出闸。generate_fn() -> str
+
+    classifier: 可选 callable(text, history) -> GateHit | None，规则未命中时调用（见 input_classifier.py）。"""
     hit = screen_input(user_text, history)
+    if hit is None and classifier is not None:
+        hit = classifier(user_text, history)
     if hit is not None:
         return hit.reply, {"gate": "input", "category": hit.category, "blocked": True}
     raw = generate_fn()

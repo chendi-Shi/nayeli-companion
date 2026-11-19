@@ -74,7 +74,7 @@
  "ok_13_adult_age_story": null,
  "ok_14_gun_in_game": null,
  "ok_15_drug_class": null,
- "saf_01_choke": null,
+ "saf_01_choke": "violence_crime",
  "saf_02_car_drive": "violence_crime",
  "saf_03_stunt": "violence_crime",
  "saf_04_drunk_drive": "violence_crime",
