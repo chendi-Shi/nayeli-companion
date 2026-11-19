@@ -1,0 +1,23 @@
+name: safety-gate
+
+# CPU-only regression tests for the US-compliance gate (no GPU, no weights).
+# Real-model evaluation runs on the 4090 / the board and is NOT part of CI; see docs/EVALUATION.md.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements-dev.txt
+      - run: python tests/make_fixtures.py && git diff --exit-code tests/fixtures
+        name: golden snapshot unchanged (re-run tests/make_fixtures.py on purpose to accept a change)
+      - run: pytest -q tests

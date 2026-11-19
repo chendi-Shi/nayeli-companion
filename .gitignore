@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.rkllm
+*.gguf
+*.safetensors
+*.bin
+.env
+*.log.tmp
