@@ -8,3 +8,6 @@ __pycache__/
 *.bin
 .env
 *.log.tmp
+
+# local downloaded third-party models (not committed)
+.models/
