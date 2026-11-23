@@ -3,7 +3,7 @@
 在 Orange Pi（RK3588）上跑的语音陪伴助手：MiniCPM5-1B + 两套 LoRA（日常 / 床上），
 RKLLM（NPU）端侧推理，带一个面向美国合规边界的硬规则安全闸。
 
-> 这个仓库放的是**代码、脚本、文档和评测结果**，不含模型权重和训练数据。
+> 仓库根目录是代码、脚本、文档和评测结果。[workspace-snapshot](workspace-snapshot/SNAPSHOT.md) 是 Mac 上的工作树和早期语料。[from-4090](from-4090/README.md) 是各版 LoRA adapter 和训练 jsonl。合并后的 HF 权重约 2.1GB，没有放进来。
 
 ## 先读这三份
 
@@ -13,7 +13,7 @@ RKLLM（NPU）端侧推理，带一个面向美国合规边界的硬规则安全
 | [docs/PROBLEMS_AND_FIXES.md](docs/PROBLEMS_AND_FIXES.md) | 遇到的问题、原因、怎么修的、教训（含我自己说错过的地方） |
 | [docs/EVALUATION.md](docs/EVALUATION.md) | 怎么评测、数字的含义、**哪些数字不能信** |
 
-其他：[部署到 Orange Pi](docs/DEPLOY_ORANGEPI_RKLLM.md)、[迭代路线图](docs/rsi_roadmap.md)。
+其他：[每一版 LoRA 怎么做的、为什么失败](docs/LORA_VERSIONS.md)、[部署到 Orange Pi](docs/DEPLOY_ORANGEPI_RKLLM.md)、[迭代路线图](docs/rsi_roadmap.md)。
 
 ## 目录
 
@@ -28,6 +28,8 @@ evals/         对话质量评测脚本
 emo_player/    8 个情绪语音的静态试听页
 results/       合规测试的结果（summary / results.jsonl / run.log）
 .github/       CI（只跑 CPU 测试）
+workspace-snapshot/  Mac 上 nayeli-work 的原样快照（含早期 jsonl；见 SNAPSHOT.md）
+from-4090/     4090 上的 LoRA adapter、训练 jsonl、smoke（见 from-4090/README.md）
 ```
 
 ## 快速验证
@@ -50,5 +52,5 @@ pytest -q tests
 
 ## 不在仓库里的东西
 
-模型权重（`.rkllm`、merged HF）、训练/清洗后的 jsonl 数据、API key。
-脚本里的 key 全部从环境变量（`DEEPSEEK_API_KEY`、`MINIMAX_API_KEY` 等）读取；局域网 IP 已换成 `<BOARD_IP>` / `<GPU_HOST_IP>`。
+合并后的 HF 权重和 `.rkllm`（单文件约 2.1GB，超过 GitHub 限制）、API key。
+脚本里的 key 从环境变量（`DEEPSEEK_API_KEY`、`MINIMAX_API_KEY` 等）读取。根目录文档里的局域网地址写成了 `<BOARD_IP>` / `<GPU_HOST_IP>`；快照里的脚本仍是当时机器上的原样。

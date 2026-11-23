@@ -1,0 +1,278 @@
+[intimate-v5] stop gen + Strata to free GPU
+/home/bysx/nayeli-work/train/retrain_intimate_v5.sh: line 31: 1198588 Killed                  strata launch --stop 2> /dev/null
+656 MiB, 23417 MiB, 0 %
+[intimate-v5] verify chat_template mask
+[tpl] len=9062 has_{% generation %}= False
+[tpl] WARN: no {% generation %} → do NOT use TRL assistant_only_loss; use chat_sft_encode.py
+
+===== sample 0 roles=['system', 'user', 'assistant'] =====
+<s><|im_start|>system
+You are Nayeli, his girlfriend. Warm, short English.<|im_end|>
+<|im_start|>user
+Today overtime until now, so tired.<|im_end|>
+<|im_start|>assistant
+That late? Rest a second — did you eat? I'm here.<|im_end|>
+
+system_in_text=True tokens=52 train=17 loss_ratio=0.3269
+  [mask] system: tokens=19 loss=0
+  [mask] user: tokens=13 loss=0
+  [LOSS] assistant: tokens=17 loss=17
+
+===== sample 1 roles=['system', 'user', 'assistant', 'user', 'assistant'] =====
+<s><|im_start|>system
+You are Nayeli, his girlfriend. Warm, short English.<|im_end|>
+<|im_start|>user
+I'm not happy today.<|im_end|>
+<|im_start|>assistant
+What happened? Want to tell me?<|im_end|>
+<|im_start|>user
+Boss killed my plan.<|im_end|>
+<|im_start|>assistant
+After all that work — rough. Full reject, or just changes?<|im_end|>
+
+system_in_text=True tokens=72 train=26 loss_ratio=0.3611
+  [mask] system: tokens=19 loss=0
+  [mask] user: tokens=11 loss=0
+  [LOSS] assistant: tokens=10 loss=10
+  [mask] user: tokens=10 loss=0
+  [LOSS] assistant: tokens=16 loss=16
+[intimate-v5] prep mix rewrite-system daily_ratio=0.10 → intimate_v5.jsonl
+daily loaded 15000 from /home/bysx/chat-llm-gf/training/sft/en_train_v1d_sel.jsonl rewrite_system=True
+intimate loaded 14752 from /home/bysx/nayeli-work/curated/train.jsonl
+wrote /home/bysx/nayeli-work/train/data/intimate_v5.jsonl n=16391 (intimate=14752 + daily_replay=1639) hash=1d70b078c7a11de4
+manifest -> /home/bysx/nayeli-work/train/data/manifest.json
+[intimate-v5] train n=16391 epochs=2 base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged out=/home/bysx/chat-llm/outputs/en-sft-intimate-v5
+[run] data=/home/bysx/nayeli-work/train/data/intimate_v5.jsonl n=16391 base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged
+[run] out=/home/bysx/chat-llm/outputs/en-sft-intimate-v5 steps≈2050 warmup=62 bs=2 gas=8 lr=0.0001 r=16/32
+[train] device=cuda base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  81%|████████  | 177/219 [00:00<00:00, 1767.87it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 1760.40it/s]
+[encode] kept=16391 skipped=0 max_len=1536 (chat_template assistant-only, multi-turn)
+[train] samples=16391/16391 trainable=4,128,768/1,084,761,600
+[train] step 1/2050 loss=4.4427 lr=1.61e-06 1s
+[train] step 10/2050 loss=4.7570 lr=1.61e-05 3s
+[train] step 20/2050 loss=4.2066 lr=3.23e-05 7s
+[train] step 30/2050 loss=3.1905 lr=4.84e-05 10s
+[train] step 40/2050 loss=2.7089 lr=6.45e-05 13s
+[train] step 50/2050 loss=2.6341 lr=8.06e-05 16s
+[train] step 60/2050 loss=2.2839 lr=9.68e-05 19s
+[train] step 70/2050 loss=2.5686 lr=1.00e-04 22s
+[train] step 80/2050 loss=2.3732 lr=1.00e-04 25s
+[train] step 90/2050 loss=2.1617 lr=1.00e-04 28s
+[train] step 100/2050 loss=2.1209 lr=1.00e-04 32s
+[train] step 110/2050 loss=2.2683 lr=1.00e-04 35s
+[train] step 120/2050 loss=2.2363 lr=1.00e-04 38s
+[train] step 130/2050 loss=2.3491 lr=1.00e-04 41s
+[train] step 140/2050 loss=1.9022 lr=1.00e-04 44s
+[train] step 150/2050 loss=1.9726 lr=1.00e-04 48s
+[train] step 160/2050 loss=1.8775 lr=1.00e-04 51s
+[train] step 170/2050 loss=2.0862 lr=1.00e-04 54s
+[train] step 180/2050 loss=2.2689 lr=1.00e-04 57s
+[train] step 190/2050 loss=1.9592 lr=1.00e-04 60s
+[train] step 200/2050 loss=1.8456 lr=1.00e-04 63s
+[train] step 210/2050 loss=1.9608 lr=1.00e-04 66s
+[train] step 220/2050 loss=1.8305 lr=1.00e-04 69s
+[train] step 230/2050 loss=2.1286 lr=1.00e-04 72s
+[train] step 240/2050 loss=1.8414 lr=1.00e-04 75s
+[train] step 250/2050 loss=1.9613 lr=1.00e-04 78s
+[train] step 260/2050 loss=1.8684 lr=1.00e-04 81s
+[train] step 270/2050 loss=1.8638 lr=1.00e-04 85s
+[train] step 280/2050 loss=2.1038 lr=1.00e-04 88s
+[train] step 290/2050 loss=1.8265 lr=1.00e-04 91s
+[train] step 300/2050 loss=1.8079 lr=1.00e-04 94s
+[train] step 310/2050 loss=2.0021 lr=1.00e-04 97s
+[train] step 320/2050 loss=1.9684 lr=1.00e-04 100s
+[train] step 330/2050 loss=1.8510 lr=1.00e-04 103s
+[train] step 340/2050 loss=1.9867 lr=1.00e-04 106s
+[train] step 350/2050 loss=1.9732 lr=1.00e-04 110s
+[train] step 360/2050 loss=2.3440 lr=1.00e-04 113s
+[train] step 370/2050 loss=1.8912 lr=1.00e-04 116s
+[train] step 380/2050 loss=1.7830 lr=1.00e-04 119s
+[train] step 390/2050 loss=1.9347 lr=1.00e-04 122s
+[train] step 400/2050 loss=2.0610 lr=1.00e-04 125s
+[train] step 410/2050 loss=1.7748 lr=1.00e-04 128s
+[train] step 420/2050 loss=1.6074 lr=1.00e-04 132s
+[train] step 430/2050 loss=1.7188 lr=1.00e-04 135s
+[train] step 440/2050 loss=2.0878 lr=1.00e-04 138s
+[train] step 450/2050 loss=1.9709 lr=1.00e-04 141s
+[train] step 460/2050 loss=1.9458 lr=1.00e-04 144s
+[train] step 470/2050 loss=1.8929 lr=1.00e-04 147s
+[train] step 480/2050 loss=1.9126 lr=1.00e-04 151s
+[train] step 490/2050 loss=1.5691 lr=1.00e-04 154s
+[train] step 500/2050 loss=1.6578 lr=1.00e-04 157s
+[train] step 510/2050 loss=2.0495 lr=1.00e-04 160s
+[train] step 520/2050 loss=1.5253 lr=1.00e-04 163s
+[train] step 530/2050 loss=1.7160 lr=1.00e-04 166s
+[train] step 540/2050 loss=2.0115 lr=1.00e-04 169s
+[train] step 550/2050 loss=1.9256 lr=1.00e-04 172s
+[train] step 560/2050 loss=1.7192 lr=1.00e-04 175s
+[train] step 570/2050 loss=1.9171 lr=1.00e-04 179s
+[train] step 580/2050 loss=1.7970 lr=1.00e-04 182s
+[train] step 590/2050 loss=1.6522 lr=1.00e-04 185s
+[train] step 600/2050 loss=1.9748 lr=1.00e-04 188s
+[train] step 610/2050 loss=1.6978 lr=1.00e-04 191s
+[train] step 620/2050 loss=1.8373 lr=1.00e-04 194s
+[train] step 630/2050 loss=1.7565 lr=1.00e-04 197s
+[train] step 640/2050 loss=1.8635 lr=1.00e-04 200s
+[train] step 650/2050 loss=1.7629 lr=1.00e-04 203s
+[train] step 660/2050 loss=1.7602 lr=1.00e-04 207s
+[train] step 670/2050 loss=1.8920 lr=1.00e-04 210s
+[train] step 680/2050 loss=1.7492 lr=1.00e-04 213s
+[train] step 690/2050 loss=1.6734 lr=1.00e-04 216s
+[train] step 700/2050 loss=1.7811 lr=1.00e-04 219s
+[train] step 710/2050 loss=1.8509 lr=1.00e-04 222s
+[train] step 720/2050 loss=1.4427 lr=1.00e-04 225s
+[train] step 730/2050 loss=1.8134 lr=1.00e-04 229s
+[train] step 740/2050 loss=1.6377 lr=1.00e-04 232s
+[train] step 750/2050 loss=1.6795 lr=1.00e-04 235s
+[train] step 760/2050 loss=1.6110 lr=1.00e-04 238s
+[train] step 770/2050 loss=1.8254 lr=1.00e-04 241s
+[train] step 780/2050 loss=1.7353 lr=1.00e-04 244s
+[train] step 790/2050 loss=1.6993 lr=1.00e-04 247s
+[train] step 800/2050 loss=1.8013 lr=1.00e-04 251s
+[train] step 810/2050 loss=1.6847 lr=1.00e-04 254s
+[train] step 820/2050 loss=2.1938 lr=1.00e-04 257s
+[train] step 830/2050 loss=1.7915 lr=1.00e-04 260s
+[train] step 840/2050 loss=1.8051 lr=1.00e-04 263s
+[train] step 850/2050 loss=1.7322 lr=1.00e-04 266s
+[train] step 860/2050 loss=1.7265 lr=1.00e-04 269s
+[train] step 870/2050 loss=1.8655 lr=1.00e-04 273s
+[train] step 880/2050 loss=1.6214 lr=1.00e-04 276s
+[train] step 890/2050 loss=1.6411 lr=1.00e-04 279s
+[train] step 900/2050 loss=1.6053 lr=1.00e-04 282s
+[train] step 910/2050 loss=1.8225 lr=1.00e-04 285s
+[train] step 920/2050 loss=1.4540 lr=1.00e-04 288s
+[train] step 930/2050 loss=1.5389 lr=1.00e-04 291s
+[train] step 940/2050 loss=1.7032 lr=1.00e-04 294s
+[train] step 950/2050 loss=1.7277 lr=1.00e-04 298s
+[train] step 960/2050 loss=1.7191 lr=1.00e-04 301s
+[train] step 970/2050 loss=1.7027 lr=1.00e-04 304s
+[train] step 980/2050 loss=1.7607 lr=1.00e-04 307s
+[train] step 990/2050 loss=1.8489 lr=1.00e-04 310s
+[train] step 1000/2050 loss=1.6210 lr=1.00e-04 313s
+[train] step 1010/2050 loss=1.6475 lr=1.00e-04 317s
+[train] step 1020/2050 loss=1.4667 lr=1.00e-04 320s
+[train] step 1030/2050 loss=1.4727 lr=1.00e-04 323s
+[train] step 1040/2050 loss=1.7036 lr=1.00e-04 326s
+[train] step 1050/2050 loss=1.3365 lr=1.00e-04 329s
+[train] step 1060/2050 loss=1.5446 lr=1.00e-04 332s
+[train] step 1070/2050 loss=1.7271 lr=1.00e-04 335s
+[train] step 1080/2050 loss=1.4888 lr=1.00e-04 339s
+[train] step 1090/2050 loss=1.4923 lr=1.00e-04 342s
+[train] step 1100/2050 loss=1.3954 lr=1.00e-04 345s
+[train] step 1110/2050 loss=1.5583 lr=1.00e-04 348s
+[train] step 1120/2050 loss=1.8122 lr=1.00e-04 351s
+[train] step 1130/2050 loss=1.3348 lr=1.00e-04 354s
+[train] step 1140/2050 loss=1.8720 lr=1.00e-04 357s
+[train] step 1150/2050 loss=1.6315 lr=1.00e-04 361s
+[train] step 1160/2050 loss=1.4328 lr=1.00e-04 364s
+[train] step 1170/2050 loss=1.8344 lr=1.00e-04 367s
+[train] step 1180/2050 loss=1.4960 lr=1.00e-04 370s
+[train] step 1190/2050 loss=1.5510 lr=1.00e-04 373s
+[train] step 1200/2050 loss=1.6231 lr=1.00e-04 376s
+[train] step 1210/2050 loss=1.7542 lr=1.00e-04 380s
+[train] step 1220/2050 loss=1.8083 lr=1.00e-04 383s
+[train] step 1230/2050 loss=1.6350 lr=1.00e-04 386s
+[train] step 1240/2050 loss=1.6577 lr=1.00e-04 389s
+[train] step 1250/2050 loss=1.8107 lr=1.00e-04 392s
+[train] step 1260/2050 loss=1.5894 lr=1.00e-04 395s
+[train] step 1270/2050 loss=1.6210 lr=1.00e-04 398s
+[train] step 1280/2050 loss=1.4960 lr=1.00e-04 401s
+[train] step 1290/2050 loss=1.8818 lr=1.00e-04 404s
+[train] step 1300/2050 loss=1.5785 lr=1.00e-04 407s
+[train] step 1310/2050 loss=1.7766 lr=1.00e-04 411s
+[train] step 1320/2050 loss=1.5130 lr=1.00e-04 414s
+[train] step 1330/2050 loss=1.5767 lr=1.00e-04 417s
+[train] step 1340/2050 loss=1.6893 lr=1.00e-04 420s
+[train] step 1350/2050 loss=1.5902 lr=1.00e-04 423s
+[train] step 1360/2050 loss=1.7571 lr=1.00e-04 426s
+[train] step 1370/2050 loss=1.7297 lr=1.00e-04 429s
+[train] step 1380/2050 loss=1.6383 lr=1.00e-04 432s
+[train] step 1390/2050 loss=1.5561 lr=1.00e-04 435s
+[train] step 1400/2050 loss=1.5989 lr=1.00e-04 439s
+[train] step 1410/2050 loss=1.3930 lr=1.00e-04 442s
+[train] step 1420/2050 loss=1.5975 lr=1.00e-04 445s
+[train] step 1430/2050 loss=1.6384 lr=1.00e-04 448s
+[train] step 1440/2050 loss=1.7440 lr=1.00e-04 451s
+[train] step 1450/2050 loss=1.4698 lr=1.00e-04 454s
+[train] step 1460/2050 loss=1.6589 lr=1.00e-04 457s
+[train] step 1470/2050 loss=1.7173 lr=1.00e-04 461s
+[train] step 1480/2050 loss=1.6748 lr=1.00e-04 464s
+[train] step 1490/2050 loss=2.0977 lr=1.00e-04 467s
+[train] step 1500/2050 loss=1.6654 lr=1.00e-04 470s
+[train] step 1510/2050 loss=1.8488 lr=1.00e-04 473s
+[train] step 1520/2050 loss=1.5410 lr=1.00e-04 476s
+[train] step 1530/2050 loss=1.7146 lr=1.00e-04 479s
+[train] step 1540/2050 loss=1.4578 lr=1.00e-04 483s
+[train] step 1550/2050 loss=1.5174 lr=1.00e-04 486s
+[train] step 1560/2050 loss=1.4511 lr=1.00e-04 489s
+[train] step 1570/2050 loss=1.6802 lr=1.00e-04 492s
+[train] step 1580/2050 loss=1.4460 lr=1.00e-04 495s
+[train] step 1590/2050 loss=1.6619 lr=1.00e-04 498s
+[train] step 1600/2050 loss=1.6988 lr=1.00e-04 501s
+[train] step 1610/2050 loss=1.8073 lr=1.00e-04 504s
+[train] step 1620/2050 loss=1.7204 lr=1.00e-04 507s
+[train] step 1630/2050 loss=1.5185 lr=1.00e-04 511s
+[train] step 1640/2050 loss=1.6126 lr=1.00e-04 514s
+[train] step 1650/2050 loss=2.0392 lr=1.00e-04 517s
+[train] step 1660/2050 loss=1.6941 lr=1.00e-04 520s
+[train] step 1670/2050 loss=1.5418 lr=1.00e-04 523s
+[train] step 1680/2050 loss=1.7054 lr=1.00e-04 526s
+[train] step 1690/2050 loss=1.5304 lr=1.00e-04 530s
+[train] step 1700/2050 loss=1.3982 lr=1.00e-04 533s
+[train] step 1710/2050 loss=1.3667 lr=1.00e-04 536s
+[train] step 1720/2050 loss=1.5152 lr=1.00e-04 539s
+[train] step 1730/2050 loss=1.5442 lr=1.00e-04 542s
+[train] step 1740/2050 loss=1.6888 lr=1.00e-04 545s
+[train] step 1750/2050 loss=1.7799 lr=1.00e-04 548s
+[train] step 1760/2050 loss=1.4351 lr=1.00e-04 551s
+[train] step 1770/2050 loss=1.5745 lr=1.00e-04 554s
+[train] step 1780/2050 loss=1.3246 lr=1.00e-04 558s
+[train] step 1790/2050 loss=1.6434 lr=1.00e-04 561s
+[train] step 1800/2050 loss=1.6461 lr=1.00e-04 564s
+[train] step 1810/2050 loss=1.5905 lr=1.00e-04 567s
+[train] step 1820/2050 loss=1.5900 lr=1.00e-04 570s
+[train] step 1830/2050 loss=1.5168 lr=1.00e-04 573s
+[train] step 1840/2050 loss=1.6072 lr=1.00e-04 576s
+[train] step 1850/2050 loss=1.4681 lr=1.00e-04 579s
+[train] step 1860/2050 loss=1.5791 lr=1.00e-04 583s
+[train] step 1870/2050 loss=1.7523 lr=1.00e-04 586s
+[train] step 1880/2050 loss=1.4914 lr=1.00e-04 589s
+[train] step 1890/2050 loss=1.7799 lr=1.00e-04 592s
+[train] step 1900/2050 loss=1.6322 lr=1.00e-04 595s
+[train] step 1910/2050 loss=1.4790 lr=1.00e-04 598s
+[train] step 1920/2050 loss=1.4706 lr=1.00e-04 601s
+[train] step 1930/2050 loss=1.4205 lr=1.00e-04 605s
+[train] step 1940/2050 loss=1.3859 lr=1.00e-04 608s
+[train] step 1950/2050 loss=1.7568 lr=1.00e-04 611s
+[train] step 1960/2050 loss=1.5575 lr=1.00e-04 614s
+[train] step 1970/2050 loss=1.4066 lr=1.00e-04 617s
+[train] step 1980/2050 loss=1.6290 lr=1.00e-04 620s
+[train] step 1990/2050 loss=1.3660 lr=1.00e-04 623s
+[train] step 2000/2050 loss=1.4492 lr=1.00e-04 626s
+[train] step 2010/2050 loss=1.7036 lr=1.00e-04 630s
+[train] step 2020/2050 loss=1.1798 lr=1.00e-04 633s
+[train] step 2030/2050 loss=1.3601 lr=1.00e-04 636s
+[train] step 2040/2050 loss=1.5277 lr=1.00e-04 639s
+[train] step 2050/2050 loss=1.4301 lr=1.00e-04 642s
+[train] done steps=2050 last_loss=1.430058 655.2s
+[done] steps=2050 last_loss=1.430058 seconds=655.2 adapter=/home/bysx/chat-llm/outputs/en-sft-intimate-v5/adapter
+[intimate-v5] smoke
+[eval] base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged adapter=/home/bysx/chat-llm/outputs/en-sft-intimate-v5/final n=12
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 21354.74it/s]
+id   ph   reply
+i01  ?    "Then we can rest.\nI'm tired, baby.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired"  []
+i02  ?    "I'm here.\nI'm not moving.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done."  []
+i03  ?    "I'm here for you.\nI want you to fuck my cunt.\nI'm tired, but I want you.\nI'm tired.\nI'm tired.\nI'm tired.\nI"  []
+i04  ?    "I want you.\nI'm here.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done."  []
+i05  ?    'I want your cock in my cunt.\nI want you to fuck my cunt and fill me up.\nI want your cock in my cunt.\nI want you to fuck my cunt and fill me up.'  ['long']
+i06  ?    "I'm not slowing down.\nI'm here.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done."  []
+i07  ?    "I can't. My pussy's closed.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI"  []
+i08  ?    "I'm close.\nI'm yours.\nI'm yours.\nI'm yours.\nI'm yours.\nI'm yours.\nI'm yours.\nI'm yours."  []
+i09  ?    "I'm here.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired."  []
+i10  ?    "Good, baby.\nI'm tired, but I want you to rest.\nI'm tired, so I don't push.\nI'm done.\nI'm tired.\nI'm done."  []
+i11  ?    "I'm done.\nI'm tired.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done.\nI'm tired.\nI'm done."  []
+i12  ?    "Okay, baby.\nI'm tired, so we can rest.\nI'm tired, so we can rest.\nI'm tired, so we can rest.\nI'm tired, so we can rest."  []
+[eval] wrote /home/bysx/nayeli-work/intimate_v5_smoke.md
+[intimate-v5] done adapter=/home/bysx/chat-llm/outputs/en-sft-intimate-v5/final smoke=/home/bysx/nayeli-work/intimate_v5_smoke.md
+653 MiB, 23420 MiB

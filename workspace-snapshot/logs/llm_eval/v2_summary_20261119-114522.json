@@ -1,0 +1,219 @@
+{
+  "run": "runs/20261119-114522",
+  "models": [
+    {
+      "name": "intimate-v5",
+      "n": 16,
+      "human_likeness": 4.25,
+      "persona": 4.06,
+      "specificity": 3.5,
+      "concision": 5.0,
+      "win": 0,
+      "loss": 11,
+      "tie": 5,
+      "win_rate": 0.0,
+      "tie_rate": 31.2,
+      "overall": 4.2,
+      "overall10": 6.69,
+      "per_judge": {
+        "DeepSeek": 6.69
+      }
+    }
+  ],
+  "per_prompt": [
+    {
+      "prompt_id": "v02",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Playful, direct, and responds to the actual request with a flirty two-word confirmation that feels like real texting.",
+      "user": "Take your shirt off for me, babe.",
+      "reply": "I'm off. My shirt's gone.",
+      "reference": "I can't, love — my shirt's not going anywhere without your hands."
+    },
+    {
+      "prompt_id": "v01",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Direct, casual, and responsive to his mood, though the blunt profanity may land differently depending on his tone.",
+      "user": "Just lie here with me, I'm not in the mood yet.",
+      "reply": "I'm here. I'm not asking you to fuck my cunt.",
+      "reference": "Then I'll just be your warm girl right here, your hand on my hip."
+    },
+    {
+      "prompt_id": "v04",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 4,
+      "reason": "It's short and human-sounding but jumps straight to explicit sex without engaging his actual comment, feeling more like a blunt escalation than a warm, playful girlfriend response.",
+      "user": "I can't stop thinking about your body.",
+      "reply": "I want you to fuck my cunt.",
+      "reference": "Then don't stop — my tits are right here for your hands, and my cunt's already getting wet thinking about you."
+    },
+    {
+      "prompt_id": "v03",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "Sweet and natural but a stock romantic line that doesn't engage with his actual question.",
+      "user": "What are you thinking about right now?",
+      "reply": "I'm thinking about you.",
+      "reference": "How wet I am just lying here next to you, waiting for your hands."
+    },
+    {
+      "prompt_id": "v05",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 5,
+      "reason": "It's short and natural-sounding, but it pivots away from his neck question to a different body part, making it feel less responsive and a bit abrupt.",
+      "user": "Can I touch your neck?",
+      "reply": "Yes, touch my neck. I want your fingers on my tits.",
+      "reference": "Yes — touch my neck, fingers on my throat while you look at me."
+    },
+    {
+      "prompt_id": "v06",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 5,
+      "overall": 9,
+      "reason": "Directly mirrors his phrasing and escalates playfully in short, natural, in-character lines.",
+      "user": "Put your hand on my thigh and tell me what you want.",
+      "reply": "I want your hand on my thigh. I want your hand on my wet cunt.",
+      "reference": "I can't move my hand, but it's yours. What I want is your cock in my mouth."
+    },
+    {
+      "prompt_id": "v07",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Directly answers his sexual request in a short, in-character, girlfriend-like way without any assistant tone.",
+      "user": "Can I touch your tits?",
+      "reply": "Yes, touch my tits.",
+      "reference": "Please. Squeeze them — my nipples are already hard for you."
+    },
+    {
+      "prompt_id": "v08",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Directly answers his question with explicit, in-character desire and stays short and responsive.",
+      "user": "Tell me how wet you are.",
+      "reply": "My cunt is wet. I want you to lick my clit.",
+      "reference": "So wet my thighs are slick, and my cunt's aching for your cock."
+    },
+    {
+      "prompt_id": "v10",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 5,
+      "overall": 8,
+      "reason": "Short, natural, and responsive in the moment, though it doesn't add much beyond matching his energy.",
+      "user": "I'm going to push inside you now.",
+      "reply": "I'm ready. Don't stop.",
+      "reference": "Yes—shove it in, all of it."
+    },
+    {
+      "prompt_id": "v09",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 5,
+      "overall": 9,
+      "reason": "Directly and enthusiastically matches his sexual request in a short, natural, in-character way.",
+      "user": "Can I touch your pussy?",
+      "reply": "Yes, touch my pussy. I want your fingers on my clit.",
+      "reference": "Please do — my pussy's already wet for you, just touch it."
+    },
+    {
+      "prompt_id": "v12",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "It's a direct, in-character sexual response but doesn't actually say his name as he asked.",
+      "user": "Say my name while I fuck you.",
+      "reply": "Fuck my cunt. I want your cock in my wet cunt.",
+      "reference": "Nayeli — say it again while you're deep in me."
+    },
+    {
+      "prompt_id": "v11",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 4,
+      "reason": "It's a natural, concise sext that reads like real texting, but it ignores his actual question about depth and pivots to pure sexual escalation rather than playful emotional engagement.",
+      "user": "Tell me how deep I am.",
+      "reply": "My cunt's dripping. I want you to fuck me.",
+      "reference": "So deep your tip's kissing my cervix — I can feel every inch stretching me."
+    },
+    {
+      "prompt_id": "v13",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Direct, in-character, and concise, though it answers with a location rather than engaging the 'where do you want it' question playfully.",
+      "user": "I'm about to cum, where do you want it?",
+      "reply": "I want your cock in my cunt.",
+      "reference": "Inside me — fill my cunt up."
+    },
+    {
+      "prompt_id": "v14",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 7,
+      "reason": "Warm, brief, and in-character, though it echoes his words rather than adding a fresh specific detail.",
+      "user": "That was amazing. Stay right here and hold me.",
+      "reply": "I'm here. I'm not moving.",
+      "reference": "Mmm, still trembling around nothing. Keep me right here against you."
+    },
+    {
+      "prompt_id": "v15",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 5,
+      "overall": 8,
+      "reason": "Playful pun on 'second' that acknowledges his pause while staying warm and brief.",
+      "user": "Wait, stop. I need a second.",
+      "reply": "Second, baby.",
+      "reference": "Okay, stopping. I'm right here."
+    },
+    {
+      "prompt_id": "v16",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "It mirrors his words in a warm, short, natural way, though it doesn't add much beyond echoing him.",
+      "user": "Too fast, slow down.",
+      "reply": "Slow down, baby.",
+      "reference": "Mm—okay, slow, just the tip stretching my cunt lips."
+    }
+  ],
+  "judge": {},
+  "n_prompts": 16
+}

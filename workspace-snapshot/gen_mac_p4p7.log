@@ -1,0 +1,42 @@
+endpoint http://127.0.0.1:8080/v1 model=qwen3.8-flash-next-gyro-gyro-s max_tokens=1024 timeout=600s workers=1
+  > api try 1/3 max_tokens=1024
+endpoint http://127.0.0.1:8080/v1 model=qwen3.8-flash-next-gyro-gyro-s max_tokens=1024 timeout=600s workers=1
+  > api try 1/3 max_tokens=1024
+  < api ok 162s chars=1050
+  P4: 12/300 (round 1)
+  > api try 1/3 max_tokens=1024
+  < api ok 135s chars=781
+  P4: 24/300 (round 2)
+  > api try 1/3 max_tokens=1024
+  < api ok 158s chars=935
+  P4: 36/300 (round 3)
+  > api try 1/3 max_tokens=1024
+  < api ok 180s chars=1200
+  P4: 48/300 (round 4)
+  > api try 1/3 max_tokens=1024
+  < api ok 150s chars=780
+written 50 rows
+  P4: 60/300 (round 5)
+  > api try 1/3 max_tokens=1024
+  < api ok 187s chars=920
+  P4: 72/300 (round 6)
+  > api try 1/3 max_tokens=1024
+  < api ok 134s chars=538
+  P4: 78/300 (round 7)
+  > api try 1/3 max_tokens=1024
+  < api ok 201s chars=1146
+  P4: 89/300 (round 8)
+  > api try 1/3 max_tokens=1024
+  < api ok 113s chars=84
+  P4: 89/300 (round 9)
+  > api try 1/3 max_tokens=1024
+  < api ok 151s chars=877
+written 100 rows
+  P4: 101/300 (round 10)
+  > api try 1/3 max_tokens=1024
+  < api ok 452s chars=790
+  P4: 113/300 (round 11)
+  > api try 1/3 max_tokens=1024
+  < api ok 156s chars=1002
+  P4: 125/300 (round 12)
+  > api try 1/3 max_tokens=1024

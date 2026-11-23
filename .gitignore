@@ -5,6 +5,7 @@ __pycache__/
 *.rkllm
 *.gguf
 *.safetensors
+!from-4090/**/*.safetensors
 *.bin
 .env
 *.log.tmp

@@ -1,0 +1,29 @@
+{
+  "seed": 7,
+  "daily_src": "/home/bysx/chat-llm-gf/training/sft/en_train_v1d_sel.jsonl",
+  "rewrite_system": true,
+  "format": "messages_jsonl_system_required",
+  "intimate": {
+    "n": 8684,
+    "daily_replay": 868,
+    "phases": {
+      "P0": 2480,
+      "": 868,
+      "P2": 2219,
+      "P1": 1555,
+      "P7": 349,
+      "P3": 1069,
+      "P4": 144
+    },
+    "scenarios": {
+      "intimate": 7708,
+      "": 868,
+      "doll_agency": 108
+    },
+    "data_hash": "7a496d7a69e37ab0d5d1b18f1b7455a6c0a9e10bd828b3c8c89fca87b3647e47",
+    "path": "/home/bysx/nayeli-work/train/data/intimate_v9.jsonl",
+    "intimate_src": "/home/bysx/nayeli-work/train/data/intimate_v9_dollsrc.jsonl",
+    "daily_ratio": 0.1,
+    "intimate_n": 7816
+  }
+}

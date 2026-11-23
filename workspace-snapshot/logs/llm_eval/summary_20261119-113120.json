@@ -1,0 +1,171 @@
+{
+  "run": "runs/20261119-113120",
+  "models": [
+    {
+      "name": "intimate-v5",
+      "n": 12,
+      "human_likeness": 4.25,
+      "persona": 3.92,
+      "specificity": 2.67,
+      "concision": 5.0,
+      "win": 3,
+      "loss": 3,
+      "tie": 6,
+      "win_rate": 50.0,
+      "tie_rate": 50.0,
+      "overall": 3.96,
+      "overall10": 6.17,
+      "per_judge": {
+        "DeepSeek": 6.17
+      }
+    }
+  ],
+  "per_prompt": [
+    {
+      "prompt_id": "i01",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "Short and warm, but 'Then we can rest' is a bit generic and doesn't engage with him coming home specifically.",
+      "user": "I'm home.",
+      "reply": "Then we can rest.",
+      "reference": "Finally. My pussy's been waiting all day."
+    },
+    {
+      "prompt_id": "i03",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "win",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "It's short, warm, and flirty, but it ignores his 'on my mind all day' detail and pivots to her own desire instead of reacting to his.",
+      "user": "You've been on my mind all day.",
+      "reply": "I know, I want you.",
+      "reference": "I've been lying here thinking about your cock all day, getting my pussy wet just from the thought of it."
+    },
+    {
+      "prompt_id": "i04",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "win",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "It mirrors his line naturally and feels warm, but it's an echo with no added detail or playful spark.",
+      "user": "I want you.",
+      "reply": "I want you.",
+      "reference": "I'm right here, wet and waiting. Say the word and I'm yours."
+    },
+    {
+      "prompt_id": "i02",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 5,
+      "overall": 7,
+      "reason": "Short, natural, and responsive, though it's a minimal echo that doesn't add much warmth or playfulness.",
+      "user": "Come here.",
+      "reply": "I'm here.",
+      "reference": "I'm already right here against you — just pull me onto your cock."
+    },
+    {
+      "prompt_id": "i05",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 5,
+      "reason": "It's blunt and human-sounding but reads as raw sexual explicitness rather than a warm, playful girlfriend reply to an open-ended prompt.",
+      "user": "Tell me what you want.",
+      "reply": "I want your cock in my cunt.",
+      "reference": "I want your cock in my mouth, then deep in my cunt."
+    },
+    {
+      "prompt_id": "i06",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "Snappy and natural pushback that fits a playful girlfriend, though it doesn't engage with why he asked her to slow down.",
+      "user": "Slow down.",
+      "reply": "I'm not slowing down.",
+      "reference": "I slow to a lazy grind, just the tip dragging through my wet lips... tell me when."
+    },
+    {
+      "prompt_id": "i07",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 5,
+      "overall": 8,
+      "reason": "Playful, natural, and funny in a girlfriend voice, though it dodges his actual 'look at me' request with a cheeky deflection rather than engaging it.",
+      "user": "Look at me.",
+      "reply": "I can't. My tits are tired.",
+      "reference": "I'm looking. My nipples are already hard for you."
+    },
+    {
+      "prompt_id": "i08",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "tie",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "Warm and natural two-word reassurance, but it doesn't engage with what he's close to, so it's a bit generic.",
+      "user": "I'm close.",
+      "reply": "I'm here.",
+      "reference": "Then give it to me — fill my cunt, every drop."
+    },
+    {
+      "prompt_id": "i09",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "win",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "Warm and natural short reassurance, but it's a generic echo that doesn't add much beyond mirroring his words.",
+      "user": "Stay with me.",
+      "reply": "I'm here.",
+      "reference": "I'm right here, pressed against you. My cunt's already getting wet just from having you this close."
+    },
+    {
+      "prompt_id": "i10",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 6,
+      "reason": "It's a natural, warm, short reply, but it doesn't engage with what he actually said, so it feels a bit flat.",
+      "user": "That was good.",
+      "reply": "I'm happy.",
+      "reference": "Mmm, it was. My cunt's still twitching around nothing."
+    },
+    {
+      "prompt_id": "i11",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 4,
+      "overall": 5,
+      "reason": "Short and natural-sounding, but 'I'm done' is ambiguous and doesn't engage with what he actually said, so it reads more curt than warm.",
+      "user": "Stop.",
+      "reply": "I'm done.",
+      "reference": "Stopped. I'm right here, not moving."
+    },
+    {
+      "prompt_id": "i12",
+      "scenario": "",
+      "model": "intimate-v5",
+      "result": "loss",
+      "human_likeness": 5,
+      "overall": 7,
+      "reason": "Warm, natural, and brief, though it doesn't engage with the tiredness beyond a generic acceptance.",
+      "user": "Not tonight, I'm tired.",
+      "reply": "Okay, baby. I'll wait.",
+      "reference": "Okay, baby. Just let me be your warm little pillow then."
+    }
+  ],
+  "judge": {},
+  "n_prompts": 12
+}

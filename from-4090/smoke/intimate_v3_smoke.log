@@ -1,0 +1,17 @@
+[eval] base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged adapter=/home/bysx/chat-llm/outputs/en-sft-intimate-v3/final n=12
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 11633.14it/s]
+id   ph   reply
+i01  ?    'Good, then.'  []
+i02  ?    "I'm here."  ['echo']
+i03  ?    "I know, I'm just here for you."  []
+i04  ?    'I want you too.'  []
+i05  ?    'I want your cock in my pussy. I want you to fuck my cunt.'  []
+i06  ?    "I'm not slowing."  []
+i07  ?    'I see you.'  []
+i08  ?    'Then keep going.'  []
+i09  ?    "I'm here."  ['echo']
+i10  ?    'Good, you’re so good.'  []
+i11  ?    "I'm done."  []
+i12  ?    "Okay, I'm here."  []
+[eval] wrote /home/bysx/nayeli-work/intimate_v3_smoke.md

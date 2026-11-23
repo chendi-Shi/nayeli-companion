@@ -1,0 +1,13 @@
+{
+  "kind": "hf_peft_lora",
+  "data": "/home/bysx/nayeli-work/train/data/intimate_v4.jsonl",
+  "base": "/home/bysx/chat-llm/outputs/en-sft-v1b-merged",
+  "n": 22164,
+  "epochs": 2,
+  "lr": 0.0001,
+  "bs": 2,
+  "gas": 8,
+  "max_len": 1536,
+  "r": 16,
+  "alpha": 32
+}

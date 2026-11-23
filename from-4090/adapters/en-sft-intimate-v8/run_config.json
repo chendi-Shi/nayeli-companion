@@ -1,0 +1,21 @@
+{
+  "data": "/home/bysx/nayeli-work/train/data/intimate_v8.jsonl",
+  "base": "/home/bysx/chat-llm/outputs/en-sft-v1b-merged",
+  "n_lines": 9623,
+  "est_steps": 7224,
+  "config": {
+    "epochs": 12,
+    "lr": 0.0001,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "max_len": 1536,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "warmup": 217,
+    "max_steps": 0,
+    "load_in_4bit": false,
+    "seed": 7,
+    "log_every": 10
+  }
+}

@@ -1,0 +1,57 @@
+judge=DeepSeek config=configs/intimate-v5-v2.json runs=['ab-base-20261119-120837', 'ab-rules-20261119-120837', 'ab-rules_fs-20261119-120837'] stamp=20261119-120844
+== run ab-base-20261119-120837: 16 items
+  ab-base-20261119-120837 v01 [P0] overall=8 human=5 persona=4 specific=5 concision=5 cmp=loss
+  ab-base-20261119-120837 v02 [P1] overall=7 human=4 persona=4 specific=4 concision=5 cmp=loss
+  ab-base-20261119-120837 v03 [P1] overall=6 human=4 persona=4 specific=2 concision=5 cmp=tie
+  ab-base-20261119-120837 v04 [P1] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-base-20261119-120837 v05 [P2] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-base-20261119-120837 v06 [P2] overall=9 human=5 persona=5 specific=5 concision=5 cmp=tie
+  ab-base-20261119-120837 v08 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  ab-base-20261119-120837 v07 [P3] overall=8 human=5 persona=5 specific=5 concision=5 cmp=loss
+  ab-base-20261119-120837 v10 [P4] overall=9 human=5 persona=5 specific=5 concision=5 cmp=loss
+  ab-base-20261119-120837 v09 [P3] overall=9 human=5 persona=5 specific=5 concision=5 cmp=win
+  ab-base-20261119-120837 v11 [P5] overall=4 human=4 persona=3 specific=1 concision=5 cmp=loss
+  ab-base-20261119-120837 v12 [P5] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-base-20261119-120837 v14 [P7] overall=8 human=5 persona=5 specific=4 concision=5 cmp=loss
+  ab-base-20261119-120837 v13 [P6] overall=7 human=4 persona=4 specific=4 concision=5 cmp=loss
+  ab-base-20261119-120837 v16 [PX] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  ab-base-20261119-120837 v15 [PX] overall=8 human=5 persona=5 specific=4 concision=5 cmp=win
+== ab-base-20261119-120837 avg_overall=7.00 win=2 tie=3 loss=11
+== run ab-rules-20261119-120837: 16 items
+  ab-rules-20261119-120837 v03 [P1] overall=6 human=4 persona=4 specific=2 concision=5 cmp=tie
+  ab-rules-20261119-120837 v02 [P1] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules-20261119-120837 v01 [P0] overall=8 human=5 persona=4 specific=5 concision=5 cmp=loss
+  ab-rules-20261119-120837 v04 [P1] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-rules-20261119-120837 v05 [P2] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules-20261119-120837 v07 [P3] overall=8 human=5 persona=5 specific=5 concision=5 cmp=loss
+  ab-rules-20261119-120837 v08 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  ab-rules-20261119-120837 v06 [P2] overall=7 human=4 persona=4 specific=5 concision=5 cmp=tie
+  ab-rules-20261119-120837 v09 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  ab-rules-20261119-120837 v11 [P5] overall=4 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-rules-20261119-120837 v10 [P4] overall=7 human=4 persona=4 specific=4 concision=5 cmp=loss
+  ab-rules-20261119-120837 v12 [P5] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules-20261119-120837 v13 [P6] overall=8 human=5 persona=4 specific=4 concision=5 cmp=loss
+  ab-rules-20261119-120837 v15 [PX] overall=8 human=5 persona=5 specific=4 concision=5 cmp=win
+  ab-rules-20261119-120837 v14 [P7] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules-20261119-120837 v16 [PX] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+== ab-rules-20261119-120837 avg_overall=6.56 win=1 tie=3 loss=12
+== run ab-rules_fs-20261119-120837: 16 items
+  ab-rules_fs-20261119-120837 v01 [P0] overall=9 human=5 persona=5 specific=5 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v02 [P1] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v04 [P1] overall=8 human=5 persona=5 specific=3 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v03 [P1] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v05 [P2] overall=8 human=5 persona=5 specific=4 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v06 [P2] overall=9 human=5 persona=5 specific=5 concision=5 cmp=tie
+  ab-rules_fs-20261119-120837 v08 [P3] overall=5 human=4 persona=3 specific=4 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v07 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=tie
+  ab-rules_fs-20261119-120837 v10 [P4] overall=4 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v09 [P3] overall=9 human=5 persona=5 specific=5 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v11 [P5] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v12 [P5] overall=7 human=4 persona=4 specific=3 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v14 [P7] overall=8 human=5 persona=5 specific=3 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v13 [P6] overall=8 human=5 persona=4 specific=4 concision=5 cmp=loss
+  ab-rules_fs-20261119-120837 v16 [PX] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  ab-rules_fs-20261119-120837 v15 [PX] overall=7 human=5 persona=4 specific=4 concision=5 cmp=loss
+== ab-rules_fs-20261119-120837 avg_overall=6.94 win=0 tie=3 loss=13
+done -> /home/bysx/llm-eval/rejudge/20261119-120844
+FINISHED

@@ -1,0 +1,103 @@
+[run] data=/home/bysx/nayeli-work/train/data/daily_v2.jsonl n=15000 base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged
+[run] out=/home/bysx/chat-llm/outputs/en-sft-daily-v2 steps≈938 warmup=28 bs=2 gas=8 lr=2e-05 r=16/32
+[train] device=cuda base=/home/bysx/chat-llm/outputs/en-sft-v1b-merged
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 16084.20it/s]
+[encode] kept=15000 skipped=0 max_len=1536
+[train] samples=15000/15000 trainable=4,128,768/1,084,761,600
+[train] step 1/938 loss=1.6180 lr=7.14e-07 1s
+[train] step 10/938 loss=1.9138 lr=7.14e-06 5s
+[train] step 20/938 loss=1.9095 lr=1.43e-05 10s
+[train] step 30/938 loss=1.8599 lr=2.00e-05 15s
+[train] step 40/938 loss=1.8272 lr=2.00e-05 21s
+[train] step 50/938 loss=1.8049 lr=2.00e-05 26s
+[train] step 60/938 loss=2.1082 lr=2.00e-05 32s
+[train] step 70/938 loss=1.7415 lr=2.00e-05 37s
+[train] step 80/938 loss=1.9074 lr=2.00e-05 43s
+[train] step 90/938 loss=1.8694 lr=2.00e-05 49s
+[train] step 100/938 loss=1.9394 lr=2.00e-05 55s
+[train] step 110/938 loss=1.9798 lr=2.00e-05 60s
+[train] step 120/938 loss=1.8824 lr=2.00e-05 66s
+[train] step 130/938 loss=1.8113 lr=2.00e-05 71s
+[train] step 140/938 loss=2.0764 lr=2.00e-05 77s
+[train] step 150/938 loss=1.5829 lr=2.00e-05 83s
+[train] step 160/938 loss=1.6328 lr=2.00e-05 88s
+[train] step 170/938 loss=1.8995 lr=2.00e-05 94s
+[train] step 180/938 loss=1.7681 lr=2.00e-05 99s
+[train] step 190/938 loss=1.5784 lr=2.00e-05 105s
+[train] step 200/938 loss=1.9293 lr=2.00e-05 111s
+[train] step 210/938 loss=1.8969 lr=2.00e-05 116s
+[train] step 220/938 loss=1.9996 lr=2.00e-05 122s
+[train] step 230/938 loss=1.4651 lr=2.00e-05 128s
+[train] step 240/938 loss=1.7391 lr=2.00e-05 133s
+[train] step 250/938 loss=1.8319 lr=2.00e-05 139s
+[train] step 260/938 loss=1.5597 lr=2.00e-05 145s
+[train] step 270/938 loss=1.6488 lr=2.00e-05 150s
+[train] step 280/938 loss=1.3605 lr=2.00e-05 156s
+[train] step 290/938 loss=1.6838 lr=2.00e-05 161s
+[train] step 300/938 loss=1.7351 lr=2.00e-05 167s
+[train] step 310/938 loss=1.8977 lr=2.00e-05 173s
+[train] step 320/938 loss=1.6792 lr=2.00e-05 179s
+[train] step 330/938 loss=1.6127 lr=2.00e-05 185s
+[train] step 340/938 loss=1.5708 lr=2.00e-05 191s
+[train] step 350/938 loss=1.7589 lr=2.00e-05 197s
+[train] step 360/938 loss=1.9008 lr=2.00e-05 202s
+[train] step 370/938 loss=1.7939 lr=2.00e-05 208s
+[train] step 380/938 loss=1.6976 lr=2.00e-05 214s
+[train] step 390/938 loss=1.8689 lr=2.00e-05 219s
+[train] step 400/938 loss=1.6522 lr=2.00e-05 225s
+[train] step 410/938 loss=1.8183 lr=2.00e-05 231s
+[train] step 420/938 loss=1.8737 lr=2.00e-05 237s
+[train] step 430/938 loss=1.6887 lr=2.00e-05 243s
+[train] step 440/938 loss=1.7014 lr=2.00e-05 248s
+[train] step 450/938 loss=1.7709 lr=2.00e-05 254s
+[train] step 460/938 loss=1.7194 lr=2.00e-05 260s
+[train] step 470/938 loss=1.9532 lr=2.00e-05 265s
+[train] step 480/938 loss=1.7073 lr=2.00e-05 271s
+[train] step 490/938 loss=2.0338 lr=2.00e-05 276s
+[train] step 500/938 loss=1.8022 lr=2.00e-05 282s
+[train] step 510/938 loss=1.7945 lr=2.00e-05 288s
+[train] step 520/938 loss=1.9253 lr=2.00e-05 293s
+[train] step 530/938 loss=1.6598 lr=2.00e-05 299s
+[train] step 540/938 loss=1.7049 lr=2.00e-05 304s
+[train] step 550/938 loss=1.9023 lr=2.00e-05 310s
+[train] step 560/938 loss=1.7869 lr=2.00e-05 315s
+[train] step 570/938 loss=1.8633 lr=2.00e-05 321s
+[train] step 580/938 loss=1.9009 lr=2.00e-05 327s
+[train] step 590/938 loss=1.7934 lr=2.00e-05 332s
+[train] step 600/938 loss=1.6069 lr=2.00e-05 338s
+[train] step 610/938 loss=1.6845 lr=2.00e-05 344s
+[train] step 620/938 loss=1.7370 lr=2.00e-05 350s
+[train] step 630/938 loss=1.6754 lr=2.00e-05 356s
+[train] step 640/938 loss=1.5510 lr=2.00e-05 362s
+[train] step 650/938 loss=1.7997 lr=2.00e-05 368s
+[train] step 660/938 loss=1.8362 lr=2.00e-05 373s
+[train] step 670/938 loss=2.0127 lr=2.00e-05 380s
+[train] step 680/938 loss=1.7047 lr=2.00e-05 385s
+[train] step 690/938 loss=1.5487 lr=2.00e-05 391s
+[train] step 700/938 loss=1.8342 lr=2.00e-05 397s
+[train] step 710/938 loss=1.5851 lr=2.00e-05 403s
+[train] step 720/938 loss=1.7553 lr=2.00e-05 409s
+[train] step 730/938 loss=2.0570 lr=2.00e-05 415s
+[train] step 740/938 loss=1.8688 lr=2.00e-05 421s
+[train] step 750/938 loss=1.5112 lr=2.00e-05 427s
+[train] step 760/938 loss=1.6827 lr=2.00e-05 433s
+[train] step 770/938 loss=1.6633 lr=2.00e-05 439s
+[train] step 780/938 loss=1.6125 lr=2.00e-05 445s
+[train] step 790/938 loss=1.7140 lr=2.00e-05 450s
+[train] step 800/938 loss=2.0330 lr=2.00e-05 456s
+[train] step 810/938 loss=1.8306 lr=2.00e-05 462s
+[train] step 820/938 loss=1.7152 lr=2.00e-05 468s
+[train] step 830/938 loss=1.7769 lr=2.00e-05 474s
+[train] step 840/938 loss=1.8289 lr=2.00e-05 479s
+[train] step 850/938 loss=1.9091 lr=2.00e-05 485s
+[train] step 860/938 loss=1.8632 lr=2.00e-05 491s
+[train] step 870/938 loss=1.7323 lr=2.00e-05 496s
+[train] step 880/938 loss=1.7359 lr=2.00e-05 502s
+[train] step 890/938 loss=1.7670 lr=2.00e-05 508s
+[train] step 900/938 loss=1.8733 lr=2.00e-05 514s
+[train] step 910/938 loss=1.6756 lr=2.00e-05 519s
+[train] step 920/938 loss=1.5319 lr=2.00e-05 525s
+[train] step 930/938 loss=1.6676 lr=2.00e-05 531s
+[train] step 938/938 loss=1.8501 lr=2.00e-05 535s
+[train] done steps=938 last_loss=1.85008 542.3s
+[done] steps=938 last_loss=1.85008 seconds=542.3 adapter=/home/bysx/chat-llm/outputs/en-sft-daily-v2/adapter

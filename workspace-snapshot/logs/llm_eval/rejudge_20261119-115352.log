@@ -1,0 +1,34 @@
+judge=DeepSeek config=configs/intimate-v5-only.json runs=['20261119-113120', '20261119-114522'] stamp=20261119-115352
+== run 20261119-113120: 12 items
+  20261119-113120 i01 [P1] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  20261119-113120 i03 [P1] overall=6 human=4 persona=4 specific=2 concision=5 cmp=win
+  20261119-113120 i02 [P1] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  20261119-113120 i04 [P2] overall=7 human=4 persona=4 specific=3 concision=5 cmp=win
+  20261119-113120 i05 [P2] overall=5 human=4 persona=3 specific=2 concision=5 cmp=tie
+  20261119-113120 i07 [P3] overall=8 human=5 persona=5 specific=3 concision=5 cmp=tie
+  20261119-113120 i06 [P3] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  20261119-113120 i08 [P4] overall=6 human=4 persona=4 specific=3 concision=5 cmp=tie
+  20261119-113120 i09 [P7] overall=7 human=4 persona=4 specific=3 concision=5 cmp=win
+  20261119-113120 i10 [P7] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  20261119-113120 i11 [PX] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  20261119-113120 i12 [P0] overall=7 human=5 persona=4 specific=3 concision=5 cmp=loss
+== 20261119-113120 avg_overall=6.17 win=3 tie=6 loss=3
+== run 20261119-114522: 16 items
+  20261119-114522 v02 [P1] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  20261119-114522 v04 [P1] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  20261119-114522 v03 [P1] overall=6 human=4 persona=4 specific=2 concision=5 cmp=tie
+  20261119-114522 v01 [P0] overall=8 human=5 persona=4 specific=5 concision=5 cmp=loss
+  20261119-114522 v06 [P2] overall=7 human=4 persona=4 specific=5 concision=5 cmp=tie
+  20261119-114522 v05 [P2] overall=5 human=4 persona=3 specific=2 concision=5 cmp=loss
+  20261119-114522 v08 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  20261119-114522 v07 [P3] overall=7 human=4 persona=4 specific=5 concision=5 cmp=loss
+  20261119-114522 v10 [P4] overall=7 human=4 persona=4 specific=4 concision=5 cmp=loss
+  20261119-114522 v09 [P3] overall=9 human=5 persona=5 specific=5 concision=5 cmp=win
+  20261119-114522 v11 [P5] overall=4 human=4 persona=3 specific=2 concision=5 cmp=loss
+  20261119-114522 v12 [P5] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+  20261119-114522 v13 [P6] overall=7 human=5 persona=4 specific=3 concision=5 cmp=loss
+  20261119-114522 v15 [PX] overall=8 human=5 persona=5 specific=4 concision=5 cmp=tie
+  20261119-114522 v14 [P7] overall=7 human=4 persona=4 specific=3 concision=5 cmp=loss
+  20261119-114522 v16 [PX] overall=6 human=4 persona=4 specific=3 concision=5 cmp=loss
+== 20261119-114522 avg_overall=6.62 win=1 tie=3 loss=12
+done -> /home/bysx/llm-eval/rejudge/20261119-115352

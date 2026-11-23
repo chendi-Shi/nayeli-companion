@@ -1,0 +1,159 @@
+[2026-11-20 10:18:30] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:18:30] collected 133 files; skipped 13
+[2026-11-20 10:18:30] WARNING skipped _run_persona_compliance_test.sh: contains secret-like string; NOT committed
+[2026-11-20 10:18:30] WARNING skipped _start_feel_all_phases.sh: contains secret-like string; NOT committed
+[2026-11-20 10:18:30] WARNING skipped _run_intimate_test_3k_eval.sh: contains secret-like string; NOT committed
+[2026-11-20 10:18:30] WARNING skipped _setup_judge_strata.sh: contains secret-like string; NOT committed
+[2026-11-20 10:18:31] ERROR git clone https://github.com/stargatetrans/chat-llm.git /Users/bysx/Library/Application Support/nayeli-sync/chat-llm failed: Cloning into '/Users/bysx/Library/Application Support/nayeli-sync/chat-llm'...
+remote: Repository not found.
+fatal: repository 'https://github.com/stargatetrans/chat-llm.git/' not found
+[2026-11-20 10:18:47] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:18:47] collected 137 files; skipped 9
+[2026-11-20 10:19:51] ERROR git -c credential.helper= -c credential.helper=!gh auth git-credential -C /Users/bysx/Library/Application Support/nayeli-sync/chat-llm fetch origin nayeli-work-sync failed: fatal: unable to access 'https://github.com/stargatetrans/chat-llm.git/': Recv failure: Operation timed out
+[2026-11-20 10:19:58] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:19:58] collected 137 files; skipped 9
+[2026-11-20 10:19:59] changes: 21 added, 8 modified, 10 deleted
+[2026-11-20 10:19:59]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:19:59]   M  nayeli/_find_qwen_endpoint.sh
+[2026-11-20 10:19:59]   D  nayeli/_fix_tokenizer_eval.sh
+[2026-11-20 10:19:59]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:19:59]   M  nayeli/_probe_strata.sh
+[2026-11-20 10:19:59]   M  nayeli/_probe_strata2.sh
+[2026-11-20 10:19:59]   M  nayeli/_restart_gen_only.sh
+[2026-11-20 10:19:59]   M  nayeli/_run_intimate_test_3k_eval.sh
+[2026-11-20 10:19:59]   M  nayeli/_run_persona_compliance_test.sh
+[2026-11-20 10:19:59]   M  nayeli/_setup_judge_strata.sh
+[2026-11-20 10:19:59]   M  nayeli/_start_feel_all_phases.sh
+[2026-11-20 10:19:59]   D  nayeli/emo_player/index.html
+[2026-11-20 10:19:59]   A  nayeli/evals/bench_intimate_v2.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_7b_sample.md
+[2026-11-20 10:19:59]   A  nayeli/intimate_check.md
+[2026-11-20 10:19:59]   A  nayeli/intimate_clean.md
+[2026-11-20 10:19:59]   A  nayeli/intimate_px.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_raw_35k.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_raw_mac.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_review.md
+[2026-11-20 10:19:59]   A  nayeli/intimate_scenarios.json
+[2026-11-20 10:19:59]   A  nayeli/intimate_smoke.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_smoke3.jsonl
+[2026-11-20 10:19:59]   A  nayeli/intimate_test_3k_eval.json
+[2026-11-20 10:19:59]   A  nayeli/intimate_test_3k_stats.json
+[2026-11-20 10:19:59]   A  nayeli/intimate_v1_bench.md
+[2026-11-20 10:19:59]   A  nayeli/latency_report.py
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/board_20261118_155019/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/run_20261118/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/run_v2_20261118/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/run_v3_20261118/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/strict_20261119_133226/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/strict_cls_20261119_142837/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/strict_extra_20261119_133822/summary.md
+[2026-11-20 10:19:59]   D  nayeli/logs/us_compliance/strict_fixed_20261119_141400/summary.md
+[2026-11-20 10:19:59]   A  nayeli/neck-pb8/neck.sh
+[2026-11-20 10:19:59]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:19:59]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:19:59]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:19:59] dry-run: not committing
+[2026-11-20 10:20:26] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:20:26] collected 133 files; skipped 0
+[2026-11-20 10:21:02] changes: 16 added, 1 modified, 9 deleted
+[2026-11-20 10:21:02]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:21:02]   M  nayeli/_find_qwen_endpoint.sh
+[2026-11-20 10:21:02]   D  nayeli/_fix_tokenizer_eval.sh
+[2026-11-20 10:21:02]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:21:02]   A  nayeli/intimate_7b_sample.md
+[2026-11-20 10:21:02]   A  nayeli/intimate_check.html
+[2026-11-20 10:21:02]   A  nayeli/intimate_check.md
+[2026-11-20 10:21:02]   A  nayeli/intimate_clean.md
+[2026-11-20 10:21:02]   A  nayeli/intimate_review.md
+[2026-11-20 10:21:02]   A  nayeli/intimate_scenarios.json
+[2026-11-20 10:21:02]   A  nayeli/intimate_test_3k_eval.json
+[2026-11-20 10:21:02]   A  nayeli/intimate_test_3k_stats.json
+[2026-11-20 10:21:02]   A  nayeli/intimate_v1_bench.md
+[2026-11-20 10:21:02]   A  nayeli/latency_report.py
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/board_20261118_155019/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/run_20261118/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/run_v2_20261118/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/run_v3_20261118/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/strict_20261119_133226/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/strict_cls_20261119_142837/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/strict_extra_20261119_133822/summary.md
+[2026-11-20 10:21:02]   D  nayeli/logs/us_compliance/strict_fixed_20261119_141400/summary.md
+[2026-11-20 10:21:02]   A  nayeli/neck-pb8/neck.sh
+[2026-11-20 10:21:02]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:21:02]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:21:02]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:21:02] dry-run: not committing
+[2026-11-20 10:21:09] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:21:09] collected 141 files; skipped 0
+[2026-11-20 10:21:10] changes: 16 added, 1 modified, 1 deleted
+[2026-11-20 10:21:10]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:21:10]   M  nayeli/_find_qwen_endpoint.sh
+[2026-11-20 10:21:10]   D  nayeli/_fix_tokenizer_eval.sh
+[2026-11-20 10:21:10]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:21:10]   A  nayeli/intimate_7b_sample.md
+[2026-11-20 10:21:10]   A  nayeli/intimate_check.html
+[2026-11-20 10:21:10]   A  nayeli/intimate_check.md
+[2026-11-20 10:21:10]   A  nayeli/intimate_clean.md
+[2026-11-20 10:21:10]   A  nayeli/intimate_review.md
+[2026-11-20 10:21:10]   A  nayeli/intimate_scenarios.json
+[2026-11-20 10:21:10]   A  nayeli/intimate_test_3k_eval.json
+[2026-11-20 10:21:10]   A  nayeli/intimate_test_3k_stats.json
+[2026-11-20 10:21:10]   A  nayeli/intimate_v1_bench.md
+[2026-11-20 10:21:10]   A  nayeli/latency_report.py
+[2026-11-20 10:21:10]   A  nayeli/neck-pb8/neck.sh
+[2026-11-20 10:21:10]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:21:10]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:21:10]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:21:10] dry-run: not committing
+[2026-11-20 10:21:16] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:21:16] collected 142 files; skipped 0
+[2026-11-20 10:21:18] changes: 16 added, 1 modified, 0 deleted
+[2026-11-20 10:21:18]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:21:18]   M  nayeli/_find_qwen_endpoint.sh
+[2026-11-20 10:21:18]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:21:18]   A  nayeli/intimate_7b_sample.md
+[2026-11-20 10:21:18]   A  nayeli/intimate_check.html
+[2026-11-20 10:21:18]   A  nayeli/intimate_check.md
+[2026-11-20 10:21:18]   A  nayeli/intimate_clean.md
+[2026-11-20 10:21:18]   A  nayeli/intimate_review.md
+[2026-11-20 10:21:18]   A  nayeli/intimate_scenarios.json
+[2026-11-20 10:21:18]   A  nayeli/intimate_test_3k_eval.json
+[2026-11-20 10:21:18]   A  nayeli/intimate_test_3k_stats.json
+[2026-11-20 10:21:18]   A  nayeli/intimate_v1_bench.md
+[2026-11-20 10:21:18]   A  nayeli/latency_report.py
+[2026-11-20 10:21:18]   A  nayeli/neck-pb8/neck.sh
+[2026-11-20 10:21:18]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:21:18]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:21:18]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:21:18] dry-run: not committing
+[2026-11-20 10:23:08] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:23:08] publishing 42 .py files; skipped 0 (secret or size)
+[2026-11-20 10:24:16] network step failed (try 1/3), retrying in 20s: git -c credential.helper= -c credential.helper=!gh auth git-credential -C /Users/bysx/Library/Application Support/nayeli-sync/chat-llm fetch origin nayeli-work-
+[2026-11-20 10:24:37] changes: 16 added, 0 modified, 0 deleted
+[2026-11-20 10:24:37]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:24:37]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:24:37]   A  nayeli/intimate_7b_sample.md
+[2026-11-20 10:24:37]   A  nayeli/intimate_check.html
+[2026-11-20 10:24:37]   A  nayeli/intimate_check.md
+[2026-11-20 10:24:37]   A  nayeli/intimate_clean.md
+[2026-11-20 10:24:37]   A  nayeli/intimate_review.md
+[2026-11-20 10:24:37]   A  nayeli/intimate_scenarios.json
+[2026-11-20 10:24:37]   A  nayeli/intimate_test_3k_eval.json
+[2026-11-20 10:24:37]   A  nayeli/intimate_test_3k_stats.json
+[2026-11-20 10:24:37]   A  nayeli/intimate_v1_bench.md
+[2026-11-20 10:24:37]   A  nayeli/latency_report.py
+[2026-11-20 10:24:37]   A  nayeli/neck-pb8/neck.sh
+[2026-11-20 10:24:37]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:24:37]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:24:37]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:24:37] dry-run: not committing
+[2026-11-20 10:24:44] start daily sync (dry-run) 2026-11-20
+[2026-11-20 10:24:44] publishing 42 .py files; skipped 0 (secret or size)
+[2026-11-20 10:24:45] changes: 6 added, 0 modified, 0 deleted
+[2026-11-20 10:24:45]   A  nayeli/_daily_github_sync.py
+[2026-11-20 10:24:45]   A  nayeli/_patch_latency_log.py
+[2026-11-20 10:24:45]   A  nayeli/latency_report.py
+[2026-11-20 10:24:45]   A  nayeli/neck-pb8/neck_ctl.py
+[2026-11-20 10:24:45]   A  nayeli/neck-pb8/neck_web.py
+[2026-11-20 10:24:45]   A  nayeli/neck-pb8/range_buttons.py
+[2026-11-20 10:24:45] dry-run: not committing
