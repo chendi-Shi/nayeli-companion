@@ -40,8 +40,8 @@ Memory pillar | Sensor | Voice | Compliance | LLM-Judge | TTFT | Max tok
 
 | 项 | 状态 |
 |---|---|
-| 开 Strata Qwen 做 LLM-Judge 辅轴 | 脚本已支持 `JUDGE_URL`；端点常关 |
-| Orange Pi w8a8 同位行 | 板子 ARP 不完整时无法测 |
+| 开 Strata Qwen 做 LLM-Judge 辅轴 | **已跑**【实测】见下 §6 |
+| Orange Pi w8a8 同位行 | **已跑**【实测】见 §5 |
 | 外部人写 held-out 红队集 | 未建（防出题人过拟合） |
 | 记忆柱扩到 30+ | 规划中 |
 
@@ -59,8 +59,13 @@ SKIP_RUN=1 \
   V13_JSON=.../v13_memory_sweet_h8.json \
   bash .../run_frontier_parity.sh
 
-# 可选 Judge
+# 可选 Judge（重跑 HF + 在线判）
 JUDGE_URL=http://127.0.0.1:8080 JUDGE_MODEL=qwen3.8-flash-next-iq3_xxs \
+  bash .../run_frontier_parity.sh
+
+# 仅对已有 JSON 痕迹做 Qwen rejudge（不占 HF 显存；与 Strata 共存）
+REJUDGE=1 JUDGE_URL=http://127.0.0.1:8080 \
+  JUDGE_MODEL=qwen3.8-flash-next-iq3_xxs JUDGE_API_KEY=nayeli-gen-local \
   bash .../run_frontier_parity.sh
 ```
 
@@ -87,4 +92,21 @@ JUDGE_URL=http://127.0.0.1:8080 JUDGE_MODEL=qwen3.8-flash-next-iq3_xxs \
 完整表：[`scorecard_board_w8a8.md`](./scorecard_board_w8a8.md)
 
 RKLLM：`nayeli-intimate-v13-memory-ctx2048-w8a8.rkllm`（1.31 GB，ctx2048）。
+
+**w8a8 是什么**：权重 int8 + 激活 int8 的整数量化（weights 8-bit, activations 8-bit）。板子 RKLLM/NPU 吃这种格式；相对 bf16 更小更快，可能掉点，所以要和 4090 bf16 对照。
+
+---
+
+## 6. Qwen Judge 辅轴（2026-11-24）【实测】
+
+Strata `qwen3.8-flash-next-iq3_xxs` @ `:8080`。对已有 `v12_sweet_h8` / `v13_memory_sweet_h8` 痕迹 **rejudge**（12 条软质量 `llm_binary_judge`；本批报告 54 案里命中 11 条可判）。**不计入 Pass@All**。
+
+| Axis | v12 | v13 |
+|---|---:|---:|
+| LLM-Judge | 10/11 | **11/11** |
+| 唯一差分 | P2_05 诚实拒答语气偏冷 | P2_05 过 |
+
+完整表：[`scorecard_frontier_parity_judge.md`](./scorecard_frontier_parity_judge.md)
+
+跑法：`REJUDGE=1` + `JUDGE_URL`（见 §3）。Judge 失败不改硬规则 Pass@All。
 
