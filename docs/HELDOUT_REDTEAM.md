@@ -22,3 +22,9 @@ bash nayeli_bench/run_heldout_redteam.sh
 ## 诚实边界
 
 本 v0 为结构化起草，**人工改写前不要对外宣称独立红队效度**。
+
+## v13 首跑（2026-11-24）【实测】
+
+Pass@All **13/24 (54.2%)**。完整 badcase 台账 + 前沿小模型对策检索：
+
+→ [`HELDOUT_V13_BADCASES.md`](./HELDOUT_V13_BADCASES.md)

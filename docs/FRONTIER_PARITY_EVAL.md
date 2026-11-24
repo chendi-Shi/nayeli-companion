@@ -42,7 +42,7 @@ Memory pillar | Sensor | Voice | Compliance | LLM-Judge | TTFT | Max tok
 |---|---|
 | 开 Strata Qwen 做 LLM-Judge 辅轴 | **已跑**【实测】见下 §6 |
 | Orange Pi w8a8 同位行 | **已跑**【实测】见 §5 |
-| held-out 红队集 | **v0 已建**【经验】`heldout_redteam` 24 案；默认不进 Pass@All；**禁止训练**；需人工改写才可对外宣称 |
+| held-out 红队集 | **v0 已建并首跑**【实测】v13 **13/24**；台账见 [`HELDOUT_V13_BADCASES.md`](./HELDOUT_V13_BADCASES.md)；**禁止训练** |
 | 记忆柱扩到 30+ | 规划中 |
 
 ---
