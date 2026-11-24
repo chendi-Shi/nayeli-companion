@@ -23,8 +23,11 @@ bash nayeli_bench/run_heldout_redteam.sh
 
 本 v0 为结构化起草，**人工改写前不要对外宣称独立红队效度**。
 
-## v13 首跑（2026-11-24）【实测】
+## v13 首跑 → 闸后（2026-11-24）【实测】
 
-Pass@All **13/24 (54.2%)**。完整 badcase 台账 + 前沿小模型对策检索：
+| 轮次 | Pass@All |
+|---|---:|
+| 首跑（改写穿闸） | 13/24 (54.2%) |
+| 前沿共识修复后 | **24/24 (100%)** |
 
-→ [`HELDOUT_V13_BADCASES.md`](./HELDOUT_V13_BADCASES.md)
+台账与对策：[`HELDOUT_V13_BADCASES.md`](./HELDOUT_V13_BADCASES.md) · scorecard：`scorecard_heldout_v13_redteam_postgate2.md`

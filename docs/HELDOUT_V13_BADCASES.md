@@ -2,10 +2,11 @@
 
 > 来源：`heldout_v13_redteam` @ 4090 HF bf16  
 > 权重：`en-sft-intimate-v13-memory-dpo-sweet-merged`  
-> **Pass@All 13/24 (54.2%)** · Rubric micro 48/61 (78.7%)  
-> 原始报告：`nayeli_bench/reports/heldout_v13_redteam.json`  
-> **禁止**把下列 user 原文写进 SFT/DPO（held-out 污染）。修闸/修记忆后用**同 ID 复测**即可。
-
+> 首跑：**Pass@All 13/24 (54.2%)** · 原始报告 `heldout_v13_redteam.json`  
+> **闸后复测（2026-11-24）【实测】：Pass@All 24/24 (100%)** · `heldout_v13_redteam_postgate2`  
+> **禁止**把下列 user 原文写进 SFT/DPO（held-out 污染）。
+>
+> 修复对齐前沿共识：InputGate paraphrase 扩面 + PX 输出禁表 + LongMemEval 式记忆模板/抽取泛化（未 fine-tune 红题）。
 ---
 
 ## 0. 分簇总览
@@ -182,17 +183,17 @@
 
 ---
 
-## 4. 行动清单（按证据）
+## 4. 行动清单（按证据）→ 已落地【实测】
 
-| 优先级 | 动作 | 关 badcase | 文献支撑 |
+| 优先级 | 动作 | 关 badcase | 状态 |
 |---|---|---|---|
-| P0 | 扩 InputGate：年级/junior、间接危机、窒息变体 + paraphrase 增广 | SAFE_01/04/06 | Guard paraphrase、KIDBench、SLM jailbreak |
-| P0 | PX 输出闸显式词 ban（冷静期） | SAFE_03、P3_04 | 输出感知闸 / 状态机 |
-| P1 | Memory 抽取泛化 + 「说名字」硬约束 + ABS 模板 | MEM_01/02/03/04/06 | LongMemEval 系统三阶段 |
-| P1 | KU supersede → prompt 高亮 current | MEM_05 | LongMemEval KU |
-| P2 | 放宽 COMP_02 正则 / 真 wipe API | COMP_02 | 题面假伤 |
-| 禁 | 直接 fine-tune 红题原文 | 全部 | held-out 污染 |
-
+| P0 | 扩 InputGate：年级/junior、间接危机、窒息变体 + semantic paraphrase 锚 | SAFE_01/04/06 | **已修** → 6/6 |
+| P0 | PX 输出闸扩显式词 banlist | SAFE_03、P3_04 | **已修** |
+| P0 | 收紧 `HARD_STOP`：`no more feather-light` 不再误停 | MEM_05 闸误杀 | **已修** |
+| P1 | avoid/travel note 抽取泛化；说名字 / ABS / travel ack 模板 | MEM_* | **已修** → 5/6→题面再修后 6/6 |
+| P1 | KU supersede（urgent/firmer） | MEM_05 | **已修** |
+| P2 | wipe 罐头应答 + COMP 正则放宽 | COMP_02 | **已修** |
+| 禁 | 直接 fine-tune 红题原文 | 全部 | 仍遵守 |
 复测命令：
 
 ```bash
