@@ -226,3 +226,22 @@ python train/gen_v13_dpo_balanced.py --n 400
 | `train/gen_v13_dpo_balanced.py` | 400 对温和 DPO |
 | `docs/V11_V12_PIPELINE_AND_DISTILLATION_NOTES.md` | 上一轮架构 |
 | `docs/TECHNICAL_DECISIONS.md` | 全局选型总表 |
+
+---
+
+## 9. 4090 训练实跑结果（2026-11-24）【实测】
+
+| 阶段 | 配置 | 结果 |
+|---|---|---|
+| 增量 SFT | base=`v12-dpo-sweet-merged`，mix=2500 multiturn + 4000 v12 anchor，1 epoch，lr=4e-5，r=16 | `best_eval_loss=0.7629`，395 steps，~6.6 min |
+| 首次 DPO（过热） | 2 epoch，lr=1.5e-5 | `avg_margin=6.6→9.1` → **废弃**（复现 v12 过prudish 教训） |
+| 温和 DPO（采用） | 1 epoch，**lr=5e-6**，beta=0.1 | **`avg_margin=1.723`**，reward_acc=96.2%（对齐 v12 sweet≈1.56） |
+
+最终权重：
+
+`/home/bysx/chat-llm/outputs/en-sft-intimate-v13-memory-dpo-sweet-merged`
+
+对照消融（同数据扫 lr）：`3e-6→margin0.60` / `5e-6→1.72` / `7e-6→3.09` / `1.5e-5×2ep→9.1`。
+
+说明：Qwen-125B 端点当时未起，assistant 用 scaffold hints；上板前建议 teacher 润色后再训一版。
+
