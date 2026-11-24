@@ -256,3 +256,20 @@ MiniCPM5 在 RKLLM 上有两个已知坑：runtime 内置 tokenizer 有 bug；pr
 - CI 里：`pytest`，不加载模型。验证闸门行为和 golden 快照不变、正常用例不误杀、录下来的坏回复经闸后合规。
 - **为什么不在 CI 里跑真模型**：需要 GPU/板子；GitHub 托管 runner 没有。需要时可以挂自托管 runner 到 4090。
 - **golden 快照测试的含义**：改规则 → CI 红 → 人工看 diff → 有意识地重新生成快照。这样改规则不会悄悄放过或误杀别的。
+
+---
+
+## 14. v13 记忆生命周期 + 多轮后训练（摘要）
+
+| | |
+|---|---|
+| **选了** | 规则 CRUD + 互斥组 Supersession + `mem_miss` 状态锚点；~2500 段 DynSess 式多轮 scaffold；400 对温和 DPO（margin≈1.5） |
+| **证据** | 【实测】`test_8` 全过、scaffold `validate_errors=0`；训练 A/B 待 GPU。【经验】对齐 Fortunate Recall / Mem0 / RLAAR 问题定义 |
+| **详细对照** | 见 [`V13_MEMORY_MULTITURN_POSTTRAINING.md`](./V13_MEMORY_MULTITURN_POSTTRAINING.md) |
+
+**为什么不选 Memory-R1 / Zep / 强 DPO / 立刻换 2B 基座** —— 短答：
+
+- Memory-R1 / 生成式写记忆：窄域高后果场景里，可审计规则比 RL 写库更安全；板上也训不动 agent。【约束】+【经验】
+- Zep 时序图：RAM/依赖炸端侧。【约束】
+- 强 DPO（margin≈6）：v12 【实测】过prudish，亲密主动性塌缩；v13 锁 `margin_hint=1.5`。
+- 换 Qwen3.5-2B：RKLLM 工具链重验成本高，排在记忆/多轮之后。【未试】延期。
