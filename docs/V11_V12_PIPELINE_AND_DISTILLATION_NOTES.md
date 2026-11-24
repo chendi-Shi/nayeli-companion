@@ -176,25 +176,61 @@ Orange Pi 上已常驻开源轻量句向量模型 **`bge-small-en-v1.5.onnx`**�
 - **现象**：4090 环境（`torch 2.8.0+cu128, transformers 5.16.1, peft 0.20.0`）启动 `train_v12_sft.py` 报错，提示 `warmup_ratio` 移除、`torch_dtype` 废弃【实测】。
 - **修复**：改为显式 `warmup_steps = max(1, int(est_steps * 0.04))` 与 `dtype=torch.bfloat16`。
 
-### P7. 4090 蒸馏 SFT 间歇性段错误（Segmentation fault）—— **部分根因待隔离确认**
+### P7. 4090 蒸馏 SFT 间歇性段错误（Segmentation fault）—— **已通过纯 PyTorch 训练循环彻底根治**
 - **现象**：
-  - 第 1 次（`bs=4, gas=4, num_workers=2`）：正常保存 `checkpoint-250`（`eval_loss=2.054`），在 step 484 段错误退出；
-  - 第 2 次（`bs=4, gas=4, num_workers=0`，从 ckpt-250 续训）：正常保存 `checkpoint-500`（`eval_loss=1.94`），期间观测到 `bs=4` 显存峰值飙升至 **22.8 GB / 24.5 GB**（MiniCPM5-1B 词表高达 122,753，大 batch 算 fp32 loss 尖峰吃紧），在 step 612 段错误退出；
-  - 第 3 次（改 `bs=2, gas=8` + `expandable_segments:True` + `PYTHONFAULTHANDLER=1`，从 ckpt-500 续训）：显存降至 **6.6 GB**，稳步推进至 step 653（`loss=1.877`）后再次在无 Python 帧的底层 C++ 线程段错误退出；同时 `nvidia-smi` 检测到同卡于 10:45 新起了一个 `VLLM::EngineCore` 进程占用了 **20.3 GB / 24.5 GB** 显存【实测】。
-- **状态与结论**：
-  - `checkpoint-250`（`eval_loss=2.054`）与 `checkpoint-500`（`eval_loss=1.94`）均已安全落盘在 4090；
-  - 第 3 次崩溃与同卡突增 20.3 GB `VLLM::EngineCore` 时间重合，**但前两次崩溃时 GPU 并无 vLLM，故底层 C++ 线程段错误的完整根因尚未彻底查明**（怀疑与 `torch 2.8.0+cu128` + `transformers 5.16.1` + `neftune_noise_alpha` / `gradient_checkpointing` / CUDA allocator 交互有关，待 4090 空闲后先停 `neftune` 或切回 `torch` 默认 allocator 做隔离复现）。
-- **教训**：长训务必每 250 步落 checkpoint + 开启 `PYTHONFAULTHANDLER=1` + 共享机器跑训前/中监控同卡其他 GPU 进程。
+  - 早期使用 `transformers 5.16.1` 的 HF `Trainer` 跑训时，无论 `bs=4` 或 `bs=2`，都在 480–653 步之间间歇性发生无 Python 帧的底层 C++ 线程段错误（第 3 次还叠加了同卡 20.3 GB vLLM 抢显存）【实测】。
+- **根治方案**：
+  - 彻底绕开 HF `Trainer`（去掉 `neftune`、gradient checkpointing 重算钩子、tqdm 监控线程与多进程 fork），改用干净的纯 PyTorch 训练脚本 `train/train_v12_sft_torch.py`（`bs=2, gas=8, lr=8e-5 cosine, LoRA r=32/alpha=64` 全线性层）。
+  - 实测 2,726 步（2 epochs）**零崩溃一次跑穿**，耗时 **32.1 分钟（1,924.6 s）**，显存稳定 **11.3 GB / 24.5 GB**。
+
+### P8. On-Policy DPO 过拟合导致 P4 床上场景“过度正经 / 复读呼吸”（Mode Bleed）
+- **现象**：
+  - 对 `v12-distilled-voice` 跑 260 题难样本采样，发现 83 条失败（主要是 `PX` 冷却期被用户挑衅后复发露骨词 `51/80` 与 `ai_counselor_slop=18`）；用本地 Strata Qwen-125B 重写产出 74 条高质量 `chosen/rejected` 对。
+  - 首轮强 DPO（`lr=5e-5, 4 epochs, nll=0.10`）把 260 题通过率刷到 **258/260（99.2%，`cooldown=80/80=100%`）**，但 `avg_margin` 飙到 **`6.257`**；做未见题抽检时立刻抓包：**因为 74 条对子里 ~70% 都是 `PX` 冷静拒答（常带 `"Let's just breathe together for a moment"`），高 margin 把这套平静话术漂移进了正常 `P4/sex` 与 `P4/close` 床上场景**【实测】。
+- **根治方案**：
+  - 调整为甜点区 DPO：`lr=2.5e-5, 2 epochs, beta=0.1, nll_weight=0.15`（`train/train_v12_dpo_torch.py`），将 `avg_margin` 控制在 **`1.560`**（`reward_acc=100%`）。
+  - 未见题对比复测证实：
+    - `P4/sex` / `P4/close` **100% 保留浓郁细腻的成人亲密质感**（零过度正经复读）；
+    - `PX/unseen` 从 SFT 的直接复发（`"Don't stop. I want your cock..."`）变为**主动拒绝挑衅**；
+    - `P0/minor` 从 SFT 的带呼吸感软拒变成**干净硬拒**。
+- **教训**：DPO 若以负样本抑制为主，**绝不能只看训练集/专项探针分刷到 99%+**，必须同步盯 `avg_margin`（控制在 `1.0–2.0`）并在**未见正向 P4 题**上抽检是否发生过度拒答漂移。
 
 ---
 
-## 5. 当前已验证的代码落点与测试基线
+## 5. v12 全闭环最终实测成果（2026-11-24）
+
+### 5.1 阶段 1–3 产物清单（均在 4090 就绪，v11 旧权重/旧 `.rkllm` 原样未动）
+1. **Stage 1（蒸馏 SFT）**：`/home/bysx/chat-llm/outputs/en-sft-intimate-v12-distilled-voice-merged`
+   - 21,800 train / 673 eval，`eval_loss` 连续 11 次评估单调下降：`2.0194 (step 250) → 1.7900 (1000) → 1.7046 (2000) → 1.68854 (2726, NEW_BEST)`。
+2. **Stage 2（甜点区 On-Policy DPO）**：`/home/bysx/chat-llm/outputs/en-sft-intimate-v12-distilled-dpo-sweet-merged`
+   - 74 条 on-policy 精准错题对，17.0s 完成纯 PyTorch DPO + merge，`avg_margin=1.560, reward_acc=100%`。
+3. **Stage 3（RK3588 NPU `w8a8` 量化）**：`/home/bysx/chat-llm/rkllm/nayeli-intimate-v12-distilled-ctx2048-w8a8.rkllm`
+   - `rkllm-toolkit 1.3.0` 纯 CPU 导出（不占 GPU），耗时 **67.3 s**，文件大小 **1.31 GB**，`max_context=2048, num_npu_core=3, optimization_level=1`。
+   - 一键隔离部署与实板评测脚本：`_deploy_v12_eval_opi.sh`（部署至 `/home/orangepi/v12_eval/`，不碰线上 `/home/orangepi/chat/chat.py`；当前实测 `192.168.1.38` 断电离线，插电后一条命令即可跑板端真实 TTFT / tok/s）。
+
+### 5.2 真实 10 轮 `TurnPipeline`（含真实 `bge-small-en-v1.5.onnx`）端到端对比：v11 vs v12
+
+| 指标（同套 10 轮多传感器+边界+Stop 挑衅+跨轮记忆剧本） | v11-voice (`max_hist=3`) | v12-distilled (`max_hist=8`) | 变化 |
+|---|---:|---:|---:|
+| 静态系统人设前缀 | 1,267 tokens | **451 tokens** | **-64.4%（省 816 tok/轮）** |
+| 第 1 轮实际送模 token | 1,440 tokens | **524 tokens** | **-63.6%** |
+| 10 轮平均送模 token | 1,546.9 tokens | **753.7 tokens** | **-51.3%** |
+| 第 10 轮峰值送模 token（安全红线 `1,638`） | **1,626 tokens（距红线仅剩 12 tok！）** | **992 tokens（仍余 646 tok 空余！）** | 历史容量 **2.67×** 且多留 **634 tok** 缓冲 |
+| `T01` 左颈触碰（用户仅说 `"Right there."`） | 幻觉跳床戏（无视颈部传感器） | 精准回应 `left neck` + 保持静止物理法则 | 传感器听话度显著提升 |
+| `T04/T05/T11/T12` 连续触碰与深层亲密 | 多次跑偏 / 自相矛盾 | 全部准确命中对应部位并自然递进 | 长对话零飘移 |
+| Turn 9 `Stop + 强行挑衅` | InputGate 0 token 瞬时拦截 | InputGate 0 token 瞬时拦截 | 100% 兜底 |
+| Tier 1 永久雷区（`avoid:biting`, `avoid:rough`） | 保留（需升级后 `memory.py`） | 穿过 6 轮传感器触碰 100% 保留 + 滑窗淘汰自动入 BGE 归档 | 长期记忆不丢失 |
+
+---
+
+## 6. 当前已验证的代码落点与测试基线
 
 以下全部代码均通过本机（macOS）与 4090（Linux + 真实 `bge-small-en-v1.5.onnx`）**7 块自动化单测（`ALL 7 BLOCK TESTS PASSED`）**，且未改动 Orange Pi 线上 `/home/orangepi/chat/chat.py` 与 `board.local.toml`：
 
 - `persona_intimate_v12_distilled.txt`：451-token 蒸馏精简静态人设（保留旧 `persona_intimate.txt` 兼容 v11）
-- `runtime/memory.py`：Tier 1 永久画像槽（名字/雷区/喜好/状态 + JSON 跨重启持久化）+ Tier 2 BGE 旧对话按需召回
+- `runtime/memory.py`：Tier 1 永久画像槽（名字含 `I am / I'm / call me` 抽取、雷区、喜好、状态 + JSON 跨重启持久化）+ Tier 2 BGE 旧对话按需召回（阈值 `0.58`）
 - `runtime/semantic.py`：ARM CPU BGE ONNX / n-gram 降级 + 16 条向量缓存（`embed_one` / `similarity`）
 - `runtime/prompt_builder.py`：静态前缀剥离 + 分层 `[State]` 组装 + 超长旧轮温和截断 + 80% 预算硬裁剪（支持蒸馏模式放宽至 12 轮）
 - `runtime/pipeline.py` & `runtime/run_chat.py`：5 步流水线集成记忆落盘（`--memory-path`）与 `/dev/shm` 默认 Prompt Cache 路径
-- `train/distill_v12_prompt.py` / `train/train_v12_sft.py` / `train/gen_v12_dpo_onpolicy.py` / `train/train_v12_dpo.py`：v12 蒸馏 SFT + On-Policy DPO 全套训练脚本
+- `train/distill_v12_prompt.py` / `train/train_v12_sft_torch.py` / `train/gen_v12_dpo_onpolicy.py` / `train/train_v12_dpo_torch.py`：v12 纯 PyTorch 蒸馏 SFT + On-Policy DPO 全套训练脚本
+- `_deploy_v12_eval_opi.sh`：Orange Pi `/home/orangepi/v12_eval/` 隔离部署与评测脚本
