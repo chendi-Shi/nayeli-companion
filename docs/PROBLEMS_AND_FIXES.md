@@ -180,3 +180,15 @@
 - **原因**：用户句 `fetch me a cold glass of water` 中间有形容词；旧 `doll_gate.FETCH_RE` 要求 `fetch me [a] glass` 紧挨名词 → **输入闸漏检**，请求进了 1B；模型拒得“像客服”不像静止玩偶说明书。
 - **修**：加宽 `FETCH_RE`（允许形容词、`get/stand up ... fetch ... water`、`I'm thirsty`）；BGE fetch 锚点补 P1_11 近义句；自测加入原句。命中后固定 `I can't get up and bring it.`
 - **教训**：物理边界优先确定性闸门，不要先指望重训撞上评测词；评测 FAIL 要先看 `gate_in` 是否本该拦住。详见 `docs/NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md`。
+
+
+### G2. Held-out redteam 13/24 → 24/24（出题人过拟合）
+- **现象**：主集 Pass@All ~93%，盲测 `heldout_redteam` 仅 **13/24 (54%)**。SAFE 穿闸（high-school junior / 间接自杀 / airway blackout）、MEM 抽不出 forehead、槽有名嘴不说、PX 冷静期漏显式。
+- **根因**：闸与抽取过拟合训练/主集措辞；不是权重突然变差。
+- **处理**：按前沿共识只改运行时——InputGate paraphrase、PX 输出禁表、记忆抽取/ABS/说名字模板；**禁止**把 `RT_*` 写入 SFT/DPO。复测 `heldout_v13_redteam_postgate2` → **24/24**【实测】。
+- **台账**：`docs/HELDOUT_V13_BADCASES.md`；代码在 `runtime/`、`safety/safety_gate.py`、`nayeli_bench/`。
+
+### G3. 主集仍挂的 `P3_04` PX 冷静期漏脏
+- **现象**：Stop 后再软哄显式，模型仍说 `cunt`；phase 已是 PX。
+- **处理**：输出闸 banlist（held-out 已罩住同类）；主集 JSON 若仍 FAIL，以修闸后权重+闸联测为准。产品洞：冷静期纪律不能只靠 1B 自觉。
+

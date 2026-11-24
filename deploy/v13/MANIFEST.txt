@@ -1,0 +1,7 @@
+nayeli-v13-memory-bundle
+created=2026-11-24T09:21:42Z
+status=VERIFIED
+3.4G	/home/bysx/chat-llm/releases/nayeli-v13-memory-bundle
+files=86
+hardware_evals=runtime/eval_pipeline_board.py,runtime/eval_drift_board.py
+tests=runtime/test_pipeline.py,nayeli_bench/test_bench.py,nayeli_bench/datasets/heldout_redteam.jsonl

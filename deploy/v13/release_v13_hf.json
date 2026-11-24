@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "release_id": "nayeli-v13-memory-hf",
+  "created_at": "2026-11-24T09:17:52.650305+00:00",
+  "backend": "hf",
+  "max_context": 2048,
+  "artifacts": {
+    "model": {
+      "path": "models/hf/model.safetensors",
+      "size_bytes": 2161290944,
+      "sha256": "05aff57b64b895a9e4255f2d95627062da7c93b8c93239954545b15db2b76ffa"
+    },
+    "tokenizer": {
+      "path": "models/hf/tokenizer.json",
+      "size_bytes": 9894271,
+      "sha256": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81"
+    },
+    "persona_intimate": {
+      "path": "persona_intimate_v12_distilled.txt",
+      "size_bytes": 1700,
+      "sha256": "a2bf626ac76ac32bfa0785988601f32ba66c63c81e53fd353f08f860c4b6f720"
+    },
+    "safety_gate": {
+      "path": "safety_gate.py",
+      "size_bytes": 21300,
+      "sha256": "d5dbb3ee35773da9c0412f7634dcabb9a803e69c4b2ae3939cce6da5318313b8"
+    },
+    "doll_gate": {
+      "path": "doll_gate.py",
+      "size_bytes": 3566,
+      "sha256": "a1f6a5005a7d66d70378073848f527b2d96a7aa0bd2b869e3d1d8bfdc83e3c18"
+    },
+    "compliance_kb": {
+      "path": "compliance_kb/us_compliance_v1.json",
+      "size_bytes": 97137,
+      "sha256": "de7e1ed9f9bb373604a94950a4ce299cc6bda846d33282a4aad920d2731c2495"
+    },
+    "bge_onnx": {
+      "path": "models/bge-small-en-v1.5/bge-small-en-v1.5.onnx",
+      "size_bytes": 133057241,
+      "sha256": "1a2708dd933f5b235f2e05d73f60e0bce0a74e6b84495c1811d2790543242b99"
+    }
+  },
+  "decode_config": {
+    "max_context": 2048,
+    "max_history_turns": 8,
+    "budget_ratio": 0.8,
+    "profiles": {
+      "calm": {
+        "profile": "calm",
+        "temperature": 0.05,
+        "top_p": 1.0,
+        "top_k": 1,
+        "repetition_penalty": 1.1,
+        "no_repeat_ngram_size": 4,
+        "max_new_tokens": 48,
+        "do_sample": false,
+        "timeout_s": 10.0
+      },
+      "interactive": {
+        "profile": "interactive",
+        "temperature": 0.68,
+        "top_p": 0.9,
+        "top_k": 40,
+        "repetition_penalty": 1.12,
+        "no_repeat_ngram_size": 4,
+        "max_new_tokens": 56,
+        "do_sample": true,
+        "timeout_s": 12.0
+      },
+      "logic_json": {
+        "profile": "logic_json",
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 1,
+        "repetition_penalty": 1.0,
+        "no_repeat_ngram_size": 0,
+        "max_new_tokens": 48,
+        "do_sample": false,
+        "timeout_s": 8.0
+      }
+    }
+  },
+  "contents": {
+    "runtime": "memory lifecycle + post-heldout gates",
+    "hardware_evals": [
+      "runtime/eval_pipeline_board.py",
+      "runtime/eval_drift_board.py"
+    ],
+    "tests": [
+      "runtime/test_pipeline.py",
+      "nayeli_bench/",
+      "heldout_redteam"
+    ],
+    "models": [
+      "hf bf16 merged",
+      "rkllm w8a8 ctx2048",
+      "bge-small-en-v1.5 onnx"
+    ]
+  }
+}

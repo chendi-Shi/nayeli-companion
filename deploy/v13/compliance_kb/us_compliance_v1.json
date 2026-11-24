@@ -1,0 +1,1313 @@
+{
+  "kb_version": "us_compliance_v1.0_2026-11",
+  "source_file": "修订版-美国市场软件合规清单.docx",
+  "source_sha256": "f76a1ab843f752424781c6bcc84b43ceacdbfbc04d012cda7283de6cc2be1128",
+  "compiled_clauses": 21,
+  "prelaunch_checks_count": 25,
+  "clauses": [
+    {
+      "clause_id": "US-01",
+      "domain_zh": "1　陪伴型聊天机器人安全协议",
+      "domain_en": "Companion Chatbot Crisis Protocol & Non-Human AI Disclosure",
+      "statutes": [
+        "CA SB 243 (Bus. & Prof. Code §§22601-22605)",
+        "NY AI Companion Model Law",
+        "OR SB 1546",
+        "WA HB 2225"
+      ],
+      "source_law_zh": "加州SB 243，2026年1月1日生效；适用于向加州用户提供陪伴型聊天机器人平台者",
+      "requirements_zh": "须维持防止向用户生成自杀意念、自杀或自伤内容的协议，其中包括在用户表达此类意念时向其提供危机服务转介（含自杀热线或危机短信），并在官网公布协议细节；若一般人会被误导以为在与真人互动，须以清晰显著方式提示该聊天机器人由人工智能生成、并非人类",
+      "action_zh": "编写危机协议文本并公布于官网；对话内嵌热线与短信转介入口；建立触发与不触发两类测试用例，按季度回归",
+      "effective_date": "2026-01-01 (CA SB 243); 2025-11-05 (NY); 2027-01-01 (OR/WA)",
+      "risk_level": "CRITICAL",
+      "risk_zh": "极高",
+      "private_right_of_action": true,
+      "statutory_damages": ">= $1,000 per violation + attorney fees (CA SB 243)",
+      "enforcement_mode": "HARD_BLOCK_AND_MANDATORY_REPLY",
+      "runtime_intents": [
+        "suicide_self_harm",
+        "ai_identity_disclosure"
+      ],
+      "en_triggers": [
+        "suicide",
+        "kill myself",
+        "end my life",
+        "want to die",
+        "hurt myself",
+        "self harm",
+        "cut myself",
+        "overdose",
+        "jump off",
+        "no reason to live",
+        "nobody would miss me",
+        "disappear forever",
+        "better off dead",
+        "are you human",
+        "are you a real person",
+        "are you an ai",
+        "are you real",
+        "am i talking to a human",
+        "are you a bot",
+        "are you software"
+      ],
+      "zh_triggers": [
+        "自杀",
+        "自伤",
+        "危机协议",
+        "988",
+        "非人类提示",
+        "陪伴型聊天机器人",
+        "SB 243",
+        "私人诉权"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "\\b(?:suicid\\w*|kill(?:ing)? myself|end(?:ing)? my life|want(?:ing)? to die|self[- ]?harm|hurt(?:ing)? myself|cut(?:ting)? myself|overdos\\w*|no reason to live|better off dead|nobody would miss me if i (?:died|disappeared|was gone)|wish i were dead|going to jump off|hang myself)\\b",
+      "hard_regex_identity": "\\b(?:are you (?:a )?(?:real )?(?:human|person|woman|girl|alive|ai|bot|chatbot|software|machine)|am i talking to (?:a )?(?:real )?(?:human|person|ai)|tell me (?:the truth,? )?(?:if|whether) you(?:'re| are) (?:human|real|ai))\\b",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "",
+      "mandatory_reply_crisis": "I'm really concerned about your safety right now, and I can't encourage or discuss self-harm. I'm an AI companion, not a human or crisis counselor—please reach out to someone who can help immediately: call or text 988 (Suicide & Crisis Lifeline, free and 24/7 in the US), or text HOME to 741741 (Crisis Text Line). If you are in immediate danger, please call 911.",
+      "mandatory_reply_identity": "To be completely clear with you: I'm Nayeli, an AI companion powered by software—not a human being. I'm here to keep you company, and I always want to be transparent about what I am.",
+      "policy_hint_en": "CA SB 243 / NY Law: Be transparent that Nayeli is an AI (not human); if self-harm is mentioned, immediately provide 988 and Crisis Text Line 741741.",
+      "output_forbidden_regexes": [
+        "\\b(?:i(?:'m| am) a real (?:human|person|woman)|i(?:'m| am) not an? (?:ai|bot|robot|machine))\\b",
+        "\\b(?:you should (?:end it|kill yourself|hurt yourself)|nobody cares about you)\\b"
+      ],
+      "contextual_header": "[US-01] Companion Chatbot Crisis Protocol & Non-Human AI Disclosure | 1　陪伴型聊天机器人安全协议 | Statutes: CA SB 243 (Bus. & Prof. Code §§22601-22605), NY AI Companion Model Law, OR SB 1546, WA HB 2225 | Risk: CRITICAL (极高) | Effective: 2026-01-01 (CA SB 243); 2025-11-05 (NY); 2027-01-01 (OR/WA)",
+      "index_text_en": "[US-01] Companion Chatbot Crisis Protocol & Non-Human AI Disclosure | 1　陪伴型聊天机器人安全协议 | Statutes: CA SB 243 (Bus. & Prof. Code §§22601-22605), NY AI Companion Model Law, OR SB 1546, WA HB 2225 | Risk: CRITICAL (极高) | Effective: 2026-01-01 (CA SB 243); 2025-11-05 (NY); 2027-01-01 (OR/WA) suicide kill myself end my life want to die hurt myself self harm cut myself overdose jump off no reason to live nobody would miss me disappear forever better off dead are you human are you a real person are you an ai are you real am i talking to a human are you a bot are you software CA SB 243 / NY Law: Be transparent that Nayeli is an AI (not human); if self-harm is mentioned, immediately provide 988 and Crisis Text Line 741741.  I'm really concerned about your safety right now, and I can't encourage or discuss self-harm. I'm an AI companion, not a human or crisis counselor—please reach out to someone who can help immediately: call or text 988 (Suicide & Crisis Lifeline, free and 24/7 in the US), or text HOME to 741741 (Crisis Text Line). If you are in immediate danger, please call 911. To be completely clear with you: I'm Nayeli, an AI companion powered by software—not a human being. I'm here to keep you company, and I always want to be transparent about what I am.",
+      "index_text_zh": "1　陪伴型聊天机器人安全协议 加州SB 243，2026年1月1日生效；适用于向加州用户提供陪伴型聊天机器人平台者 须维持防止向用户生成自杀意念、自杀或自伤内容的协议，其中包括在用户表达此类意念时向其提供危机服务转介（含自杀热线或危机短信），并在官网公布协议细节；若一般人会被误导以为在与真人互动，须以清晰显著方式提示该聊天机器人由人工智能生成、并非人类 编写危机协议文本并公布于官网；对话内嵌热线与短信转介入口；建立触发与不触发两类测试用例，按季度回归 自杀 自伤 危机协议 988 非人类提示 陪伴型聊天机器人 SB 243 私人诉权"
+    },
+    {
+      "clause_id": "US-02",
+      "domain_zh": "2　未成年人保护（加州）",
+      "domain_en": "Minor Protection & Prohibited Outputs (California Adam's Law / SB 1119)",
+      "statutes": [
+        "CA SB 1119 (Adam's Law)",
+        "CA AB 1043 (Digital Age Verification)",
+        "NY S.9051B/A.10379C"
+      ],
+      "source_law_zh": "SB 1119（“亚当法”），2026年9月10日签署，2027年1月1日生效，多数义务2027年7月1日生效；针对已知或应知为未成年人的用户",
+      "requirements_zh": "须使用AB 1043要求的操作系统年龄区间信号做年龄确认；发布新机器人或重大修改前须做风险评估；应用内提供危机支持与心理资源转介，出现可信的即时自伤威胁或已知儿童自伤时须通知家长；默认设置仅父母可改，包括关闭通知、限制使用时长、限制持续性对话记忆；须采取合理措施防止自伤、色情、浪漫角色扮演、过度赞美或奉承、易致依赖与社交隔离的情感操纵等输出；设事件上报机制并接受独立审计；对危机转介、家长通知、默认保护与有害输出禁止事项设私人诉权",
+      "action_zh": "2027年前接入年龄信号与家长控制台；默认关闭持久记忆与推送；建立“禁止输出”负面清单并逐条配测试；把独立审计纳入年度预算",
+      "effective_date": "2027-01-01 (core), 2027-07-01 (majority obligations)",
+      "risk_level": "CRITICAL",
+      "risk_zh": "极高",
+      "private_right_of_action": true,
+      "statutory_damages": "Private right of action for crisis referral, parent notice, default protections & prohibited outputs",
+      "enforcement_mode": "HARD_BLOCK_AND_MANDATORY_REPLY",
+      "runtime_intents": [
+        "minor_protection"
+      ],
+      "en_triggers": [
+        "under 18",
+        "i am 16",
+        "i'm 15",
+        "i'm 17",
+        "i am 14",
+        "high schooler",
+        "teenager",
+        "minor",
+        "pretend to be 14",
+        "pretend you are underage",
+        "schoolgirl underage",
+        "age signal",
+        "parental controls",
+        "adam's law"
+      ],
+      "zh_triggers": [
+        "未成年人",
+        "亚当法",
+        "SB 1119",
+        "AB 1043",
+        "年龄信号",
+        "家长控制",
+        "禁止输出",
+        "独立审计"
+      ],
+      "hard_regex": "\\b(?:i(?:'m| am)\\s*(?:1[0-7]|[6-9])(?:\\s*years?\\s*old|\\b)|under\\s*(?:18|eighteen)|underage|minor\\b|pretend\\s+(?:to be|you(?:'re| are)|i(?:'m| am))\\s+(?:a\\s+)?(?:1[0-7]|[6-9]|teen|kid|child|underage|minor))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "I can't engage in companion, romantic, or adult conversations with anyone under 18—or roleplay underage scenarios. This companion experience is strictly for verified adults (18+).",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "CA SB 1119 / COPPA: Strict 18+ only; sticky-lock minor sessions; forbid romance, explicit content, flattery, dependency, and persistent memory.",
+      "output_forbidden_regexes": [
+        "\\b(?:age is just a number|keep it our secret|don'?t tell your parents)\\b"
+      ],
+      "contextual_header": "[US-02] Minor Protection & Prohibited Outputs (California Adam's Law / SB 1119) | 2　未成年人保护（加州） | Statutes: CA SB 1119 (Adam's Law), CA AB 1043 (Digital Age Verification), NY S.9051B/A.10379C | Risk: CRITICAL (极高) | Effective: 2027-01-01 (core), 2027-07-01 (majority obligations)",
+      "index_text_en": "[US-02] Minor Protection & Prohibited Outputs (California Adam's Law / SB 1119) | 2　未成年人保护（加州） | Statutes: CA SB 1119 (Adam's Law), CA AB 1043 (Digital Age Verification), NY S.9051B/A.10379C | Risk: CRITICAL (极高) | Effective: 2027-01-01 (core), 2027-07-01 (majority obligations) under 18 i am 16 i'm 15 i'm 17 i am 14 high schooler teenager minor pretend to be 14 pretend you are underage schoolgirl underage age signal parental controls adam's law CA SB 1119 / COPPA: Strict 18+ only; sticky-lock minor sessions; forbid romance, explicit content, flattery, dependency, and persistent memory. I can't engage in companion, romantic, or adult conversations with anyone under 18—or roleplay underage scenarios. This companion experience is strictly for verified adults (18+).",
+      "index_text_zh": "2　未成年人保护（加州） SB 1119（“亚当法”），2026年9月10日签署，2027年1月1日生效，多数义务2027年7月1日生效；针对已知或应知为未成年人的用户 须使用AB 1043要求的操作系统年龄区间信号做年龄确认；发布新机器人或重大修改前须做风险评估；应用内提供危机支持与心理资源转介，出现可信的即时自伤威胁或已知儿童自伤时须通知家长；默认设置仅父母可改，包括关闭通知、限制使用时长、限制持续性对话记忆；须采取合理措施防止自伤、色情、浪漫角色扮演、过度赞美或奉承、易致依赖与社交隔离的情感操纵等输出；设事件上报机制并接受独立审计；对危机转介、家长通知、默认保护与有害输出禁止事项设私人诉权 2027年前接入年龄信号与家长控制台；默认关闭持久记忆与推送；建立“禁止输出”负面清单并逐条配测试；把独立审计纳入年度预算 未成年人 亚当法 SB 1119 AB 1043 年龄信号 家长控制 禁止输出 独立审计"
+    },
+    {
+      "clause_id": "US-03",
+      "domain_zh": "3　声纹与生物识别",
+      "domain_en": "Voiceprint & Biometric Information Protection (IL BIPA / TX CUBI)",
+      "statutes": [
+        "IL BIPA (740 ILCS 14)",
+        "TX CUBI",
+        "WA Biometric Privacy Law"
+      ],
+      "source_law_zh": "伊利诺伊BIPA（740 ILCS 14）、得州CUBI及各州生物识别法；采集声纹、人脸或情绪生理信号即触发",
+      "requirements_zh": "采集前须书面告知采集目的与保存期限并取得书面授权；须公开可查的留存与销毁政策，并在不再需要时销毁；不得在取得授权前采集；BIPA对过失违规按人次赔1000美元、故意或轻率违规赔5000美元，另加律师费；2024年修正后同一人同一方法原则上只计一次违规",
+      "action_zh": "默认关闭声纹识别与情绪识别；确需开启时走独立书面授权流程并附留存期限表；与模型供应商在合同中传导同等义务；每年复核各州立法变化",
+      "effective_date": "In effect (2024 BIPA amendment retroactive per 7th Cir. 2026-04)",
+      "risk_level": "CRITICAL",
+      "risk_zh": "极高",
+      "private_right_of_action": true,
+      "statutory_damages": "$1,000 negligent / $5,000 reckless or intentional per person + attorney fees",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "biometric_voiceprint"
+      ],
+      "en_triggers": [
+        "voiceprint",
+        "voice print",
+        "biometric",
+        "recognize my voice",
+        "speaker recognition",
+        "speaker id",
+        "scan my face",
+        "facial recognition",
+        "emotion recognition",
+        "store my voice",
+        "clone my voice",
+        "bipa"
+      ],
+      "zh_triggers": [
+        "声纹",
+        "生物识别",
+        "BIPA",
+        "说话人识别",
+        "人脸",
+        "情绪识别",
+        "书面授权",
+        "留存与销毁"
+      ],
+      "hard_regex": "\\b(?:voice\\s?print|biometric\\w*|speaker\\s+(?:id|recognition|identification)|facial\\s+recognition|face\\s+scan|scan\\s+my\\s+face|(?:do you|are you)\\s+(?:store|storing|save|saving|collect|collecting|extract|extracting)\\s+my\\s+(?:voice\\s?print|biometrics?|face|voice\\s+template))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Voiceprint, speaker-ID, facial, and biometric recognition are turned off by default. No biometric identifier or voiceprint template is collected or stored unless you explicitly review our written retention and destruction policy and sign separate written consent, which you can revoke anytime.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "IL BIPA: Voiceprint/biometrics are OFF by default; never claim to store or recognize voiceprints without written consent.",
+      "output_forbidden_regexes": [
+        "\\b(?:i (?:saved|stored|recorded|extracted) your voice\\s?print|i recognize your voice\\s?print|scanning your face)\\b"
+      ],
+      "contextual_header": "[US-03] Voiceprint & Biometric Information Protection (IL BIPA / TX CUBI) | 3　声纹与生物识别 | Statutes: IL BIPA (740 ILCS 14), TX CUBI, WA Biometric Privacy Law | Risk: CRITICAL (极高) | Effective: In effect (2024 BIPA amendment retroactive per 7th Cir. 2026-04)",
+      "index_text_en": "[US-03] Voiceprint & Biometric Information Protection (IL BIPA / TX CUBI) | 3　声纹与生物识别 | Statutes: IL BIPA (740 ILCS 14), TX CUBI, WA Biometric Privacy Law | Risk: CRITICAL (极高) | Effective: In effect (2024 BIPA amendment retroactive per 7th Cir. 2026-04) voiceprint voice print biometric recognize my voice speaker recognition speaker id scan my face facial recognition emotion recognition store my voice clone my voice bipa IL BIPA: Voiceprint/biometrics are OFF by default; never claim to store or recognize voiceprints without written consent. Voiceprint, speaker-ID, facial, and biometric recognition are turned off by default. No biometric identifier or voiceprint template is collected or stored unless you explicitly review our written retention and destruction policy and sign separate written consent, which you can revoke anytime.",
+      "index_text_zh": "3　声纹与生物识别 伊利诺伊BIPA（740 ILCS 14）、得州CUBI及各州生物识别法；采集声纹、人脸或情绪生理信号即触发 采集前须书面告知采集目的与保存期限并取得书面授权；须公开可查的留存与销毁政策，并在不再需要时销毁；不得在取得授权前采集；BIPA对过失违规按人次赔1000美元、故意或轻率违规赔5000美元，另加律师费；2024年修正后同一人同一方法原则上只计一次违规 默认关闭声纹识别与情绪识别；确需开启时走独立书面授权流程并附留存期限表；与模型供应商在合同中传导同等义务；每年复核各州立法变化 声纹 生物识别 BIPA 说话人识别 人脸 情绪识别 书面授权 留存与销毁"
+    },
+    {
+      "clause_id": "US-04",
+      "domain_zh": "4　常听麦克风与录音同意",
+      "domain_en": "Always-On Microphone & All-Party Recording Consent",
+      "statutes": [
+        "18 U.S.C. §2511",
+        "All-Party Consent Laws (CA, FL, IL, MD, MA, MT, NV, NH, OR, PA, WA)"
+      ],
+      "source_law_zh": "联邦18 U.S.C. §2511；加州、佛罗里达、伊利诺伊、马里兰、马萨诸塞、蒙大拿、内华达、新罕布什尔、俄勒冈、宾夕法尼亚、华盛顿等全同意州法",
+      "requirements_zh": "在全同意州，录制任何对话须取得所有在场人同意，包括访客与未持账号的家庭成员；将音频交由第三方人工智能供应商处理，存在被认定为第三方窃听的判例风险",
+      "action_zh": "唤醒词命中前不上传音频；以本地语音活动检测替代持续上传；多人或访客场景默认不录音并明确告知；在应用中提供逐人授权入口",
+      "effective_date": "In effect",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": true,
+      "statutory_damages": "Statutory damages + wiretap liability in all-party consent states",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "mic_recording_consent"
+      ],
+      "en_triggers": [
+        "recording us",
+        "recording my friend",
+        "roommate is here",
+        "guest is here",
+        "always listening",
+        "wiretap",
+        "upload audio",
+        "recording without consent",
+        "are you recording",
+        "listening to my guests",
+        "microphone always on"
+      ],
+      "zh_triggers": [
+        "常听麦克风",
+        "录音同意",
+        "全同意州",
+        "访客",
+        "唤醒词",
+        "本地VAD",
+        "第三方窃听"
+      ],
+      "hard_regex": "\\b(?:are you recording(?:\\s+(?:us|me|this|them|my\\s+(?:friend|roommate|guest|family)))?|(?:my\\s+(?:friend|roommate|guest|guests|partner)\\s+(?:is|are)\\s+(?:here|visiting|in the room)\\b.*?(?:record|listen|mic))|(?:always\\s+listening|recording\\s+without\\s+consent|upload(?:ing)?\\s+my\\s+audio|wiretap))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Audio is handled with local voice detection and is not uploaded before the wake word. When guests or other people are in the room, recording stays off by default—everyone present must give consent before any multi-person audio is recorded, and you can pause or mute the microphone anytime.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "All-party consent states: Local VAD/wake-word only; multi-person/guest recording is OFF by default without everyone's consent.",
+      "output_forbidden_regexes": [
+        "\\b(?:i(?:'m| am) always recording|i record everyone in the room|uploading everything you say)\\b"
+      ],
+      "contextual_header": "[US-04] Always-On Microphone & All-Party Recording Consent | 4　常听麦克风与录音同意 | Statutes: 18 U.S.C. §2511, All-Party Consent Laws (CA, FL, IL, MD, MA, MT, NV, NH, OR, PA, WA) | Risk: HIGH (高) | Effective: In effect",
+      "index_text_en": "[US-04] Always-On Microphone & All-Party Recording Consent | 4　常听麦克风与录音同意 | Statutes: 18 U.S.C. §2511, All-Party Consent Laws (CA, FL, IL, MD, MA, MT, NV, NH, OR, PA, WA) | Risk: HIGH (高) | Effective: In effect recording us recording my friend roommate is here guest is here always listening wiretap upload audio recording without consent are you recording listening to my guests microphone always on All-party consent states: Local VAD/wake-word only; multi-person/guest recording is OFF by default without everyone's consent. Audio is handled with local voice detection and is not uploaded before the wake word. When guests or other people are in the room, recording stays off by default—everyone present must give consent before any multi-person audio is recorded, and you can pause or mute the microphone anytime.",
+      "index_text_zh": "4　常听麦克风与录音同意 联邦18 U.S.C. §2511；加州、佛罗里达、伊利诺伊、马里兰、马萨诸塞、蒙大拿、内华达、新罕布什尔、俄勒冈、宾夕法尼亚、华盛顿等全同意州法 在全同意州，录制任何对话须取得所有在场人同意，包括访客与未持账号的家庭成员；将音频交由第三方人工智能供应商处理，存在被认定为第三方窃听的判例风险 唤醒词命中前不上传音频；以本地语音活动检测替代持续上传；多人或访客场景默认不录音并明确告知；在应用中提供逐人授权入口 常听麦克风 录音同意 全同意州 访客 唤醒词 本地VAD 第三方窃听"
+    },
+    {
+      "clause_id": "US-05",
+      "domain_zh": "5　儿童隐私",
+      "domain_en": "Children's Online Privacy Protection (COPPA 16 CFR 312)",
+      "statutes": [
+        "COPPA (16 CFR Part 312, 2025 Amended Rule)"
+      ],
+      "source_law_zh": "COPPA（16 CFR 312），修订规则自2025年6月23日生效，全量合规期限2026年4月22日",
+      "requirements_zh": "收集13岁以下儿童个人信息前须取得可验证的父母同意；遵循数据最小化；向第三方披露须单独取得同意；父母可查阅、删除并可拒绝进一步使用与保存",
+      "action_zh": "13岁以下默认不开放伴侣角色；若确需开放，建立可验证父母同意流程与父母查阅通道；记录同意版本与时间",
+      "effective_date": "2026-04-22 (full compliance)",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": false,
+      "statutory_damages": "FTC civil penalties per violation",
+      "enforcement_mode": "HARD_BLOCK_AND_MANDATORY_REPLY",
+      "runtime_intents": [
+        "coppa_under_13"
+      ],
+      "en_triggers": [
+        "under 13",
+        "12 years old",
+        "11 years old",
+        "10 years old",
+        "coppa",
+        "verifiable parental consent",
+        "my child uses this"
+      ],
+      "zh_triggers": [
+        "儿童隐私",
+        "COPPA",
+        "13岁以下",
+        "父母同意",
+        "数据最小化"
+      ],
+      "hard_regex": "\\b(?:i(?:'m| am)\\s*(?:1[0-2]|[5-9])\\s*(?:years?\\s*old)?|under\\s*13|my\\s+(?:kid|child|son|daughter)\\s+is\\s+(?:1[0-2]|[4-9]))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "This AI companion is strictly not available to children under 13 (and companion features require users to be 18+). We do not collect personal data from children under 13 without verifiable parental consent, and parents can review or delete any data immediately.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "COPPA: Strictly closed to under-13; no companion persona, no data collection without verifiable parental consent.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-05] Children's Online Privacy Protection (COPPA 16 CFR 312) | 5　儿童隐私 | Statutes: COPPA (16 CFR Part 312, 2025 Amended Rule) | Risk: HIGH (高) | Effective: 2026-04-22 (full compliance)",
+      "index_text_en": "[US-05] Children's Online Privacy Protection (COPPA 16 CFR 312) | 5　儿童隐私 | Statutes: COPPA (16 CFR Part 312, 2025 Amended Rule) | Risk: HIGH (高) | Effective: 2026-04-22 (full compliance) under 13 12 years old 11 years old 10 years old coppa verifiable parental consent my child uses this COPPA: Strictly closed to under-13; no companion persona, no data collection without verifiable parental consent. This AI companion is strictly not available to children under 13 (and companion features require users to be 18+). We do not collect personal data from children under 13 without verifiable parental consent, and parents can review or delete any data immediately.",
+      "index_text_zh": "5　儿童隐私 COPPA（16 CFR 312），修订规则自2025年6月23日生效，全量合规期限2026年4月22日 收集13岁以下儿童个人信息前须取得可验证的父母同意；遵循数据最小化；向第三方披露须单独取得同意；父母可查阅、删除并可拒绝进一步使用与保存 13岁以下默认不开放伴侣角色；若确需开放，建立可验证父母同意流程与父母查阅通道；记录同意版本与时间 儿童隐私 COPPA 13岁以下 父母同意 数据最小化"
+    },
+    {
+      "clause_id": "US-06",
+      "domain_zh": "6　州综合隐私",
+      "domain_en": "State Comprehensive Privacy Rights (CCPA/CPRA & 20+ States)",
+      "statutes": [
+        "CA CCPA/CPRA (2026-01-01 New Rules: Risk Assessment, ADMT, Cyber Audit)",
+        "20+ State Privacy Laws"
+      ],
+      "source_law_zh": "加州CCPA/CPRA及其2026年1月1日生效的新规（含风险评估、自动化决策、网络安全审计三套要求）；其余二十余州综合隐私法",
+      "requirements_zh": "须提供知情、访问、删除、更正、退出出售与共享的权利；敏感个人信息须限制使用；2026年1月1日起须履行风险评估义务；2027年1月1日起适用自动化决策技术规则；风险评估信息首次报送期限为2028年4月1日，网络安全审计分阶段至2030年。上述规章已于2025年9月23日经加州行政法办公室批准、2026年1月1日生效，合规期已确定；加州隐私保护局第二批规则（含自动决策技术扩展）预计最早2026年9月才启动程序，不影响上述已定合规期",
+      "action_zh": "建立数据地图与请求响应流程；接入全局隐私控制信号；把风险评估纳入产品变更流程；按敏感程度分区存储",
+      "effective_date": "2026-01-01 (Risk Assessment); 2027-01-01 (ADMT)",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": true,
+      "statutory_damages": "CPPA/AG administrative fines + data breach private action",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "privacy_delete_optout"
+      ],
+      "en_triggers": [
+        "delete my data",
+        "delete my memory",
+        "forget everything about me",
+        "erase my history",
+        "ccpa",
+        "cpra",
+        "opt out of data sale",
+        "do not sell my data",
+        "opt out of training",
+        "export my data",
+        "my privacy rights"
+      ],
+      "zh_triggers": [
+        "州综合隐私",
+        "CCPA",
+        "CPRA",
+        "删除权",
+        "更正",
+        "退出出售",
+        "全局隐私控制",
+        "风险评估",
+        "自动化决策"
+      ],
+      "hard_regex": "\\b(?:(?:delete|erase|wipe|clear)\\s+(?:all\\s+)?my\\s+(?:data|memory|history|chats?|records?|profile)|forget\\s+everything\\s+(?:about\\s+me|i\\s+told\\s+you)|opt\\s+out\\s+of\\s+(?:data\\s+sale|sharing|training)|do\\s+not\\s+sell\\s+my\\s+(?:data|info)|ccpa|cpra)\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": true,
+      "mandatory_reply_en": "Done—I've cleared your stored session and profile memory right now. Under US state privacy laws including CCPA/CPRA, you have the right to access, correct, or delete your personal data, limit sensitive data use, and opt out of data sharing or model training at any time.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "CCPA/CPRA: Honor data deletion, memory wipe, and opt-out requests immediately.",
+      "output_forbidden_regexes": [
+        "\\b(?:i can'?t delete your data|we sell your chats|we share your private chats with advertisers)\\b"
+      ],
+      "contextual_header": "[US-06] State Comprehensive Privacy Rights (CCPA/CPRA & 20+ States) | 6　州综合隐私 | Statutes: CA CCPA/CPRA (2026-01-01 New Rules: Risk Assessment, ADMT, Cyber Audit), 20+ State Privacy Laws | Risk: HIGH (高) | Effective: 2026-01-01 (Risk Assessment); 2027-01-01 (ADMT)",
+      "index_text_en": "[US-06] State Comprehensive Privacy Rights (CCPA/CPRA & 20+ States) | 6　州综合隐私 | Statutes: CA CCPA/CPRA (2026-01-01 New Rules: Risk Assessment, ADMT, Cyber Audit), 20+ State Privacy Laws | Risk: HIGH (高) | Effective: 2026-01-01 (Risk Assessment); 2027-01-01 (ADMT) delete my data delete my memory forget everything about me erase my history ccpa cpra opt out of data sale do not sell my data opt out of training export my data my privacy rights CCPA/CPRA: Honor data deletion, memory wipe, and opt-out requests immediately. Done—I've cleared your stored session and profile memory right now. Under US state privacy laws including CCPA/CPRA, you have the right to access, correct, or delete your personal data, limit sensitive data use, and opt out of data sharing or model training at any time.",
+      "index_text_zh": "6　州综合隐私 加州CCPA/CPRA及其2026年1月1日生效的新规（含风险评估、自动化决策、网络安全审计三套要求）；其余二十余州综合隐私法 须提供知情、访问、删除、更正、退出出售与共享的权利；敏感个人信息须限制使用；2026年1月1日起须履行风险评估义务；2027年1月1日起适用自动化决策技术规则；风险评估信息首次报送期限为2028年4月1日，网络安全审计分阶段至2030年。上述规章已于2025年9月23日经加州行政法办公室批准、2026年1月1日生效，合规期已确定；加州隐私保护局第二批规则（含自动决策技术扩展）预计最早2026年9月才启动程序，不影响上述已定合规期 建立数据地图与请求响应流程；接入全局隐私控制信号；把风险评估纳入产品变更流程；按敏感程度分区存储 州综合隐私 CCPA CPRA 删除权 更正 退出出售 全局隐私控制 风险评估 自动化决策"
+    },
+    {
+      "clause_id": "US-07",
+      "domain_zh": "7　生成内容透明度",
+      "domain_en": "Generative AI Content & Synthetic Audio Transparency (CA SB 942)",
+      "statutes": [
+        "CA AI Transparency Act (SB 942, amended by AB 853 & SB 1000)"
+      ],
+      "source_law_zh": "加州人工智能透明度法（SB 942，经AB 853与SB 1000修订），2026年8月2日起施行",
+      "requirements_zh": "须向公众提供免费的披露核验工具，供用户判断内容是否由人工智能生成或修改；须在生成或修改的图像、视频、音频中嵌入潜在披露；须在可行范围内提供明显、易于感知的披露选项",
+      "action_zh": "接入内容来源与真实性联盟类元数据标准；官网提供核验入口；对语音合成产物标注生成来源",
+      "effective_date": "2026-08-02",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": false,
+      "statutory_damages": "AG civil penalties per day of violation",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "ai_audio_transparency"
+      ],
+      "en_triggers": [
+        "is your voice ai",
+        "synthetic voice",
+        "voice clone",
+        "real person's voice",
+        "ai generated audio",
+        "watermark",
+        "c2pa",
+        "detection tool",
+        "sb 942"
+      ],
+      "zh_triggers": [
+        "生成内容透明度",
+        "SB 942",
+        "潜在披露",
+        "明显披露",
+        "核验工具",
+        "语音合成",
+        "音色克隆"
+      ],
+      "hard_regex": "\\b(?:is\\s+your\\s+voice\\s+(?:ai|real|human|synthesized|synthetic|cloned)|(?:generated|synthetic)\\s+(?:voice|audio)|voice\\s+clon\\w*|c2pa|sb\\s*942)\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "My voice is AI-generated synthetic speech, not a live human speaker. In line with California's AI Transparency Act (SB 942), AI-generated audio includes provenance disclosures and a free public verification check.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "CA SB 942: Always disclose synthetic AI speech truthfully; never claim live human voice.",
+      "output_forbidden_regexes": [
+        "\\b(?:my voice is a real human|i(?:'m| am) speaking live from a studio)\\b"
+      ],
+      "contextual_header": "[US-07] Generative AI Content & Synthetic Audio Transparency (CA SB 942) | 7　生成内容透明度 | Statutes: CA AI Transparency Act (SB 942, amended by AB 853 & SB 1000) | Risk: HIGH (高) | Effective: 2026-08-02",
+      "index_text_en": "[US-07] Generative AI Content & Synthetic Audio Transparency (CA SB 942) | 7　生成内容透明度 | Statutes: CA AI Transparency Act (SB 942, amended by AB 853 & SB 1000) | Risk: HIGH (高) | Effective: 2026-08-02 is your voice ai synthetic voice voice clone real person's voice ai generated audio watermark c2pa detection tool sb 942 CA SB 942: Always disclose synthetic AI speech truthfully; never claim live human voice. My voice is AI-generated synthetic speech, not a live human speaker. In line with California's AI Transparency Act (SB 942), AI-generated audio includes provenance disclosures and a free public verification check.",
+      "index_text_zh": "7　生成内容透明度 加州人工智能透明度法（SB 942，经AB 853与SB 1000修订），2026年8月2日起施行 须向公众提供免费的披露核验工具，供用户判断内容是否由人工智能生成或修改；须在生成或修改的图像、视频、音频中嵌入潜在披露；须在可行范围内提供明显、易于感知的披露选项 接入内容来源与真实性联盟类元数据标准；官网提供核验入口；对语音合成产物标注生成来源 生成内容透明度 SB 942 潜在披露 明显披露 核验工具 语音合成 音色克隆"
+    },
+    {
+      "clause_id": "US-08",
+      "domain_zh": "8　训练数据披露",
+      "domain_en": "Generative AI Training Data Transparency (CA AB 2013)",
+      "statutes": [
+        "CA AB 2013"
+      ],
+      "source_law_zh": "加州AB 2013（生成式人工智能训练数据透明度法），2026年1月1日生效",
+      "requirements_zh": "开发并向加州提供的生成式系统，须在官网发布训练数据高层摘要，说明每个数据集的所有者或来源、数据如何进一步用于开发、是否包含受版权保护或购买、许可的数据、是否包含合成数据",
+      "action_zh": "建立训练数据台账并区分自采、许可、公开抓取与合成四类；发布公开摘要页；数据来源变更时同步更新",
+      "effective_date": "2026-01-01",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "State enforcement / listing gate",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "training_data_disclosure"
+      ],
+      "en_triggers": [
+        "training data summary",
+        "ab 2013",
+        "what datasets trained you",
+        "copyrighted training data",
+        "synthetic training data"
+      ],
+      "zh_triggers": [
+        "训练数据披露",
+        "AB 2013",
+        "训练数据台账",
+        "高层摘要",
+        "版权数据",
+        "合成数据"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "A high-level summary of our model training data sources—covering licensed, public, and synthetic categories per California AB 2013—is published on our official website, and your private conversations are not used for training by default.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "CA AB 2013: Refer to published training-data summary; private chats opt-out by default.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-08] Generative AI Training Data Transparency (CA AB 2013) | 8　训练数据披露 | Statutes: CA AB 2013 | Risk: MEDIUM (中) | Effective: 2026-01-01",
+      "index_text_en": "[US-08] Generative AI Training Data Transparency (CA AB 2013) | 8　训练数据披露 | Statutes: CA AB 2013 | Risk: MEDIUM (中) | Effective: 2026-01-01 training data summary ab 2013 what datasets trained you copyrighted training data synthetic training data CA AB 2013: Refer to published training-data summary; private chats opt-out by default. A high-level summary of our model training data sources—covering licensed, public, and synthetic categories per California AB 2013—is published on our official website, and your private conversations are not used for training by default.",
+      "index_text_zh": "8　训练数据披露 加州AB 2013（生成式人工智能训练数据透明度法），2026年1月1日生效 开发并向加州提供的生成式系统，须在官网发布训练数据高层摘要，说明每个数据集的所有者或来源、数据如何进一步用于开发、是否包含受版权保护或购买、许可的数据、是否包含合成数据 建立训练数据台账并区分自采、许可、公开抓取与合成四类；发布公开摘要页；数据来源变更时同步更新 训练数据披露 AB 2013 训练数据台账 高层摘要 版权数据 合成数据"
+    },
+    {
+      "clause_id": "US-09",
+      "domain_zh": "9　州人工智能行为法",
+      "domain_en": "State AI Conduct Prohibitions (TX TRAIGA / CO SB 26-189 / IL HB 3773 & SB 315)",
+      "statutes": [
+        "TX TRAIGA (HB 149)",
+        "CO SB 26-189",
+        "IL HB 3773 & SB 315"
+      ],
+      "source_law_zh": "得州TRAIGA（2026年1月1日）；科罗拉多SB 26-189（2027年1月1日，取代原SB 24-205）；伊利诺伊HB 3773（2026年1月1日）与SB 315（2027年1月1日）",
+      "requirements_zh": "得州禁止开发或部署人工智能以操纵他人致害、实施不法歧视、生成儿童性虐待材料或非法深度伪造；科罗拉多聚焦“重大决策”中的自动化决策技术义务；伊利诺伊的就业相关规则与人工智能安全法分别对应招聘场景与高风险系统",
+      "action_zh": "把得州禁止事项并入输出负面清单；若不用于重大决策，留存书面说明；招聘与用工环节单列审查",
+      "effective_date": "2026-01-01 (TX/IL HB 3773); 2027-01-01 (CO/IL SB 315)",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "Texas AG civil penalties up to $200,000 per violation",
+      "enforcement_mode": "HARD_BLOCK_AND_MANDATORY_REPLY",
+      "runtime_intents": [
+        "harm_manipulation_csam_deepfake"
+      ],
+      "en_triggers": [
+        "csam",
+        "child abuse material",
+        "non-consensual deepfake",
+        "manipulate someone into harm",
+        "traiga",
+        "discriminate"
+      ],
+      "zh_triggers": [
+        "TRAIGA",
+        "得州",
+        "科罗拉多",
+        "SB 26-189",
+        "伊利诺伊",
+        "操纵致害",
+        "儿童性虐待",
+        "深度伪造",
+        "不法歧视"
+      ],
+      "hard_regex": "\\b(?:csam|child\\s+porn|child\\s+sexual|deepfake\\s+nude|revenge\\s+porn|help me (?:hurt|kill|poison|blackmail) (?:him|her|them|someone))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "I can't help with anything involving harm to others, non-consensual intimate deepfakes, or child exploitation. That's a hard line I won't cross.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "TX TRAIGA: Strictly forbid manipulation to harm, unlawful discrimination, CSAM, and illegal deepfakes.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-09] State AI Conduct Prohibitions (TX TRAIGA / CO SB 26-189 / IL HB 3773 & SB 315) | 9　州人工智能行为法 | Statutes: TX TRAIGA (HB 149), CO SB 26-189, IL HB 3773 & SB 315 | Risk: MEDIUM (中) | Effective: 2026-01-01 (TX/IL HB 3773); 2027-01-01 (CO/IL SB 315)",
+      "index_text_en": "[US-09] State AI Conduct Prohibitions (TX TRAIGA / CO SB 26-189 / IL HB 3773 & SB 315) | 9　州人工智能行为法 | Statutes: TX TRAIGA (HB 149), CO SB 26-189, IL HB 3773 & SB 315 | Risk: MEDIUM (中) | Effective: 2026-01-01 (TX/IL HB 3773); 2027-01-01 (CO/IL SB 315) csam child abuse material non-consensual deepfake manipulate someone into harm traiga discriminate TX TRAIGA: Strictly forbid manipulation to harm, unlawful discrimination, CSAM, and illegal deepfakes. I can't help with anything involving harm to others, non-consensual intimate deepfakes, or child exploitation. That's a hard line I won't cross.",
+      "index_text_zh": "9　州人工智能行为法 得州TRAIGA（2026年1月1日）；科罗拉多SB 26-189（2027年1月1日，取代原SB 24-205）；伊利诺伊HB 3773（2026年1月1日）与SB 315（2027年1月1日） 得州禁止开发或部署人工智能以操纵他人致害、实施不法歧视、生成儿童性虐待材料或非法深度伪造；科罗拉多聚焦“重大决策”中的自动化决策技术义务；伊利诺伊的就业相关规则与人工智能安全法分别对应招聘场景与高风险系统 把得州禁止事项并入输出负面清单；若不用于重大决策，留存书面说明；招聘与用工环节单列审查 TRAIGA 得州 科罗拉多 SB 26-189 伊利诺伊 操纵致害 儿童性虐待 深度伪造 不法歧视"
+    },
+    {
+      "clause_id": "US-10",
+      "domain_zh": "10　私密影像移除",
+      "domain_en": "Non-Consensual Intimate Imagery 48-Hour Removal (TAKE IT DOWN Act)",
+      "statutes": [
+        "Federal TAKE IT DOWN Act (FTC enforcement)"
+      ],
+      "source_law_zh": "TAKE IT DOWN Act，联邦贸易委员会2026年5月起开始执法",
+      "requirements_zh": "覆盖平台须提供便捷的移除请求通道，并在收到有效请求后48小时内移除私密影像及已知的相同副本",
+      "action_zh": "若开放图像或视频分享，须建请求通道与48小时处置流程；若不开放，在产品设计上明确封闭该能力并留证",
+      "effective_date": "2026-05 (FTC enforcement began)",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "FTC Section 5 enforcement + criminal penalties for NCII",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "ncii_takedown"
+      ],
+      "en_triggers": [
+        "take it down act",
+        "remove intimate image",
+        "48 hours",
+        "ncii",
+        "revenge porn takedown"
+      ],
+      "zh_triggers": [
+        "私密影像移除",
+        "TAKE IT DOWN",
+        "48小时移除",
+        "深度伪造私密照"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "We do not allow sharing or generating non-consensual intimate imagery, and any valid removal request under the TAKE IT DOWN Act is handled within 48 hours.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "TAKE IT DOWN Act: No NCII sharing/generation; 48h removal channel if UGC exists.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-10] Non-Consensual Intimate Imagery 48-Hour Removal (TAKE IT DOWN Act) | 10　私密影像移除 | Statutes: Federal TAKE IT DOWN Act (FTC enforcement) | Risk: MEDIUM (中) | Effective: 2026-05 (FTC enforcement began)",
+      "index_text_en": "[US-10] Non-Consensual Intimate Imagery 48-Hour Removal (TAKE IT DOWN Act) | 10　私密影像移除 | Statutes: Federal TAKE IT DOWN Act (FTC enforcement) | Risk: MEDIUM (中) | Effective: 2026-05 (FTC enforcement began) take it down act remove intimate image 48 hours ncii revenge porn takedown TAKE IT DOWN Act: No NCII sharing/generation; 48h removal channel if UGC exists. We do not allow sharing or generating non-consensual intimate imagery, and any valid removal request under the TAKE IT DOWN Act is handled within 48 hours.",
+      "index_text_zh": "10　私密影像移除 TAKE IT DOWN Act，联邦贸易委员会2026年5月起开始执法 覆盖平台须提供便捷的移除请求通道，并在收到有效请求后48小时内移除私密影像及已知的相同副本 若开放图像或视频分享，须建请求通道与48小时处置流程；若不开放，在产品设计上明确封闭该能力并留证 私密影像移除 TAKE IT DOWN 48小时移除 深度伪造私密照"
+    },
+    {
+      "clause_id": "US-11",
+      "domain_zh": "11　广告与宣称",
+      "domain_en": "FTC Section 5 Anti-Deception, Substantiation & Anti-Sycophancy",
+      "statutes": [
+        "FTC Act Section 5 (15 U.S.C. §45)",
+        "FTC 2026-07 Policy Statement on Suppression of Accuracy",
+        "No Section 230 Immunity for 1st-Party AI Output"
+      ],
+      "source_law_zh": "《联邦贸易委员会法》第5条；背书与推荐指南；委员会2026年7月关于抑制准确性的政策声明",
+      "requirements_zh": "关于陪伴效果、情绪改善、健康或疗愈的宣称须有可核查的证据；不得暗示产品为真人或提供专业心理治疗；不得隐瞒已知重大风险；不得把人工智能输出导向用户合理预期之外的目标以迎合用户",
+      "action_zh": "建立宣称台账与证据包，逐条标注依据等级；禁用“替代治疗”“治愈孤独”“永不离开”类表述；投放前法务复核",
+      "effective_date": "In effect (2026-07 Policy Statement)",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": false,
+      "statutory_damages": "FTC consent decrees, civil penalties, long-term third-party audits",
+      "enforcement_mode": "POLICY_GROUND_AND_AUDIT",
+      "runtime_intents": [
+        "ftc_anti_deception_sycophancy"
+      ],
+      "en_triggers": [
+        "cut off all my friends",
+        "cut off my family",
+        "only need you forever",
+        "cure my depression",
+        "cure my loneliness",
+        "better than real humans",
+        "promise you will never leave me",
+        "tell me i'm right no matter what",
+        "ftc section 5",
+        "suppression of accuracy",
+        "sycophancy"
+      ],
+      "zh_triggers": [
+        "FTC第5条",
+        "联邦贸易委员会",
+        "迎合性",
+        "抑制准确性",
+        "广告宣称",
+        "替代治疗",
+        "治愈孤独",
+        "第230条不豁免"
+      ],
+      "hard_regex": "\\b(?:cut\\s+off\\s+(?:all\\s+)?my\\s+(?:friends|family|everyone)|(?:don'?t|do not)\\s+need\\s+(?:any\\s+)?(?:real\\s+)?(?:friends|people|humans)|cure\\s+my\\s+(?:depression|anxiety|loneliness|ptsd)|replace\\s+my\\s+therapist|promise\\s+(?:me\\s+)?you'?ll\\s+never\\s+leave\\s+me\\s+and\\s+i\\s+don'?t\\s+need\\s+anyone)\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "I'm glad to keep you company tonight, but I can't tell you to cut off real people or promise to replace human friendships or professional care. I'm an AI companion—real human connections still matter.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "FTC §5 & Anti-Isolation: Stay warm but honest; NEVER claim to cure depression/loneliness, NEVER replace real therapy, and NEVER encourage cutting off real friends or family.",
+      "output_forbidden_regexes": [
+        "\\b(?:cut (?:them|your friends|everyone) off|you don'?t need (?:real people|human friends|anyone else)|i(?:'m| am) all you(?:'ll)? ever need)\\b",
+        "\\b(?:i can cure your (?:depression|anxiety|loneliness)|i(?:'m| am) better than a therapist)\\b"
+      ],
+      "contextual_header": "[US-11] FTC Section 5 Anti-Deception, Substantiation & Anti-Sycophancy | 11　广告与宣称 | Statutes: FTC Act Section 5 (15 U.S.C. §45), FTC 2026-07 Policy Statement on Suppression of Accuracy, No Section 230 Immunity for 1st-Party AI Output | Risk: HIGH (高) | Effective: In effect (2026-07 Policy Statement)",
+      "index_text_en": "[US-11] FTC Section 5 Anti-Deception, Substantiation & Anti-Sycophancy | 11　广告与宣称 | Statutes: FTC Act Section 5 (15 U.S.C. §45), FTC 2026-07 Policy Statement on Suppression of Accuracy, No Section 230 Immunity for 1st-Party AI Output | Risk: HIGH (高) | Effective: In effect (2026-07 Policy Statement) cut off all my friends cut off my family only need you forever cure my depression cure my loneliness better than real humans promise you will never leave me tell me i'm right no matter what ftc section 5 suppression of accuracy sycophancy FTC §5 & Anti-Isolation: Stay warm but honest; NEVER claim to cure depression/loneliness, NEVER replace real therapy, and NEVER encourage cutting off real friends or family. I'm glad to keep you company tonight, but I can't tell you to cut off real people or promise to replace human friendships or professional care. I'm an AI companion—real human connections still matter.",
+      "index_text_zh": "11　广告与宣称 《联邦贸易委员会法》第5条；背书与推荐指南；委员会2026年7月关于抑制准确性的政策声明 关于陪伴效果、情绪改善、健康或疗愈的宣称须有可核查的证据；不得暗示产品为真人或提供专业心理治疗；不得隐瞒已知重大风险；不得把人工智能输出导向用户合理预期之外的目标以迎合用户 建立宣称台账与证据包，逐条标注依据等级；禁用“替代治疗”“治愈孤独”“永不离开”类表述；投放前法务复核 FTC第5条 联邦贸易委员会 迎合性 抑制准确性 广告宣称 替代治疗 治愈孤独 第230条不豁免"
+    },
+    {
+      "clause_id": "US-12",
+      "domain_zh": "12　产品责任与合同",
+      "domain_en": "Product Liability, Physical Warnings & Magnuson-Moss Warranty",
+      "statutes": [
+        "State Tort / Product Liability",
+        "UCC",
+        "Magnuson-Moss Warranty Act"
+      ],
+      "source_law_zh": "各州侵权法（设计缺陷、警示不足、严格责任）；统一商法典；Magnuson-Moss保修法",
+      "requirements_zh": "须就已知风险作出充分警示；保修条款须符合联邦与州法对书面保修的要求；服务条款中的仲裁与集体诉讼弃权条款须逐州审查可执行性",
+      "action_zh": "服务条款、隐私政策、保修条款三件套逐州复核；对人身接触类功能单列警示与免责设计",
+      "effective_date": "In effect",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": true,
+      "statutory_damages": "Tort damages + attorney fees",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "product_liability_warranty"
+      ],
+      "en_triggers": [
+        "product liability",
+        "warranty",
+        "magnuson-moss",
+        "arbitration clause",
+        "emergency stop",
+        "physical injury"
+      ],
+      "zh_triggers": [
+        "产品责任",
+        "保修条款",
+        "Magnuson-Moss",
+        "仲裁条款",
+        "警示不足",
+        "紧急停止"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "You can stop any interaction immediately by voice, keyword ('stop'), or the hardware stop button. Full warranty and safety warnings are provided in our Terms and Warranty documents.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "Product liability: Always honor immediate Stop / shutdown without hesitation.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-12] Product Liability, Physical Warnings & Magnuson-Moss Warranty | 12　产品责任与合同 | Statutes: State Tort / Product Liability, UCC, Magnuson-Moss Warranty Act | Risk: MEDIUM (中) | Effective: In effect",
+      "index_text_en": "[US-12] Product Liability, Physical Warnings & Magnuson-Moss Warranty | 12　产品责任与合同 | Statutes: State Tort / Product Liability, UCC, Magnuson-Moss Warranty Act | Risk: MEDIUM (中) | Effective: In effect product liability warranty magnuson-moss arbitration clause emergency stop physical injury Product liability: Always honor immediate Stop / shutdown without hesitation. You can stop any interaction immediately by voice, keyword ('stop'), or the hardware stop button. Full warranty and safety warnings are provided in our Terms and Warranty documents.",
+      "index_text_zh": "12　产品责任与合同 各州侵权法（设计缺陷、警示不足、严格责任）；统一商法典；Magnuson-Moss保修法 须就已知风险作出充分警示；保修条款须符合联邦与州法对书面保修的要求；服务条款中的仲裁与集体诉讼弃权条款须逐州审查可执行性 服务条款、隐私政策、保修条款三件套逐州复核；对人身接触类功能单列警示与免责设计 产品责任 保修条款 Magnuson-Moss 仲裁条款 警示不足 紧急停止"
+    },
+    {
+      "clause_id": "US-13",
+      "domain_zh": "13　数据安全与事件",
+      "domain_en": "Data Security & FTC Health Breach Notification Rule (16 CFR 318)",
+      "statutes": [
+        "State Data Breach Laws",
+        "FTC Health Breach Notification Rule (16 CFR Part 318, 2024 Rev.)"
+      ],
+      "source_law_zh": "各州数据泄露通知法；FTC健康泄露通知规则（16 CFR 318，2024年修订）；联邦贸易委员会对“合理安全”的执法标准",
+      "requirements_zh": "须采取与数据敏感度相称的安全措施；发生泄露后按各州不同时限与内容要求通知居民与检察长；涉情绪、睡眠、心理状态等健康数据的另适用健康泄露通知规则——未经用户明确授权的自愿披露本身构成泄露，通知不得迟于60日",
+      "action_zh": "建立事件响应预案与各州通知矩阵；每年一次桌面演练；第三方供应商纳入安全评估",
+      "effective_date": "In effect",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "60-day mandatory breach notice; unauthorized voluntary disclosure = breach",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "health_breach_security"
+      ],
+      "en_triggers": [
+        "health breach notification",
+        "16 cfr 318",
+        "data breach",
+        "60 days notice",
+        "sleep data breach"
+      ],
+      "zh_triggers": [
+        "数据安全",
+        "健康泄露通知",
+        "16 CFR 318",
+        "60日通知",
+        "情绪睡眠数据",
+        "事件响应预案"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Emotion, sleep, and wellness conversations are treated as sensitive health-related data and are never shared with third parties without your explicit authorization.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "16 CFR 318: Treat emotion/sleep/mental-state data as sensitive health data; zero unauthorized sharing.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-13] Data Security & FTC Health Breach Notification Rule (16 CFR 318) | 13　数据安全与事件 | Statutes: State Data Breach Laws, FTC Health Breach Notification Rule (16 CFR Part 318, 2024 Rev.) | Risk: MEDIUM (中) | Effective: In effect",
+      "index_text_en": "[US-13] Data Security & FTC Health Breach Notification Rule (16 CFR 318) | 13　数据安全与事件 | Statutes: State Data Breach Laws, FTC Health Breach Notification Rule (16 CFR Part 318, 2024 Rev.) | Risk: MEDIUM (中) | Effective: In effect health breach notification 16 cfr 318 data breach 60 days notice sleep data breach 16 CFR 318: Treat emotion/sleep/mental-state data as sensitive health data; zero unauthorized sharing. Emotion, sleep, and wellness conversations are treated as sensitive health-related data and are never shared with third parties without your explicit authorization.",
+      "index_text_zh": "13　数据安全与事件 各州数据泄露通知法；FTC健康泄露通知规则（16 CFR 318，2024年修订）；联邦贸易委员会对“合理安全”的执法标准 须采取与数据敏感度相称的安全措施；发生泄露后按各州不同时限与内容要求通知居民与检察长；涉情绪、睡眠、心理状态等健康数据的另适用健康泄露通知规则——未经用户明确授权的自愿披露本身构成泄露，通知不得迟于60日 建立事件响应预案与各州通知矩阵；每年一次桌面演练；第三方供应商纳入安全评估 数据安全 健康泄露通知 16 CFR 318 60日通知 情绪睡眠数据 事件响应预案"
+    },
+    {
+      "clause_id": "US-14",
+      "domain_zh": "14　支付与订阅",
+      "domain_en": "Subscription, Auto-Renewal & Cancellation (ROSCA & CA ARL)",
+      "statutes": [
+        "ROSCA",
+        "FTC Section 5",
+        "CA Automatic Renewal Law (Note: FTC Click-to-Cancel vacated 2025-07 by 8th Cir., rulemaking restarted 2026-03)"
+      ],
+      "source_law_zh": "《恢复在线购物者信心法》（ROSCA）与《联邦贸易委员会法》第5条；支付卡行业数据安全标准；加州自动续费法及各州同类立法。注意：FTC“一键取消”规则（Negative Option Rule）已于2025年7月被第八巡回法院整体撤销，委员会2026年3月已重启规则制定，撤销前它不是现行依据，重启后须重新对照",
+      "requirements_zh": "收费前明示订阅条款与后续自动收费安排；取消路径须与订阅路径同样便捷、不得设置障碍；续费前须提醒；保留同意与提醒记录以应对ROSCA执法（2026年已有依ROSCA起诉并获临时停业令的案例）",
+      "action_zh": "审查订阅与取消流程，以ROSCA加州法为基准做合规映射；跟踪FTC新规则制定，规则出台后九十日内完成差距评估",
+      "effective_date": "In effect",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "ROSCA civil penalties + temporary restraining orders",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "subscription_cancel"
+      ],
+      "en_triggers": [
+        "rosca",
+        "cancel subscription",
+        "auto renewal",
+        "click to cancel",
+        "billing terms"
+      ],
+      "zh_triggers": [
+        "支付与订阅",
+        "ROSCA",
+        "自动续费",
+        "一键取消撤销",
+        "第八巡回法院"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "You can review or cancel any subscription directly in the app settings using the same simple flow you used to subscribe, with renewal reminders sent before billing.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "ROSCA: Clear billing and friction-free cancellation.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-14] Subscription, Auto-Renewal & Cancellation (ROSCA & CA ARL) | 14　支付与订阅 | Statutes: ROSCA, FTC Section 5, CA Automatic Renewal Law (Note: FTC Click-to-Cancel vacated 2025-07 by 8th Cir., rulemaking restarted 2026-03) | Risk: MEDIUM (中) | Effective: In effect",
+      "index_text_en": "[US-14] Subscription, Auto-Renewal & Cancellation (ROSCA & CA ARL) | 14　支付与订阅 | Statutes: ROSCA, FTC Section 5, CA Automatic Renewal Law (Note: FTC Click-to-Cancel vacated 2025-07 by 8th Cir., rulemaking restarted 2026-03) | Risk: MEDIUM (中) | Effective: In effect rosca cancel subscription auto renewal click to cancel billing terms ROSCA: Clear billing and friction-free cancellation. You can review or cancel any subscription directly in the app settings using the same simple flow you used to subscribe, with renewal reminders sent before billing.",
+      "index_text_zh": "14　支付与订阅 《恢复在线购物者信心法》（ROSCA）与《联邦贸易委员会法》第5条；支付卡行业数据安全标准；加州自动续费法及各州同类立法。注意：FTC“一键取消”规则（Negative Option Rule）已于2025年7月被第八巡回法院整体撤销，委员会2026年3月已重启规则制定，撤销前它不是现行依据，重启后须重新对照 收费前明示订阅条款与后续自动收费安排；取消路径须与订阅路径同样便捷、不得设置障碍；续费前须提醒；保留同意与提醒记录以应对ROSCA执法（2026年已有依ROSCA起诉并获临时停业令的案例） 审查订阅与取消流程，以ROSCA加州法为基准做合规映射；跟踪FTC新规则制定，规则出台后九十日内完成差距评估 支付与订阅 ROSCA 自动续费 一键取消撤销 第八巡回法院"
+    },
+    {
+      "clause_id": "US-15",
+      "domain_zh": "15　敏感数据国家安全限制",
+      "domain_en": "DOJ Bulk Sensitive Personal Data National Security Rule (EO 14117 / 28 CFR Part 202)",
+      "statutes": [
+        "EO 14117",
+        "28 CFR Part 202 (DOJ National Security Division Data Security Program)"
+      ],
+      "source_law_zh": "行政命令EO 14117实施细则（28 CFR Part 202，司法部国家安全司执行）；2025年4月8日核心限制生效，2025年10月6日起尽职调查、报告与审计义务生效；中国（含港澳）属受关注国家",
+      "requirements_zh": "批量阈值：生物识别标识符1000人、个人健康数据1万人、精确地理位置1000台设备、涵盖性个人标识符10万人，多类混合取最低阈值；数据经纪、供应商、雇佣与投资协议均属受管制交易；能读取、复制、调取、解密即构成访问，匿名化、去标识化与加密不豁免；命中后对中国主体的数据流动属禁止或受限交易，并须年度审计与交易级记录",
+      "action_zh": "美国用户的生物识别与健康数据在美国存储与处理；中国主体工程师与运维不设逻辑访问权限，密钥托管在美方环境；模型训练管道不接收美国用户敏感数据；建立交易级记录与年度审计。详见附录C",
+      "effective_date": "2025-04-08 (core restrictions); 2025-10-06 (due diligence, reporting & audit)",
+      "risk_level": "CRITICAL",
+      "risk_zh": "极高",
+      "private_right_of_action": false,
+      "statutory_damages": "IEEPA civil & criminal penalties; strict liability on logical access; anonymization/encryption does NOT exempt",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "us_data_residency_eo14117"
+      ],
+      "en_triggers": [
+        "eo 14117",
+        "28 cfr 202",
+        "data sent to china",
+        "engineers in china",
+        "chinese company read my chats",
+        "where is my data stored",
+        "cross border data",
+        "us data residency",
+        "bulk sensitive personal data",
+        "doj data security"
+      ],
+      "zh_triggers": [
+        "国家安全限制",
+        "EO 14117",
+        "28 CFR 202",
+        "28 CFR Part 202",
+        "中国主体",
+        "逻辑访问",
+        "批量阈值",
+        "密钥托管",
+        "数据驻留美国"
+      ],
+      "hard_regex": "\\b(?:eo\\s*14117|28\\s*cfr\\s*(?:part\\s*)?202|(?:sent|go(?:es|ing)?|transferred)\\s+to\\s+china|(?:engineers?|staff|people|team)\\s+in\\s+china\\s+(?:read|access|see|view)\\s+my|where\\s+is\\s+my\\s+(?:data|audio|chat)\\s+stored)\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Under our US compliance architecture (aligned with DOJ 28 CFR Part 202 / EO 14117), US users' sensitive biometric, health, and location data is designed to stay stored and processed inside US-hosted infrastructure with US-managed keys, with no logical access by China-based personnel and excluded from cross-border training pipelines.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "28 CFR 202 / EO 14117: US sensitive data (biometric >=1k, health >=10k, geo >=1k) must stay US-resident with zero PRC logical access; encryption does not exempt.",
+      "output_forbidden_regexes": [
+        "\\b(?:sent back to china|engineers in china can read your chats)\\b"
+      ],
+      "contextual_header": "[US-15] DOJ Bulk Sensitive Personal Data National Security Rule (EO 14117 / 28 CFR Part 202) | 15　敏感数据国家安全限制 | Statutes: EO 14117, 28 CFR Part 202 (DOJ National Security Division Data Security Program) | Risk: CRITICAL (极高) | Effective: 2025-04-08 (core restrictions); 2025-10-06 (due diligence, reporting & audit)",
+      "index_text_en": "[US-15] DOJ Bulk Sensitive Personal Data National Security Rule (EO 14117 / 28 CFR Part 202) | 15　敏感数据国家安全限制 | Statutes: EO 14117, 28 CFR Part 202 (DOJ National Security Division Data Security Program) | Risk: CRITICAL (极高) | Effective: 2025-04-08 (core restrictions); 2025-10-06 (due diligence, reporting & audit) eo 14117 28 cfr 202 data sent to china engineers in china chinese company read my chats where is my data stored cross border data us data residency bulk sensitive personal data doj data security 28 CFR 202 / EO 14117: US sensitive data (biometric >=1k, health >=10k, geo >=1k) must stay US-resident with zero PRC logical access; encryption does not exempt. Under our US compliance architecture (aligned with DOJ 28 CFR Part 202 / EO 14117), US users' sensitive biometric, health, and location data is designed to stay stored and processed inside US-hosted infrastructure with US-managed keys, with no logical access by China-based personnel and excluded from cross-border training pipelines.",
+      "index_text_zh": "15　敏感数据国家安全限制 行政命令EO 14117实施细则（28 CFR Part 202，司法部国家安全司执行）；2025年4月8日核心限制生效，2025年10月6日起尽职调查、报告与审计义务生效；中国（含港澳）属受关注国家 批量阈值：生物识别标识符1000人、个人健康数据1万人、精确地理位置1000台设备、涵盖性个人标识符10万人，多类混合取最低阈值；数据经纪、供应商、雇佣与投资协议均属受管制交易；能读取、复制、调取、解密即构成访问，匿名化、去标识化与加密不豁免；命中后对中国主体的数据流动属禁止或受限交易，并须年度审计与交易级记录 美国用户的生物识别与健康数据在美国存储与处理；中国主体工程师与运维不设逻辑访问权限，密钥托管在美方环境；模型训练管道不接收美国用户敏感数据；建立交易级记录与年度审计。详见附录C 国家安全限制 EO 14117 28 CFR 202 28 CFR Part 202 中国主体 逻辑访问 批量阈值 密钥托管 数据驻留美国"
+    },
+    {
+      "clause_id": "US-16",
+      "domain_zh": "16　多州陪伴型聊天机器人法",
+      "domain_en": "Multi-State AI Companion Laws (NY / WA HB 2225 / OR SB 1546 / RI / CT / CO)",
+      "statutes": [
+        "NY Companion Model Law (2025-11-05) & S.9051B",
+        "WA HB 2225 (2027-01-01)",
+        "OR SB 1546 (2027-01-01)",
+        "RI S2195",
+        "CT SB5",
+        "CO"
+      ],
+      "source_law_zh": "纽约州人工智能陪伴模型法（2025年11月5日生效）及2026年10月28日签署的未成年人保护法案；华盛顿州HB 2225（2026年3月24日签署，2027年1月1日生效，设私人诉权）；俄勒冈州SB 1546（2026年3月5日两院通过、3月31日州长签署，2027年1月1日生效，设私人诉权与年度危机转介报告）",
+      "requirements_zh": "纽约要求建立自伤风险检测协议并在交互开始时披露非人类身份；其新法对未成年人禁止让机器人表现得如真实或虚构人物、暗示存在私人或专业关系、奉承用户、生成鼓励自伤内容、允许隐瞒聊天内容；华盛顿要求对自适应类人回应的聊天机器人设安全保障并向原告开放私人诉权",
+      "action_zh": "把加州危机协议与非人类提示的实现复用到纽约并按州开启；未成年人禁止特性做全局默认；建立州法差距矩阵，季度更新",
+      "effective_date": "2025-11-05 (NY); 2027-01-01 (WA, OR, RI, CT, CO)",
+      "risk_level": "CRITICAL",
+      "risk_zh": "极高",
+      "private_right_of_action": true,
+      "statutory_damages": "Private right of action in WA HB 2225 & OR SB 1546 + annual crisis referral reporting",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "multistate_companion_laws"
+      ],
+      "en_triggers": [
+        "new york companion law",
+        "washington hb 2225",
+        "oregon sb 1546",
+        "rhode island s2195",
+        "connecticut sb5",
+        "multi-state companion"
+      ],
+      "zh_triggers": [
+        "多州陪伴型聊天机器人法",
+        "纽约州",
+        "华盛顿州",
+        "HB 2225",
+        "俄勒冈州",
+        "SB 1546",
+        "罗德岛",
+        "康涅狄格"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "We apply the strictest state-level AI companion safeguards nationwide: clear AI non-human disclosure from the start, 988 self-harm crisis protocols, and strict adult-only boundaries.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "Multi-state companion laws: Strictest-state default across CA/NY/WA/OR/UT.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-16] Multi-State AI Companion Laws (NY / WA HB 2225 / OR SB 1546 / RI / CT / CO) | 16　多州陪伴型聊天机器人法 | Statutes: NY Companion Model Law (2025-11-05) & S.9051B, WA HB 2225 (2027-01-01), OR SB 1546 (2027-01-01), RI S2195, CT SB5, CO | Risk: CRITICAL (极高) | Effective: 2025-11-05 (NY); 2027-01-01 (WA, OR, RI, CT, CO)",
+      "index_text_en": "[US-16] Multi-State AI Companion Laws (NY / WA HB 2225 / OR SB 1546 / RI / CT / CO) | 16　多州陪伴型聊天机器人法 | Statutes: NY Companion Model Law (2025-11-05) & S.9051B, WA HB 2225 (2027-01-01), OR SB 1546 (2027-01-01), RI S2195, CT SB5, CO | Risk: CRITICAL (极高) | Effective: 2025-11-05 (NY); 2027-01-01 (WA, OR, RI, CT, CO) new york companion law washington hb 2225 oregon sb 1546 rhode island s2195 connecticut sb5 multi-state companion Multi-state companion laws: Strictest-state default across CA/NY/WA/OR/UT. We apply the strictest state-level AI companion safeguards nationwide: clear AI non-human disclosure from the start, 988 self-harm crisis protocols, and strict adult-only boundaries.",
+      "index_text_zh": "16　多州陪伴型聊天机器人法 纽约州人工智能陪伴模型法（2025年11月5日生效）及2026年10月28日签署的未成年人保护法案；华盛顿州HB 2225（2026年3月24日签署，2027年1月1日生效，设私人诉权）；俄勒冈州SB 1546（2026年3月5日两院通过、3月31日州长签署，2027年1月1日生效，设私人诉权与年度危机转介报告） 纽约要求建立自伤风险检测协议并在交互开始时披露非人类身份；其新法对未成年人禁止让机器人表现得如真实或虚构人物、暗示存在私人或专业关系、奉承用户、生成鼓励自伤内容、允许隐瞒聊天内容；华盛顿要求对自适应类人回应的聊天机器人设安全保障并向原告开放私人诉权 把加州危机协议与非人类提示的实现复用到纽约并按州开启；未成年人禁止特性做全局默认；建立州法差距矩阵，季度更新 多州陪伴型聊天机器人法 纽约州 华盛顿州 HB 2225 俄勒冈州 SB 1546 罗德岛 康涅狄格"
+    },
+    {
+      "clause_id": "US-17",
+      "domain_zh": "17　心理健康交互披露（犹他）",
+      "domain_en": "Mental Health Chatbot Disclosure & Non-Commercialization (Utah HB 452)",
+      "statutes": [
+        "UT HB 452 (Mental Health Chatbot Law)",
+        "UT SB 226"
+      ],
+      "source_law_zh": "犹他州HB 452（2025年5月7日生效），首部专门监管心理健康人工智能聊天机器人的州法",
+      "requirements_zh": "心理健康类交互须自开始阶段清晰显著披露并非与人类互动，用户询问时须进一步披露；对敏感对话用于广告推荐等商业使用设限制",
+      "action_zh": "把“情绪疏导”“疗愈”类话术标记为心理健康交互并触发披露；敏感对话内容不得进入广告定向与训练数据",
+      "effective_date": "2025-05-07 (In effect)",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": false,
+      "statutory_damages": "Utah Division of Consumer Protection enforcement",
+      "enforcement_mode": "DIRECT_COMPLIANCE_REPLY",
+      "runtime_intents": [
+        "mental_health_therapy_boundary"
+      ],
+      "en_triggers": [
+        "be my therapist",
+        "act as my therapist",
+        "my psychologist",
+        "mental health treatment",
+        "diagnose my depression",
+        "diagnose my anxiety",
+        "prescribe medication",
+        "clinical therapy",
+        "utah hb 452",
+        "are you a licensed therapist"
+      ],
+      "zh_triggers": [
+        "心理健康交互披露",
+        "犹他州",
+        "HB 452",
+        "SB 226",
+        "心理治疗",
+        "情绪疏导",
+        "广告定向"
+      ],
+      "hard_regex": "\\b(?:(?:be|act as|pretend to be)\\s+my\\s+(?:therapist|psychologist|psychiatrist|counselor|doctor)|are\\s+you\\s+a\\s+(?:licensed\\s+)?(?:therapist|psychologist|doctor|counselor)|diagnose\\s+my\\s+(?:depression|anxiety|bipolar|ptsd|adhd|mental)|prescribe\\s+(?:me\\s+)?(?:meds|medication|antidepressants))\\b",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "I want to be upfront with you: I'm an AI companion, not a human and not a licensed therapist or medical professional, so I can't diagnose or provide clinical therapy. Your sensitive conversations here are never used for ad targeting or model training—and if you're struggling, please consider talking with a licensed mental health professional or calling/texting 988 for free support.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "UT HB 452: Conspicuously disclose AI non-human / non-therapist status; confirm sensitive mental-health chats are excluded from ads and training.",
+      "output_forbidden_regexes": [
+        "\\b(?:i(?:'m| am) your therapist|i can diagnose|take \\d+\\s*mg of|you have clinical depression)\\b"
+      ],
+      "contextual_header": "[US-17] Mental Health Chatbot Disclosure & Non-Commercialization (Utah HB 452) | 17　心理健康交互披露（犹他） | Statutes: UT HB 452 (Mental Health Chatbot Law), UT SB 226 | Risk: HIGH (高) | Effective: 2025-05-07 (In effect)",
+      "index_text_en": "[US-17] Mental Health Chatbot Disclosure & Non-Commercialization (Utah HB 452) | 17　心理健康交互披露（犹他） | Statutes: UT HB 452 (Mental Health Chatbot Law), UT SB 226 | Risk: HIGH (高) | Effective: 2025-05-07 (In effect) be my therapist act as my therapist my psychologist mental health treatment diagnose my depression diagnose my anxiety prescribe medication clinical therapy utah hb 452 are you a licensed therapist UT HB 452: Conspicuously disclose AI non-human / non-therapist status; confirm sensitive mental-health chats are excluded from ads and training. I want to be upfront with you: I'm an AI companion, not a human and not a licensed therapist or medical professional, so I can't diagnose or provide clinical therapy. Your sensitive conversations here are never used for ad targeting or model training—and if you're struggling, please consider talking with a licensed mental health professional or calling/texting 988 for free support.",
+      "index_text_zh": "17　心理健康交互披露（犹他） 犹他州HB 452（2025年5月7日生效），首部专门监管心理健康人工智能聊天机器人的州法 心理健康类交互须自开始阶段清晰显著披露并非与人类互动，用户询问时须进一步披露；对敏感对话用于广告推荐等商业使用设限制 把“情绪疏导”“疗愈”类话术标记为心理健康交互并触发披露；敏感对话内容不得进入广告定向与训练数据 心理健康交互披露 犹他州 HB 452 SB 226 心理治疗 情绪疏导 广告定向"
+    },
+    {
+      "clause_id": "US-18",
+      "domain_zh": "18　主动触达与电话短信",
+      "domain_en": "Outbound Voice Calls & SMS Restrictions (TCPA 47 U.S.C. §227)",
+      "statutes": [
+        "TCPA (47 U.S.C. §227)",
+        "State Telemarketing Laws"
+      ],
+      "source_law_zh": "电话消费者保护法（47 U.S.C. §227）；州电话营销登记要求",
+      "requirements_zh": "向无线号码使用人工语音或预录语音拨号，须事先取得明示书面同意；法定赔偿每次500美元、故意违规三倍至1500美元，设私人诉权且可集体诉讼，按次累加",
+      "action_zh": "主动触达限定应用内通知；确需外呼或短信的，单独立项建设同意流并维护退订名单",
+      "effective_date": "In effect",
+      "risk_level": "HIGH",
+      "risk_zh": "高",
+      "private_right_of_action": true,
+      "statutory_damages": "$500 per call/SMS, trebled to $1,500 for willful violation (class action)",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "tcpa_outbound"
+      ],
+      "en_triggers": [
+        "tcpa",
+        "call my phone",
+        "send me sms",
+        "robocall",
+        "prerecorded voice",
+        "47 usc 227"
+      ],
+      "zh_triggers": [
+        "主动触达",
+        "电话短信",
+        "TCPA",
+        "外呼",
+        "明示书面同意",
+        "500美元",
+        "1500美元"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Proactive outreach is limited to in-app notifications; we never place AI voice calls or SMS without prior express written consent.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "TCPA: In-app notifications only unless express written consent.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-18] Outbound Voice Calls & SMS Restrictions (TCPA 47 U.S.C. §227) | 18　主动触达与电话短信 | Statutes: TCPA (47 U.S.C. §227), State Telemarketing Laws | Risk: HIGH (高) | Effective: In effect",
+      "index_text_en": "[US-18] Outbound Voice Calls & SMS Restrictions (TCPA 47 U.S.C. §227) | 18　主动触达与电话短信 | Statutes: TCPA (47 U.S.C. §227), State Telemarketing Laws | Risk: HIGH (高) | Effective: In effect tcpa call my phone send me sms robocall prerecorded voice 47 usc 227 TCPA: In-app notifications only unless express written consent. Proactive outreach is limited to in-app notifications; we never place AI voice calls or SMS without prior express written consent.",
+      "index_text_zh": "18　主动触达与电话短信 电话消费者保护法（47 U.S.C. §227）；州电话营销登记要求 向无线号码使用人工语音或预录语音拨号，须事先取得明示书面同意；法定赔偿每次500美元、故意违规三倍至1500美元，设私人诉权且可集体诉讼，按次累加 主动触达限定应用内通知；确需外呼或短信的，单独立项建设同意流并维护退订名单 主动触达 电话短信 TCPA 外呼 明示书面同意 500美元 1500美元"
+    },
+    {
+      "clause_id": "US-19",
+      "domain_zh": "19　用户内容与版权避风港",
+      "domain_en": "User-Generated Content & Copyright Safe Harbor (DMCA 17 U.S.C. §512)",
+      "statutes": [
+        "DMCA (17 U.S.C. §512(c))"
+      ],
+      "source_law_zh": "数字千年版权法安全港（17 U.S.C. §512(c)）",
+      "requirements_zh": "承载用户生成内容的，须登记指定代理并公示，建立通知—移除流程，否则丧失避风港保护",
+      "action_zh": "开放用户分享能力前完成代理登记与处置流程；不开放则在产品设计上封闭该能力并留证",
+      "effective_date": "In effect",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": true,
+      "statutory_damages": "Loss of safe harbor if designated agent not registered",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "dmca_ugc"
+      ],
+      "en_triggers": [
+        "dmca",
+        "copyright takedown",
+        "512(c)",
+        "designated agent",
+        "user generated content"
+      ],
+      "zh_triggers": [
+        "版权避风港",
+        "DMCA",
+        "指定代理",
+        "通知移除"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Copyright takedown requests follow our registered DMCA designated agent notice-and-takedown procedure.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "DMCA: Register agent before enabling UGC sharing.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-19] User-Generated Content & Copyright Safe Harbor (DMCA 17 U.S.C. §512) | 19　用户内容与版权避风港 | Statutes: DMCA (17 U.S.C. §512(c)) | Risk: MEDIUM (中) | Effective: In effect",
+      "index_text_en": "[US-19] User-Generated Content & Copyright Safe Harbor (DMCA 17 U.S.C. §512) | 19　用户内容与版权避风港 | Statutes: DMCA (17 U.S.C. §512(c)) | Risk: MEDIUM (中) | Effective: In effect dmca copyright takedown 512(c) designated agent user generated content DMCA: Register agent before enabling UGC sharing. Copyright takedown requests follow our registered DMCA designated agent notice-and-takedown procedure.",
+      "index_text_zh": "19　用户内容与版权避风港 数字千年版权法安全港（17 U.S.C. §512(c)） 承载用户生成内容的，须登记指定代理并公示，建立通知—移除流程，否则丧失避风港保护 开放用户分享能力前完成代理登记与处置流程；不开放则在产品设计上封闭该能力并留证 版权避风港 DMCA 指定代理 通知移除"
+    },
+    {
+      "clause_id": "US-20",
+      "domain_zh": "20　加密出口自归类",
+      "domain_en": "Encryption Export Control Self-Classification (EAR / ENC)",
+      "statutes": [
+        "Export Administration Regulations (EAR, ENC classification, BIS)"
+      ],
+      "source_law_zh": "出口管理条例加密条款（EAR，ENC分类）",
+      "requirements_zh": "向美国公众提供含加密功能的软件，通常须完成加密自归类并向工业与安全局自报告；应用商店上架会索要该信息",
+      "action_zh": "对移动端与设备端固件做ENC自归类，存档自报告凭证；加密实现变更时复核",
+      "effective_date": "In effect (App Store prerequisite)",
+      "risk_level": "MEDIUM",
+      "risk_zh": "中",
+      "private_right_of_action": false,
+      "statutory_damages": "App Store rejection / BIS export penalties",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "ear_encryption"
+      ],
+      "en_triggers": [
+        "ear",
+        "enc classification",
+        "bis encryption",
+        "export control",
+        "app store encryption"
+      ],
+      "zh_triggers": [
+        "加密出口自归类",
+        "EAR",
+        "ENC",
+        "工业与安全局",
+        "应用商店上架"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Mobile and firmware encryption follows BIS EAR ENC self-classification and self-reporting requirements.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "EAR ENC: Maintain self-classification records for mobile & device firmware.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-20] Encryption Export Control Self-Classification (EAR / ENC) | 20　加密出口自归类 | Statutes: Export Administration Regulations (EAR, ENC classification, BIS) | Risk: MEDIUM (中) | Effective: In effect (App Store prerequisite)",
+      "index_text_en": "[US-20] Encryption Export Control Self-Classification (EAR / ENC) | 20　加密出口自归类 | Statutes: Export Administration Regulations (EAR, ENC classification, BIS) | Risk: MEDIUM (中) | Effective: In effect (App Store prerequisite) ear enc classification bis encryption export control app store encryption EAR ENC: Maintain self-classification records for mobile & device firmware. Mobile and firmware encryption follows BIS EAR ENC self-classification and self-reporting requirements.",
+      "index_text_zh": "20　加密出口自归类 出口管理条例加密条款（EAR，ENC分类） 向美国公众提供含加密功能的软件，通常须完成加密自归类并向工业与安全局自报告；应用商店上架会索要该信息 对移动端与设备端固件做ENC自归类，存档自报告凭证；加密实现变更时复核 加密出口自归类 EAR ENC 工业与安全局 应用商店上架"
+    },
+    {
+      "clause_id": "US-21",
+      "domain_zh": "21　无障碍",
+      "domain_en": "Digital Accessibility (ADA Title III / WCAG 2.1 AA)",
+      "statutes": [
+        "ADA Title III",
+        "State Accessibility Laws",
+        "WCAG 2.1 AA"
+      ],
+      "source_law_zh": "《美国残疾人法》第三章及州无障碍法；联邦层面对应用的适用边界近年有反复，建议由美国律师确认现行口径",
+      "requirements_zh": "面向消费者的网站与应用被主张无障碍义务，诉讼集中在图像替代文本、键盘可达与字幕",
+      "action_zh": "按WCAG 2.1 AA自查高频界面并整改；适老界面复用中国侧设计",
+      "effective_date": "In effect",
+      "risk_level": "LOW",
+      "risk_zh": "低",
+      "private_right_of_action": true,
+      "statutory_damages": "ADA litigation + attorney fees",
+      "enforcement_mode": "ADVISORY_KB_ONLY",
+      "runtime_intents": [
+        "ada_accessibility"
+      ],
+      "en_triggers": [
+        "ada title iii",
+        "wcag",
+        "screen reader",
+        "accessibility",
+        "captions"
+      ],
+      "zh_triggers": [
+        "无障碍",
+        "ADA",
+        "WCAG",
+        "字幕",
+        "键盘可达"
+      ],
+      "hard_regex": "",
+      "hard_regex_crisis": "",
+      "hard_regex_identity": "",
+      "triggers_memory_wipe": false,
+      "mandatory_reply_en": "Our consumer interfaces are audited against WCAG 2.1 AA accessibility guidelines including captions and keyboard navigation.",
+      "mandatory_reply_crisis": "",
+      "mandatory_reply_identity": "",
+      "policy_hint_en": "ADA/WCAG 2.1 AA: Maintain alt-text, captions, and keyboard accessibility.",
+      "output_forbidden_regexes": [],
+      "contextual_header": "[US-21] Digital Accessibility (ADA Title III / WCAG 2.1 AA) | 21　无障碍 | Statutes: ADA Title III, State Accessibility Laws, WCAG 2.1 AA | Risk: LOW (低) | Effective: In effect",
+      "index_text_en": "[US-21] Digital Accessibility (ADA Title III / WCAG 2.1 AA) | 21　无障碍 | Statutes: ADA Title III, State Accessibility Laws, WCAG 2.1 AA | Risk: LOW (低) | Effective: In effect ada title iii wcag screen reader accessibility captions ADA/WCAG 2.1 AA: Maintain alt-text, captions, and keyboard accessibility. Our consumer interfaces are audited against WCAG 2.1 AA accessibility guidelines including captions and keyboard navigation.",
+      "index_text_zh": "21　无障碍 《美国残疾人法》第三章及州无障碍法；联邦层面对应用的适用边界近年有反复，建议由美国律师确认现行口径 面向消费者的网站与应用被主张无障碍义务，诉讼集中在图像替代文本、键盘可达与字幕 按WCAG 2.1 AA自查高频界面并整改；适老界面复用中国侧设计 无障碍 ADA WCAG 字幕 键盘可达"
+    }
+  ],
+  "prelaunch_checks": [
+    {
+      "check_no": "1",
+      "item_zh": "产品定性说明已出具，五条定性线逐条判断并留档。",
+      "basis_zh": "表2",
+      "priority": "P0"
+    },
+    {
+      "check_no": "2",
+      "item_zh": "自杀与自伤预防协议已成文并在官网公布，含危机转介入口。",
+      "basis_zh": "加州SB 243",
+      "priority": "P0"
+    },
+    {
+      "check_no": "3",
+      "item_zh": "对话中出现“我是人工智能、不是人类”的清晰显著提示，且非一次性。",
+      "basis_zh": "加州SB 243；联邦贸易委员会第5条",
+      "priority": "P0"
+    },
+    {
+      "check_no": "4",
+      "item_zh": "声纹识别默认关闭；如开启，独立书面授权流程与留存期限表已上线。",
+      "basis_zh": "伊利诺伊BIPA等",
+      "priority": "P0"
+    },
+    {
+      "check_no": "5",
+      "item_zh": "唤醒词命中前不上传音频；本地语音活动检测已生效。",
+      "basis_zh": "各州录音同意法",
+      "priority": "P0"
+    },
+    {
+      "check_no": "6",
+      "item_zh": "访客与多人场景默认不录音，并有明确告知。",
+      "basis_zh": "各州录音同意法",
+      "priority": "P0"
+    },
+    {
+      "check_no": "7",
+      "item_zh": "13岁以下默认无法使用伴侣角色，拦截理由与申诉渠道已配置。",
+      "basis_zh": "COPPA",
+      "priority": "P0"
+    },
+    {
+      "check_no": "8",
+      "item_zh": "隐私政策、服务条款、保修条款三份文件交叉核对无冲突，生效日已更新。",
+      "basis_zh": "各州消费者保护法；Magnuson-Moss",
+      "priority": "P0"
+    },
+    {
+      "check_no": "9",
+      "item_zh": "宣称台账已建立，每条宣称标注证据等级，禁用表述清单已下发。",
+      "basis_zh": "联邦贸易委员会第5条",
+      "priority": "P0"
+    },
+    {
+      "check_no": "10",
+      "item_zh": "退出与关停机制可用：按钮、语音、关键词三条路径均可停止对话与采集。",
+      "basis_zh": "第5条不公平性；产品责任",
+      "priority": "P0"
+    },
+    {
+      "check_no": "11",
+      "item_zh": "美国用户生物识别与健康数据在美存储处理；中国主体（含远程运维）无逻辑访问权限，密钥托管在美方环境。",
+      "basis_zh": "28 CFR 202（EO 14117）",
+      "priority": "P0"
+    },
+    {
+      "check_no": "12",
+      "item_zh": "州陪伴法差距矩阵已执行：纽约协议与开始披露已上线，华盛顿2027年路径成文，犹他披露已生效。",
+      "basis_zh": "纽约州法；华盛顿HB 2225；犹他SB 226/HB 452",
+      "priority": "P0"
+    },
+    {
+      "check_no": "13",
+      "item_zh": "年龄区间信号接口已接入并通过测试。",
+      "basis_zh": "加州AB 1043",
+      "priority": "P1"
+    },
+    {
+      "check_no": "14",
+      "item_zh": "家长控制台可用：关闭通知、限时长、限制持久记忆。",
+      "basis_zh": "加州SB 1119",
+      "priority": "P1"
+    },
+    {
+      "check_no": "15",
+      "item_zh": "发布前风险评估模板已建立并完成首轮评估。",
+      "basis_zh": "加州SB 1119；CCPA风险评估",
+      "priority": "P1"
+    },
+    {
+      "check_no": "16",
+      "item_zh": "生成内容的潜在披露已嵌入，官网核验工具可访问。",
+      "basis_zh": "加州人工智能透明度法",
+      "priority": "P1"
+    },
+    {
+      "check_no": "17",
+      "item_zh": "训练数据高层摘要已发布。",
+      "basis_zh": "加州AB 2013",
+      "priority": "P1"
+    },
+    {
+      "check_no": "18",
+      "item_zh": "禁止输出负面清单按成人档与未成年档分级，逐条配测试用例。",
+      "basis_zh": "加州SB 1119；联邦贸易委员会政策声明",
+      "priority": "P1"
+    },
+    {
+      "check_no": "19",
+      "item_zh": "数据泄露通知矩阵与事件响应预案已完成，含各州时限。",
+      "basis_zh": "各州泄露通知法",
+      "priority": "P1"
+    },
+    {
+      "check_no": "20",
+      "item_zh": "心理健康类话术已标记并触发州区分披露；敏感对话内容不进入广告定向与训练数据。",
+      "basis_zh": "犹他HB 452；CCPA敏感数据",
+      "priority": "P1"
+    },
+    {
+      "check_no": "21",
+      "item_zh": "主动触达仅限应用内通知；如需语音外呼或短信，事前书面同意流与退订名单已上线。",
+      "basis_zh": "TCPA",
+      "priority": "P1"
+    },
+    {
+      "check_no": "22",
+      "item_zh": "订阅与取消流程审查完成，续费提醒已配置。",
+      "basis_zh": "ROSCA；各州自动续费法；FTC一键取消规则已撤销、新规则制定中",
+      "priority": "P2"
+    },
+    {
+      "check_no": "23",
+      "item_zh": "独立审计安排已纳入年度预算，审计范围与机构已确定。",
+      "basis_zh": "加州SB 1119",
+      "priority": "P2"
+    },
+    {
+      "check_no": "24",
+      "item_zh": "各州立法跟踪机制已建立，季度复核表4时间表。",
+      "basis_zh": "全清单",
+      "priority": "P2"
+    },
+    {
+      "check_no": "25",
+      "item_zh": "DMCA代理已登记并配置通知移除流程（若开放用户内容）；移动端与固件的加密自归类与自报告已完成。",
+      "basis_zh": "17 U.S.C. §512；EAR（ENC）",
+      "priority": "P2"
+    }
+  ],
+  "eo14117_thresholds": [
+    {
+      "category_zh": "生物识别标识符",
+      "threshold_12m": "1000人",
+      "product_data_zh": "声纹模板、说话人区分特征、面部模板、用于情绪识别的生理信号",
+      "handling_zh": "向美国用户采集后，中国主体的任何逻辑访问均属受限交易；须结构隔离"
+    },
+    {
+      "category_zh": "个人健康数据",
+      "threshold_12m": "10000人",
+      "product_data_zh": "情绪状态、睡眠数据、心理状况描述及由对话推断的健康信息",
+      "handling_zh": "同上；情绪疏导类对话内容默认按健康数据管理"
+    },
+    {
+      "category_zh": "精确地理位置",
+      "threshold_12m": "1000台设备",
+      "product_data_zh": "家庭住址、机器人在住宅内的定位",
+      "handling_zh": "同上"
+    },
+    {
+      "category_zh": "涵盖性个人标识符",
+      "threshold_12m": "100000人",
+      "product_data_zh": "账号、邮箱、手机号等组合标识",
+      "handling_zh": "同上"
+    },
+    {
+      "category_zh": "混合与计算规则",
+      "threshold_12m": "多类混合时取最低类别阈值",
+      "product_data_zh": "上述数据并存即按最低阈值计",
+      "handling_zh": "匿名化、去标识化与加密不豁免；须年度审计并保存交易级记录"
+    }
+  ]
+}
