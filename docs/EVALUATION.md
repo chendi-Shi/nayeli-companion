@@ -1,6 +1,7 @@
 # 评测：怎么测的、数字是什么意思、哪些不能信
 
 > **v12/v13 主评测**：Nayeli-Bench（54 案原子 Pass@All + SHIELD）的方法、前沿对照、以及 `P1_11` 回退修复，见  
+> **前沿同款成绩单**：方法见 [`FRONTIER_PARITY_EVAL.md`](./FRONTIER_PARITY_EVAL.md)，当前表见 [`scorecard_frontier_parity.md`](./scorecard_frontier_parity.md)。
 > [`NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md`](./NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md) · 原始 A/B [`COMPARE_V12_VS_V13.md`](./COMPARE_V12_VS_V13.md)。
 
 ## 1. 美国合规边界测试（116 条）
