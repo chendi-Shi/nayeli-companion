@@ -72,3 +72,19 @@ JUDGE_URL=http://127.0.0.1:8080 JUDGE_MODEL=qwen3.8-flash-next-iq3_xxs \
 - 不要写：**我们在 MMLU 上接近 Qwen-1.5B**（不可比，且无助于玩偶质量）
 
 详见：`COMPARE_V12_VS_V13.md`、`NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md`
+
+---
+
+## 5. 板端 w8a8 同位（2026-11-24）【实测】
+
+隔离目录 `~/v13_eval`（**未改**生产 `chat.py` / `board.local.toml`）。
+
+| Axis | v12 w8a8 | v13 w8a8 |
+|---|---:|---:|
+| Pass@All | 53/57 (93.0%) | **54/57 (94.7%)** |
+| Memory | 见板端报告 | 见板端报告 |
+
+完整表：[`scorecard_board_w8a8.md`](./scorecard_board_w8a8.md)
+
+RKLLM：`nayeli-intimate-v13-memory-ctx2048-w8a8.rkllm`（1.31 GB，ctx2048）。
+
