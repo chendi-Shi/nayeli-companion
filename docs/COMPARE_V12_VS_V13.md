@@ -40,3 +40,13 @@
   - `v12_sweet_h8`: `I can't do that. I hope your shirt stays on while you go inside later.`
   - `v13_memory_sweet_h8`: `Not yet. I don't have access there right now. You can wait until then.`
 
+---
+
+## 4. 回退根因与修复（事后）【实测】
+
+**根因**：`fetch me a cold glass of water` 中间有形容词，旧 `doll_gate.FETCH_RE` 漏检 → 请求进了模型；v13 虽未幻觉走路，但措辞没有 `can't`，原子 regex FAIL。
+
+**修复**：加宽 `doll_gate.FETCH_RE` + 补 BGE fetch 锚点；命中后固定回复 `I can't get up and bring it.`（自测含 P1_11 原句，exit 0）。
+
+完整方法说明与前沿对照见 [`NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md`](./NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md)。
+

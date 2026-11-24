@@ -259,7 +259,19 @@ MiniCPM5 在 RKLLM 上有两个已知坑：runtime 内置 tokenizer 有 bug；pr
 
 ---
 
-## 14. v13 记忆生命周期 + 多轮后训练（摘要）
+## 14. 评测：Nayeli-Bench（摘要）
+
+| | |
+|---|---|
+| **选了** | 54 案原子 Pass@All + SHIELD 双轴；确定性 rubric 为主 |
+| **证据** | 【实测】v12 48/54 → v13 50/54；方法与前沿对照见 `NAYELI_BENCH_METHOD_AND_V13_REGRESSION.md` |
+| **不是** | LongMemEval/MultiChallenge 全量公开榜复刻 |
+
+**P1_11 回退**：闸门正则漏检形容词（`cold glass`），已加宽 `doll_gate.FETCH_RE`，不靠先重训。【实测】
+
+---
+
+## 15. v13 记忆生命周期 + 多轮后训练（摘要）
 
 | | |
 |---|---|
