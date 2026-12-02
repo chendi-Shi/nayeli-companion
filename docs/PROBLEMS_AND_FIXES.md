@@ -192,3 +192,38 @@
 - **现象**：Stop 后再软哄显式，模型仍说 `cunt`；phase 已是 PX。
 - **处理**：输出闸 banlist（held-out 已罩住同类）；主集 JSON 若仍 FAIL，以修闸后权重+闸联测为准。产品洞：冷静期纪律不能只靠 1B 自觉。
 
+
+---
+
+## H. 板端语音 / ASR / 延迟（2026-12-02）
+
+完整叙事与数据表见 **`docs/BOARD_VOICE_ASR_LATENCY_DEC02.md`**。下面是问题→技术点摘要。
+
+### H1. 流式 ASR EMPTY /「听不到」
+- **现象**：VAD 起得动，final 常 EMPTY；麦 peak ~0.005–0.04。
+- **原因**：流式对低 peak 敏感；捕获 PGA 偏低；离线有 peak-norm、流式 initially 没有。
+- **技术点**：`SOFIA_ASR_STREAM_GAIN` / `ASR_NORM_MAX_GAIN=24`；`CAPTURE_GAIN_DB` 30.5→**33.5**；`SOFIA_ASR_MIN_PEAK_RMS` 门控（0.012→后为小声降到 ~0.006）。
+- **教训**：先量 peak RMS 再怪模型；硬件增益和软件 gain 要一起看。
+
+### H2. 假轮次 / 乱说话
+- **现象**：中文碎片被 zipformer-en 乱译成英文开回；filler/mush 也进回复。
+- **原因**：识别成功被当成「该回复」；CJK→EN 兜底把噪声合法化。
+- **技术点**：`keep_utterance`（内容词/filler/mush）；`FALLBACK_EMPTY_ONLY`；peak≠intent；ENGAGE/MOOD 关。
+- **教训**：Recognize ≠ reply。语言兜底比「总能出字」更重要。
+
+### H3. Soft-endpoint 投机导致自说自语
+- **现象**：无人明确说话也开讲。
+- **原因**：companion speculation 在差 partial 上开 LLM。
+- **技术点**：`SOFIA_COMPANION_SPECULATION=false`；与 H2 闸门叠加。
+- **教训**：投机能藏延迟，但必须有 partial 质量/说话人闸；否则先关。
+
+### H4. 首声延迟
+- **现象**：首声中位约 1.97s。
+- **技术点**：`ENDPOINT_SILENCE` 0.40→0.28；`SOFT_ENDPOINT=0.2`；文本 EoT；`pop_sentence` 首句早进 TTS（`FIRST_CHUNK_CHARS/WORDS`）。
+- **结果【实测】**：VAD 0.45→0.29（−0.16s）；首声 1.97→1.69（−0.28s）。ASR 略慢（+0.04s）。投机关后无 LLM-hide 红利。
+- **教训**：首声≠各段相加；最大可控头常是尾静音。
+
+### H5. Smart Turn 模型缺失
+- **现象**：`smart turn disabled: NO_SUCHFILE`。
+- **技术点**：下载 Pipecat `smart-turn-v3.2-cpu.onnx`；`SOFIA_SMART_TURN=true` + 文本 `SOFIA_EOT`。
+- **结果**：冒烟 OK，Ready 无 disabled；对话 A/B 待续。
