@@ -223,7 +223,33 @@
 - **结果【实测】**：VAD 0.45→0.29（−0.16s）；首声 1.97→1.69（−0.28s）。ASR 略慢（+0.04s）。投机关后无 LLM-hide 红利。
 - **教训**：首声≠各段相加；最大可控头常是尾静音。
 
-### H5. Smart Turn 模型缺失
-- **现象**：`smart turn disabled: NO_SUCHFILE`。
-- **技术点**：下载 Pipecat `smart-turn-v3.2-cpu.onnx`；`SOFIA_SMART_TURN=true` + 文本 `SOFIA_EOT`。
-- **结果**：冒烟 OK，Ready 无 disabled；对话 A/B 待续。
+### H5. Smart Turn 模型缺失 → 消融验收
+- **现象**：`smart turn disabled: NO_SUCHFILE`；装上后需验证是否真有用。
+- **技术点**：HF `pipecat-ai/smart-turn-v3` → `smart-turn-v3.2-cpu.onnx`；`SOFIA_SMART_TURN=true` + 文本 `SOFIA_EOT`。
+- **结果**：冒烟 OK。2026-12-03 消融：med `vad_wait` WITH/WITHOUT 均为 0.288s，但关 ST 体感抢话严重（soft `well` 被收成整轮）。**保留 ST**。详见 `BOARD_SMART_TURN_ABLATION_DEC03.md`。
+
+## I. 板端 ASR 选型 + Smart Turn 消融（2026-12-03）
+
+决策叙事见 **`docs/BOARD_VOICE_DEC03_DECISIONS.md`**；消融全文 **`docs/BOARD_SMART_TURN_ABLATION_DEC03.md`**。
+
+### I1. ASR 轮换：指标好看 ≠ 能用
+- **现象**：zipformer 探针+速度第一；stream/moonshine/whisper 各有「好看」面。
+- **原因**：辛普森——条件 exact 忽略短垃圾门控/EMPTY/CJK→offline 乱译；EN stream 朗读域在板麦上听成 `low can we`。
+- **怎么选**：探针 + decode + **有效检出**；否定 zipformer/stream/moonshine/whisper 作默认。
+- **决定**：**SenseVoice 主力**。stream 代码与 `asr-stream-en` 保留作实验。
+
+### I2. 「双工」分层说清
+- **现象**：麦开着+AEC+barge，易被当成真双工。
+- **原因**：SenseVoice 仍是端点后离线解码；`DuplexPump` 未接线。
+- **怎么选**：验收分音频双工 / 流式 ASR / 帧级泵；默认不切 stream。
+
+### I3. Smart Turn 消融
+- **现象**：关 ST 后体感抢话严重；中位 `vad_wait` 却不变（0.288）。
+- **原因**：ST 主要制动 incomplete（soft `well`→整轮）；不是改平均静音。
+- **怎么选**：消融只动 `SOFIA_SMART_TURN`；主指标用半截收句+体感，不用 med vad 一票否决。
+- **决定**：**默认打开 Smart Turn**。
+
+### I4. 调试可见性
+- **现象**：`SOFIA_LOG=debug` 时看不到 `[ASR识别]`。
+- **原因**：该行挂在 `if log.clean()`（clean 模式才打）。
+- **修**：debug 下改 `log.dbg` 同打；`SOFIA_AUDIO_LOG=2`。
