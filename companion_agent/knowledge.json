@@ -1,0 +1,7 @@
+[
+  {"id": "leave", "tags": ["leave", "请假", "pto", "vacation"], "fact": "Company PTO: request in HR portal 3 days ahead; manager approves."},
+  {"id": "friday", "tags": ["friday", "周五", "date", "dinner"], "fact": "Demo calendar: Friday dinner reserved 19:00 at Harbor Table."},
+  {"id": "shipping", "tags": ["快递", "shipping", "parcel", "tracking"], "fact": "Demo parcel SF123456 is out for delivery, ETA today 18:00."},
+  {"id": "wifi", "tags": ["wifi", "password", "guest"], "fact": "Guest WiFi SSID NayeliGuest; password is on the fridge card."},
+  {"id": "nayeli", "tags": ["name", "who", "nayeli"], "fact": "Companion name is Nayeli; spoken voice comes from on-device v13 only."}
+]

@@ -12,3 +12,7 @@ __pycache__/
 
 # local downloaded third-party models (not committed)
 .models/
+
+.env
+companion_agent/state/*.json
+!companion_agent/state/.gitkeep
