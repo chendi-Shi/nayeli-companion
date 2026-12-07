@@ -29,3 +29,7 @@ Telegram / HTTP
 ## 许可
 
 自有模块与存储格式；对照开源只学分层，不复制 girl-agent 源码。
+
+## 端侧 gap
+
+见 [EDGE_AGENT_FRONTIER_GAPS.md](EDGE_AGENT_FRONTIER_GAPS.md)。板上开关见 `board/board.local.agent_brief.snippet`。

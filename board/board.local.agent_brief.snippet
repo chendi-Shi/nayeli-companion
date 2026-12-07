@@ -1,0 +1,13 @@
+# Companion Agent bridge — paste into board.local.toml on Orange Pi.
+# Mac brain: cd nayeli-work && python3 -m companion_agent
+#   (or chat-llm-develop/agent_service && python3 server.py)
+#
+# LAN: Mac en0 was 192.168.1.18 (update if DHCP changed).
+SOFIA_AGENT_BRIEF = true
+SOFIA_AGENT_JOBS = true
+SOFIA_AGENT_PROACTIVE = true
+SOFIA_AGENT_INTENT_BYPASS = true
+SOFIA_AGENT_BRIEF_URL = "http://192.168.1.18:8765/v1"
+SOFIA_AGENT_BRIEF_KEY = ""
+SOFIA_AGENT_PENDING_TTL_S = 120
+SOFIA_CLOUD_CHAT = false
