@@ -108,3 +108,30 @@ cd ~/chat
 RKLLM_MODEL = "/home/orangepi/chat/models/rkllm/sofia-minicpm5-1b-v0923.rkllm"
 # 或 .bak 路径
 ```
+
+## 6. RK3588 量化 dtype 实测（2026-12-15）
+
+脚本：
+- 转换：[`deploy/convert_rkllm_quant_bakeoff.py`](../deploy/convert_rkllm_quant_bakeoff.py)（rkllm-toolkit 1.3.0，基座 `en-sft-intimate-v13-memory-merged`，`max_context=2048`）
+- 板上 smoke：[`deploy/board_rkllm_quant_smoke.py`](../deploy/board_rkllm_quant_smoke.py) @ CM5 tablet（runtime 1.3.0 / rknpu 0.9.8）
+
+**3588 不支持（已 build 实测拒绝）：**
+
+| dtype | 报错 |
+|-------|------|
+| w4a8 / w2a16 / fp8 | `rk3588 not support quantized_dtype: …` |
+
+**3588 支持全集（convert + 上板 load/生成均 OK）：**
+
+| dtype | 文件大小 | load | 生成 wall | 预览质量 |
+|-------|----------|------|-----------|----------|
+| **w8a8**（现网） | 1.22 GiB | 4.0s | 1.11s | 正常 |
+| w8a8_g128 | 1.32 GiB | 2.9s | 1.22s | 正常 |
+| w8a8_g256 | 1.27 GiB | 2.9s | 1.37s | 正常 |
+| w8a8_g512 | 1.25 GiB | 2.5s | 0.92s | 正常 |
+
+产物：4090 `chat-llm/rkllm/quant_bakeoff/`；板 `~/chat/models/rkllm/quant_bakeoff/`。  
+原始 smoke JSONL：[`docs/rkllm_quant_bakeoff_board_smoke.jsonl`](rkllm_quant_bakeoff_board_smoke.jsonl)。
+
+结论：板端**只有 w8a8 族四档**可部署；短测无明显质量崩坏。默认仍用现网 **w8a8**；若要换更快的一档可试 **w8a8_g512**（本次 wall 最低）。
+
