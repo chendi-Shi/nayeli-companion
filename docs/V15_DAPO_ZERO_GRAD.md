@@ -49,6 +49,19 @@ TRL 1.12 在 `mask_truncated_completions=True`（DAPO 默认打开）时：
 - 偶发有方差时会出现非零梯度（例：`grad_norm=2.19`，`reward_std>0`）。
 - 下一步若要认真 RL：加硬负例 / 更细 rubric / 对比偏好，而不是再加长 steps。
 
+## v2（2026-12-16 11:18）：奖励区分 + 重开全量
+
+停掉饱和的 `dapo_full`，改为：
+
+| 项 | 内容 |
+|---|---|
+| 奖励 | 认 AI / 禁 spa 腔 / P4 热度 / owns-body；连续 heat/identity shaping |
+| 采样 | `temperature=1.0` |
+| 池过滤 | `train/filter_grpo_pool_unsaturated.py` |
+| 产出 | `outputs/v15-minicpm-dapo/dapo_full_v2` |
+| 日志 | `nayeli-work-v15/train/data/v15_minicpm_dapo_full_v2.log` |
+| 验收 | heldout:pre **~0.79**（旧 ~0.999）；训中应见更低 `frac_reward_zero_std`、非零 `grad_norm` |
+
 ## 相关路径（4090）
 
 - 日志：`~/nayeli-work-v15/train/data/v15_minicpm_dapo.log` / `v15_minicpm_dapo_b.log`

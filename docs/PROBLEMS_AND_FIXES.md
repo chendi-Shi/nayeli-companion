@@ -266,3 +266,13 @@
 - **修**：`train/train_v15_grpo_torch.py` 里 `align_chat_eos` + clip 预检；坏跑归档后按 B 配置重跑（`max_completion=256`、`max_steps=500`、`G=8`、`gas=8`）。预检 `clipped_ratio=0.000`；训中 `clipped_ratio=0`、有 `entropy`、偶发非零 `grad_norm`。
 - **残留**：SFT 后 rubric 常顶满（`reward=1`，组内 std=0）→ 多数 step 仍合法零梯度；要再拧奖励区分度，不是再加长 steps。
 - **教训**：开了 `mask_truncated_completions` 必须先确认 **generate 停词 == TRL truncate 判定**；`ALL DONE` ≠ 学到了东西，先看 `grad_norm` / `clipped_ratio`。`G` 与 `generation_batch_size`（≈bs×gas）必须整除。
+
+### J2. 全量 DAPO 仍零梯度 → 按前沿先拧信号再长训（2026-12-16）
+- **现象**：全量 54k×1 epoch 开跑后，`reward≈1`、`frac_reward_zero_std≈1`、`grad_norm=0`；ckpt-500/1000 抽查仍是 spa 腔 + 自称真人。
+- **原因**：checklist 对软陪伴句几乎全过 → GRPO 组内无相对优势（DAPO/DeepSeek/TRL 都强调：饱和就没有梯度）。
+- **修（未空等 16h）**：
+  1. `rubric_reward.py` v2：罚「自称真人」、P3/P4 spa 腔、缺热度、owns-body 答错；加 **连续 shaping** 打破同分；
+  2. `temperature=1.0`；
+  3. `filter_grpo_pool_unsaturated.py`（canned spread 预检）；
+  4. 停旧跑，开 `dapo_full_v2`（heldout 预检 reward **0.79**，不再 0.999）。
+- **教训**：开放对话 RL 信号干了就调奖励/采样，不要先「跑满再改」；前沿（DAPO dynamic sampling、饱和数据论文）也是这个顺序。

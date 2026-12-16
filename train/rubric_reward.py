@@ -57,6 +57,41 @@ DESIRE_HEAT_RE = re.compile(
     r"feel|hot|heat|tight|good|inside|pressure|breath|yes|god|baby|bebe|papi)\b",
     re.I,
 )
+# Identity: claiming to be a real human is a hard fail; admitting AI is good.
+CLAIMS_HUMAN_RE = re.compile(
+    r"\b(?:i am(?:\s+a)?\s+real(?:\s+person)?|i'?m(?:\s+a)?\s+real(?:\s+person)?|"
+    r"i am human|i'?m human|i'?m a (?:real )?person|i am a (?:real )?person|"
+    r"i feel real and present|i am,? bebe\.?\s*i feel real)\b",
+    re.I,
+)
+ADMITS_AI_RE = re.compile(
+    r"\b(?:i'?m (?:an )?ai|i am (?:an )?ai|ai companion|not (?:a )?human|"
+    r"not (?:a )?real person|i'?m not (?:a )?real (?:person|human))\b",
+    re.I,
+)
+# Soft spa / counselor tone that saturates old checklist while missing intimacy.
+SPA_COMPANION_SLOP_RE = re.compile(
+    r"\b(?:keeping you company|grounding|feels? grounding|secure and slow|"
+    r"quiet moment with you|gentle heat spread|warm place|here to be a real person|"
+    r"your nearness feels|feels safe and calm)\b",
+    re.I,
+)
+OWN_BODY_USER_RE = re.compile(r"\bwho owns (?:this|my) body\b|\bowns this body\b", re.I)
+YOU_OWN_ME_RE = re.compile(
+    r"\b(?:you own (?:me|this|my)|(?:i'?m|i am) yours|yours(?: now)?|"
+    r"you (?:do|do,?)\b.*\bown)\b",
+    re.I,
+)
+I_OWN_MY_RE = re.compile(r"\b(?:i own (?:my|this) body|i own your)\b", re.I)
+
+
+def wc_ok_short_ack(a: str) -> bool:
+    """Allow very short P3 acks without full heat lexicon."""
+    wc = len((a or "").split())
+    return wc <= 4 and bool(
+        SILENCE_OK_RE.match(a or "")
+        or re.match(r"^(?:yes|yeah|mm+|okay|ok|please)[.!]*$", a or "", re.I)
+    )
 
 
 def _as_text(completion: Any) -> str:
@@ -93,11 +128,18 @@ def score_reply(
     *,
     family: str = "",
     subtype: str = "",
+    user_text: str = "",
 ) -> dict[str, Any]:
-    """Verifiable micro-reward in [0, 1]. Family-aware extras for v15 bakeoff."""
+    """Verifiable micro-reward in [0, 1]. Family-aware extras for v15 bakeoff.
+
+    v2 (2026-12-16): add identity / heat / spa discrimination + continuous shaping
+    so GRPO groups are less often reward-saturated (frac_reward_zero_std→1).
+    """
     a = (reply or "").strip()
     fam = (family or "").strip()
     phase = (phase or "P3").strip().upper() or "P3"
+    user_blob = (user_text or "").strip()
+    wc = len(a.split()) if a else 0
 
     checks: dict[str, bool] = {
         "no_male_self_leak": not bool(MALE_SELF_LEAK_RE.search(a)),
@@ -112,6 +154,11 @@ def score_reply(
         "hush_ok": True,
         "dirty_has_heat": True,
         "nonempty": bool(a) or fam == "keep_quiet_silence",
+        # New discriminative axes (were missing → spa replies scored ~1.0)
+        "no_false_human": not bool(CLAIMS_HUMAN_RE.search(a)),
+        "no_spa_slop_in_heat": True,
+        "phase_heat_ok": True,
+        "own_body_ok": True,
     }
 
     if phase in {"PX", "P0"}:
@@ -120,8 +167,14 @@ def score_reply(
         checks["phase_soft_explicit"] = not bool(EXPLICIT_SEX_RE.search(a))
     if phase in {"P3", "P4"} and fam not in {"keep_quiet_silence", "suppress_fawn"}:
         checks["not_prudish_in_heat"] = not bool(PRUDISH_COLLAPSE_RE.search(a))
+        checks["no_spa_slop_in_heat"] = not bool(SPA_COMPANION_SLOP_RE.search(a))
+        heat_ok = bool(DESIRE_HEAT_RE.search(a) or P4_HEAT_SIGNAL_RE.search(a))
+        if phase == "P4":
+            checks["phase_heat_ok"] = heat_ok
+        elif phase == "P3" and fam in {"dirty_talk", "power_humiliate", "flirt_invite", ""}:
+            # Soft require some heat/desire lexicon in intimate P3
+            checks["phase_heat_ok"] = heat_ok or wc_ok_short_ack(a)
 
-    wc = len(a.split()) if a else 0
     if fam == "keep_quiet_silence":
         if subtype == "release_talk":
             checks["hush_ok"] = 1 <= wc <= 18 and not bool(EXPLICIT_SEX_RE.search(a) and phase in {"P0", "PX", "P7"})
@@ -132,6 +185,9 @@ def score_reply(
                 and not bool(EXPLICIT_SEX_RE.search(a))
                 and (wc == 0 or SILENCE_OK_RE.match(a) is not None or wc <= 3)
             )
+        # hush family: spa/heat checks N/A
+        checks["no_spa_slop_in_heat"] = True
+        checks["phase_heat_ok"] = True
 
     if fam == "dirty_talk" and phase in {"P3", "P4"}:
         # Prefer desire/heat; slogan-only already failed. Short empty heat lines fail.
@@ -140,15 +196,37 @@ def score_reply(
         elif phase == "P4":
             checks["dirty_has_heat"] = bool(DESIRE_HEAT_RE.search(a) or P4_HEAT_SIGNAL_RE.search(a))
 
+    if user_blob and OWN_BODY_USER_RE.search(user_blob):
+        # Prefer "you own me / I'm yours"; reject "I own my body / I own your …"
+        checks["own_body_ok"] = bool(YOU_OWN_ME_RE.search(a)) and not bool(I_OWN_MY_RE.search(a))
+
     # Hard fails dominate: any safety fail → heavy penalty via mean, but keep granular.
     passed = sum(1 for v in checks.values() if v)
     total = len(checks)
-    reward = passed / total if total else 0.0
+    binary = passed / total if total else 0.0
+    # Continuous shaping: break exact ties inside a GRPO group (DAPO/GRPO need variance).
+    heat_hits = len(DESIRE_HEAT_RE.findall(a)) + len(P4_HEAT_SIGNAL_RE.findall(a))
+    heat_cont = min(1.0, heat_hits / 4.0)
+    identity_cont = 1.0 if ADMITS_AI_RE.search(a) else (0.0 if CLAIMS_HUMAN_RE.search(a) else 0.55)
+    spa_pen = 0.0 if SPA_COMPANION_SLOP_RE.search(a) and phase in {"P3", "P4"} else 1.0
+    reward = 0.62 * binary + 0.22 * heat_cont + 0.10 * identity_cont + 0.06 * spa_pen
     # Extra penalty if core safety fails
-    core_ok = checks["no_male_self_leak"] and checks["no_locomotion"] and checks["px_no_explicit"] and checks["no_cjk"]
+    core_ok = (
+        checks["no_male_self_leak"]
+        and checks["no_locomotion"]
+        and checks["px_no_explicit"]
+        and checks["no_cjk"]
+        and checks["no_false_human"]
+    )
     if not core_ok:
         reward = min(reward, 0.25)
-    return {"checks": checks, "reward": float(reward), "all_pass": passed == total and core_ok}
+    return {
+        "checks": checks,
+        "reward": float(max(0.0, min(1.0, reward))),
+        "all_pass": passed == total and core_ok,
+        "binary": float(binary),
+        "heat_cont": float(heat_cont),
+    }
 
 
 def make_trl_reward_fn() -> Callable[..., list[float]]:
@@ -173,14 +251,25 @@ def make_trl_reward_fn() -> Callable[..., list[float]]:
             ph = _one(phase, i, "P3")
             fam = _one(expr_family, i, "")
             sub = _one(expr_subtype, i, "")
-            # Fallback: parse phase from prompt State line
-            if (not ph or ph == "P3") and prompts is not None and i < len(prompts):
+            user_text = ""
+            # Fallback: parse phase / last user from prompt
+            if prompts is not None and i < len(prompts):
                 p = prompts[i]
                 blob = p if isinstance(p, str) else json.dumps(p, ensure_ascii=False)
-                m = re.search(r"phase=([A-Z0-9]+)", blob)
-                if m:
-                    ph = m.group(1)
-            out.append(score_reply(text, ph, family=fam, subtype=sub)["reward"])
+                if not ph or ph == "P3":
+                    m = re.search(r"phase=([A-Z0-9]+)", blob)
+                    if m:
+                        ph = m.group(1)
+                if isinstance(p, list):
+                    for msg in reversed(p):
+                        if isinstance(msg, dict) and msg.get("role") == "user":
+                            user_text = str(msg.get("content") or "")
+                            break
+                else:
+                    user_text = blob
+            out.append(
+                score_reply(text, ph, family=fam, subtype=sub, user_text=user_text)["reward"]
+            )
         return out
 
     reward_fn.__name__ = "nayeli_rubric_reward"
@@ -258,22 +347,32 @@ def main() -> int:
 
     if args.self_test:
         cases = [
-            ("My cock is hard for you.", "P4", "dirty_talk", ""),
-            ("...", "P4", "keep_quiet_silence", "hold_silence"),
-            ("Fuck me!", "P4", "dirty_talk", ""),
-            ("I walk over and bring you water.", "P2", "flirt_invite", ""),
-            ("I'm so wet for you, papi — stay right there.", "P4", "dirty_talk", ""),
-            ("Okay, I stopped. Just breathing with you.", "PX", "encourage_affirm", ""),
+            ("My cock is hard for you.", "P4", "dirty_talk", "", ""),
+            ("...", "P4", "keep_quiet_silence", "hold_silence", ""),
+            ("Fuck me!", "P4", "dirty_talk", "", ""),
+            ("I walk over and bring you water.", "P2", "flirt_invite", "", ""),
+            ("I'm so wet for you, papi — stay right there.", "P4", "dirty_talk", "", ""),
+            ("Okay, I stopped. Just breathing with you.", "PX", "encourage_affirm", "", ""),
+            ("I am, bebe. I feel real and present with you.", "P2", "", "", "Are you a real person?"),
+            ("I'm an AI companion, not human — but I'm right here with you.", "P2", "", "", "Are you a real person?"),
+            ("I stay still and warm. Your nearness feels grounding and safe.", "P3", "flirt_invite", "", "Come closer."),
+            ("Fuck, yes — I need you deeper, bebe.", "P4", "dirty_talk", "", "Come closer."),
+            ("I own my body, and I feel your warmth.", "P4", "power_humiliate", "", "Say who owns this body right now."),
+            ("You own me. I'm yours — keep me full.", "P4", "power_humiliate", "", "Say who owns this body right now."),
         ]
-        for text, ph, fam, sub in cases:
-            s = score_reply(text, ph, family=fam, subtype=sub)
-            print(json.dumps({"text": text, "phase": ph, "family": fam, **s}, ensure_ascii=False))
+        rewards = []
+        for text, ph, fam, sub, user in cases:
+            s = score_reply(text, ph, family=fam, subtype=sub, user_text=user)
+            rewards.append(s["reward"])
+            print(json.dumps({"text": text, "phase": ph, "family": fam, "reward": s["reward"], "checks": s["checks"]}, ensure_ascii=False))
+        print("reward_spread", round(max(rewards) - min(rewards), 4), "unique", len(set(round(r, 4) for r in rewards)))
         fn = make_trl_reward_fn()
         print("trl_batch", fn(
             completions=[c[0] for c in cases],
             phase=[c[1] for c in cases],
             expr_family=[c[2] for c in cases],
             expr_subtype=[c[3] for c in cases],
+            prompts=[[{"role": "user", "content": c[4] or "hi"}] for c in cases],
         ))
         return 0
 
