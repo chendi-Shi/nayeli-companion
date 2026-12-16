@@ -291,3 +291,14 @@
 - **现象**：上板 / `sft-merged` 对话比 DAPO 好，但复读偏高。
 - **做法优先级**：① 推理 `repetition_penalty` / `no_repeat_ngram`；② 洗 SFT 数据去模板；③ **反复读 DPO**（chosen=通顺，rejected=复读）；④ 奖励真拉开后再短跑 DAPO。
 - **教训**：别用饱和 checklist DAPO「治复读」——会换成另一种套话。
+
+### J5. Core50 冻结评测 + 对照门禁（迁购物 GRPO 思路）
+- **现象**：DAPO heldout mean 高但对话崩；缺类似 Final-200 的冻结 strict 评测。
+- **修**：
+  1. `eval/core50_intimate.jsonl`（50 题，must/must_not）；
+  2. `train/score_core.py`（strict + `--contrast-gate`）；
+  3. `train/data/reward_contrast_v1.jsonl`（15 对）；
+  4. `train/reward_narrow_rl.py`（窄域 RL 奖励草稿）；
+  5. 文档 `docs/V15_CORE_EVAL_AND_REWARD.md`。
+- **验收**：`--self-test` 与 `--contrast-gate` 通过；以后 ckpt 只报 Core50 `strict_rate`。
+- **教训**：先冻结评测与对照集，再开在线 RL；可验证原子项 > 开放「好听」加分。
