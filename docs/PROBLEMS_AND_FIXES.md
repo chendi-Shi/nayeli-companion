@@ -277,3 +277,17 @@
   3. `filter_grpo_pool_unsaturated.py`（canned spread 预检）；
   4. 停旧跑，开 `dapo_full_v2`（heldout 预检 reward **0.79**，不再 0.999）。
 - **教训**：开放对话 RL 信号干了就调奖励/采样，不要先「跑满再改」；前沿（DAPO dynamic sampling、饱和数据论文）也是这个顺序。
+
+### J3. DAPO v2→v6 有梯度但仍 reward hacking（对话崩）
+- **现象**：EOS/clip 修好后，`grad_norm` 常非零、`reward≈0.9`；ckpt 对话却是热感糊墙 / bebe 复读 / 人称翻转（「我是鸡巴」「吸你奶」），**不如 `sft-merged` / 上板 SFT**。
+- **原因**：
+  1. DAPO 只保证「组内有分差才有更新」，**不保证目标正确**；可刷的 rubric → 学刷分。
+  2. v2 heat 连续分过大 → Stay/warm 复读；v3 打 Stay → heat/pressure 模板；v4 模板袋漏掉 `warmth spreading` 等变体，软问仍 ~0.93；v5 压掉热糊墙后改 bebe/please 糊墙；v6 加 POV 硬失败后人称略好，owns/AI 仍差，后期又见 `grad_norm=0`。
+  3. **误解**：以为「多生成的 assistant 数据」会被 DAPO 吃掉——GRPO/DAPO **只吃 prompt、现场再采样**，不会直接用已生成回复。
+- **修（转向）**：停 `dapo_full_v6`；板上继续用 SFT；用 gold/contrast/合成复读组 **5000 DPO 对**（反复读偏好），从 `sft-merged` 跑 `dpo_antirep_v1`（`train_v12_dpo_torch.py`）。
+- **教训**：开放对话先确认奖励对照集「好≥0.75 / 坏≤0.25」再开 DAPO；对话质量以烟雾测为准，不以 heldout mean；要吃多生成回复 → **DPO/离线偏好**，不是再堆 DAPO steps。细节见 `docs/V15_DAPO_ZERO_GRAD.md`（v4–v6 + DPO 段）。
+
+### J4. 想降 SFT 复读又不想毁质量
+- **现象**：上板 / `sft-merged` 对话比 DAPO 好，但复读偏高。
+- **做法优先级**：① 推理 `repetition_penalty` / `no_repeat_ngram`；② 洗 SFT 数据去模板；③ **反复读 DPO**（chosen=通顺，rejected=复读）；④ 奖励真拉开后再短跑 DAPO。
+- **教训**：别用饱和 checklist DAPO「治复读」——会换成另一种套话。

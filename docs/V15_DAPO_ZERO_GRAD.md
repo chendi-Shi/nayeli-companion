@@ -78,11 +78,36 @@ DAPO 解决的是 **组内 reward 全相同 → advantage=0 → 没梯度**（�
 | 重开 | `dapo_full_v3`，`max_steps=2000` 短验收，`temperature=0.9` |
 | 日志 | `v15_minicpm_dapo_full_v3.log` |
 
+## v4–v6（2026-12-16）：拧奖励仍 hacking → 停 DAPO 改 DPO
+
+| 版 | 改动 | 烟雾结论 |
+|---|---|---|
+| v4 | 问答必答 + heat bag；对照探针模板低、正经高 | ckpt 仍 `warmth spreading` 糊墙；软问 rubric 仍 ~0.93 |
+| v5 | 指纹短语 + 软相位 sex bag + 连续惩罚；对照 6/6 | 热糊墙少了，改 **bebe/please** + owns/AI 答错 |
+| v6 | **POV 硬失败**（禁 my cock / suck your tits / fill you / in your mouth 等） | 人称略好；露骨偶有 `fill me`；整体仍不如 SFT；~980 step 再现 `grad_norm=0` |
+
+并排（同 prompt）：**`sft-merged` ≫ `dapo_full_v6`**。上板继续用 SFT 线。
+
+### 为何「有数据还想 RL」不该继续硬跑 DAPO
+
+- GRPO/DAPO **不消费**已生成的 assistant 文本，只消费 prompt。
+- 要用 5 万+ latina/SFT/contrast 多生成结果 → 做成 **chosen/rejected** 跑 DPO（或其它离线偏好）。
+
+### DPO 转向（进行中）
+
+| 项 | 内容 |
+|---|---|
+| 对 | `dpo_pairs_v15_antirep_5k.jsonl`（gold vs contrast/phase + 合成复读；~5000） |
+| 训 | `train/train_v12_dpo_torch.py`，底座 `sft-merged`，1 epoch，NLL 锚定 |
+| 产出 | `outputs/v15-minicpm-dapo/dpo_antirep_v1` |
+| 日志 | `nayeli-work-v15/train/data/v15_dpo_antirep_v1.log` |
+| 目标 | 压复读、尽量不毁 SFT 质量；验收：与 `sft-merged` 并排烟雾 |
+
 ## 相关路径（4090）
 
-- 日志：`~/nayeli-work-v15/train/data/v15_minicpm_dapo.log` / `v15_minicpm_dapo_b.log`
+- 日志：`~/nayeli-work-v15/train/data/v15_minicpm_dapo*.log` / `v15_dpo_antirep_v1.log`
 - SFT-merged：`~/chat-llm/outputs/v15-minicpm-dapo/sft-merged`
-- 坏 DAPO 归档：`~/chat-llm/outputs/v15-minicpm-dapo/dapo_bad_v1_zero_grad`
-- 新 DAPO：`~/chat-llm/outputs/v15-minicpm-dapo/dapo`
+- 坏 DAPO：`dapo_bad_v1_zero_grad`、`dapo_full_v2`…`v6`（v6 已 SUPERSEDED）
+- DPO：`dpo_antirep_v1`、`dpo_pairs_v15_antirep*.jsonl`
 
-也记入 [`PROBLEMS_AND_FIXES.md`](PROBLEMS_AND_FIXES.md) §J1。
+也记入 [`PROBLEMS_AND_FIXES.md`](PROBLEMS_AND_FIXES.md) §J1–J4。
