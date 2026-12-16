@@ -263,5 +263,6 @@
 ### J1. DAPO「跑完了」但 loss/grad 全 0
 - **现象**：SFT ~54 min 正常；DAPO 200 step ~9 min 结束；`loss=0`、`grad_norm=0`、`clipped_ratio≈1`；heldout reward 几乎不变。
 - **原因**：MiniCPM 停词是 `<|im_end|>`，TRL `mask_truncated_completions` 只认 tokenizer 的 `</s>` → 生成顶满或停在 im_end 都被当成 truncated → 整段 mask → 无梯度。
-- **修**：`train/train_v15_grpo_torch.py` 里 `align_chat_eos` + clip 预检；坏跑归档后按 B 配置重跑（`max_completion=256`、`max_steps=500`、`G=8`、`gas=8`）。预检 `clipped_ratio=0.000`。
+- **修**：`train/train_v15_grpo_torch.py` 里 `align_chat_eos` + clip 预检；坏跑归档后按 B 配置重跑（`max_completion=256`、`max_steps=500`、`G=8`、`gas=8`）。预检 `clipped_ratio=0.000`；训中 `clipped_ratio=0`、有 `entropy`、偶发非零 `grad_norm`。
+- **残留**：SFT 后 rubric 常顶满（`reward=1`，组内 std=0）→ 多数 step 仍合法零梯度；要再拧奖励区分度，不是再加长 steps。
 - **教训**：开了 `mask_truncated_completions` 必须先确认 **generate 停词 == TRL truncate 判定**；`ALL DONE` ≠ 学到了东西，先看 `grad_norm` / `clipped_ratio`。`G` 与 `generation_batch_size`（≈bs×gas）必须整除。

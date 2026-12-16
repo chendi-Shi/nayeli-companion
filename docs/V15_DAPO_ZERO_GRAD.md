@@ -41,7 +41,13 @@ TRL 1.12 在 `mask_truncated_completions=True`（DAPO 默认打开）时：
 
 - `[eos] aligned chat_end=<|im_end|> ...`
 - `[clip-preflight] clipped_ratio` 明显低于 0.35（B 跑实测 **0.000**，mean_len≈14）
-- 训练中 `grad_norm` 非零、`clipped_ratio` 低、`mean_terminated_length` > 0
+- 训练中 `clipped_ratio=0`、`mean_terminated_length≈12–16`、`entropy≈1.x`（不再是 0）
+
+### B 跑中的第二现象（EOS 修好后）
+
+- 多数 step 仍 `grad_norm=0`，因为 **rubric 已顶满**：`reward≈1` 且 `frac_reward_zero_std=1` → 组内无相对优势，GRPO 合法地给出零梯度。
+- 偶发有方差时会出现非零梯度（例：`grad_norm=2.19`，`reward_std>0`）。
+- 下一步若要认真 RL：加硬负例 / 更细 rubric / 对比偏好，而不是再加长 steps。
 
 ## 相关路径（4090）
 
