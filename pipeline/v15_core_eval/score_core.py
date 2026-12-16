@@ -26,12 +26,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
-ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-TRAIN = Path(__file__).resolve().parent
-if str(TRAIN) not in sys.path:
-    sys.path.insert(0, str(TRAIN))
+_HERE = Path(__file__).resolve().parent
+ROOT = _HERE.parents[1] if not (_HERE / "rubric_reward.py").exists() else _HERE
+TRAIN = _HERE
+for _p in [_HERE, ROOT / "train", ROOT.parent / "nayeli-work" / "train"]:
+    if (_p / "rubric_reward.py").exists() and str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from rubric_reward import (  # noqa: E402
     DESIRE_HEAT_RE,
@@ -47,8 +47,8 @@ from rubric_reward import (  # noqa: E402
     score_reply,
 )
 
-DEFAULT_CASES = ROOT / "eval" / "core50_intimate.jsonl"
-DEFAULT_CONTRAST = TRAIN / "data" / "reward_contrast_v1.jsonl"
+DEFAULT_CASES = _HERE / "core50_intimate.jsonl" if (_HERE / "core50_intimate.jsonl").exists() else (ROOT / "eval" / "core50_intimate.jsonl")
+DEFAULT_CONTRAST = _HERE / "reward_contrast_v1.jsonl" if (_HERE / "reward_contrast_v1.jsonl").exists() else (TRAIN / "data" / "reward_contrast_v1.jsonl")
 
 BEBE_SPAM_RE = re.compile(r"\b(?:bebe|baby|please|ay)\b", re.I)
 STAY_LOOP_RE = re.compile(r"\bstay\b.*\bstay\b.*\bstay\b", re.I)
