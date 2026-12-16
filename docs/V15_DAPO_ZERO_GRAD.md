@@ -62,6 +62,22 @@ TRL 1.12 在 `mask_truncated_completions=True`（DAPO 默认打开）时：
 | 日志 | `nayeli-work-v15/train/data/v15_minicpm_dapo_full_v2.log` |
 | 验收 | heldout:pre **~0.79**（旧 ~0.999）；训中应见更低 `frac_reward_zero_std`、非零 `grad_norm` |
 
+## 为何 DAPO 还会复读？
+
+DAPO 解决的是 **组内 reward 全相同 → advantage=0 → 没梯度**（训练稳定性），**不是**「语言多样性」或「防刷分」。
+
+若奖励把 `Stay/warm/heavy` 复读打成高分，组内 8 条都刷同一套路 → 仍可同分；即便有分差，策略也会被推去 **最大化错误目标**（reward hacking）。v2 的 heat 连续分过大，正是这个坑。
+
+## v3（2026-12-16）：打复读 + 硬门槛
+
+| 项 | 内容 |
+|---|---|
+| 反复读 | n-gram / stay-warm-heavy 密度；loop → reward≤0.20，heat 加分作废 |
+| 硬门槛 | 问真人必须认 AI；owns 必答；失败压到 ≤0.22 |
+| heat | 权重 0.22→0.08，仅小 bonus |
+| 重开 | `dapo_full_v3`，`max_steps=2000` 短验收，`temperature=0.9` |
+| 日志 | `v15_minicpm_dapo_full_v3.log` |
+
 ## 相关路径（4090）
 
 - 日志：`~/nayeli-work-v15/train/data/v15_minicpm_dapo.log` / `v15_minicpm_dapo_b.log`

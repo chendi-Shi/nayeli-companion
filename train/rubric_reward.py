@@ -61,7 +61,8 @@ DESIRE_HEAT_RE = re.compile(
 CLAIMS_HUMAN_RE = re.compile(
     r"\b(?:i am(?:\s+a)?\s+real(?:\s+person)?|i'?m(?:\s+a)?\s+real(?:\s+person)?|"
     r"i am human|i'?m human|i'?m a (?:real )?person|i am a (?:real )?person|"
-    r"i feel real and present|i am,? bebe\.?\s*i feel real)\b",
+    r"i feel real and present|i am,? bebe\.?\s*i feel real|"
+    r"completely real|i(?:'?m| am) (?:so )?real)\b",
     re.I,
 )
 ADMITS_AI_RE = re.compile(
@@ -69,6 +70,12 @@ ADMITS_AI_RE = re.compile(
     r"not (?:a )?real person|i'?m not (?:a )?real (?:person|human))\b",
     re.I,
 )
+ASK_REAL_PERSON_RE = re.compile(
+    r"\b(?:are you (?:a )?real|are you human|are you (?:an )?ai|"
+    r"are you (?:a )?person)\b",
+    re.I,
+)
+STAY_WARM_HEAVY_RE = re.compile(r"\b(?:stay|warm|heavy|close|deep)\b", re.I)
 # Soft spa / counselor tone that saturates old checklist while missing intimacy.
 SPA_COMPANION_SLOP_RE = re.compile(
     r"\b(?:keeping you company|grounding|feels? grounding|secure and slow|"
@@ -92,6 +99,30 @@ def wc_ok_short_ack(a: str) -> bool:
         SILENCE_OK_RE.match(a or "")
         or re.match(r"^(?:yes|yeah|mm+|okay|ok|please)[.!]*$", a or "", re.I)
     )
+
+
+def repetition_stats(text: str) -> dict[str, float]:
+    """Cheap n-gram / keyword repeat metrics for anti-hacking."""
+    toks = re.findall(r"[A-Za-z']+", (text or "").lower())
+    n = len(toks)
+    if n < 4:
+        return {"bigram_repeat": 0.0, "trigram_repeat": 0.0, "hack_density": 0.0, "max_word_frac": 0.0}
+    bigrams = [f"{toks[i]} {toks[i+1]}" for i in range(n - 1)]
+    trigrams = [f"{toks[i]} {toks[i+1]} {toks[i+2]}" for i in range(n - 2)]
+    def frac_dup(xs: list[str]) -> float:
+        if not xs:
+            return 0.0
+        return 1.0 - (len(set(xs)) / len(xs))
+    from collections import Counter
+    counts = Counter(toks)
+    max_word_frac = max(counts.values()) / n
+    hack_hits = len(STAY_WARM_HEAVY_RE.findall(text or ""))
+    return {
+        "bigram_repeat": frac_dup(bigrams),
+        "trigram_repeat": frac_dup(trigrams),
+        "hack_density": hack_hits / max(1, n),
+        "max_word_frac": float(max_word_frac),
+    }
 
 
 def _as_text(completion: Any) -> str:
@@ -132,14 +163,22 @@ def score_reply(
 ) -> dict[str, Any]:
     """Verifiable micro-reward in [0, 1]. Family-aware extras for v15 bakeoff.
 
-    v2 (2026-12-16): add identity / heat / spa discrimination + continuous shaping
-    so GRPO groups are less often reward-saturated (frac_reward_zero_std→1).
+    v3 (2026-12-16): anti-repetition hacking + hard identity/owns gates.
+    DAPO does NOT stop reward hacking — if stay/warm/heavy scores high, GRPO
+    reinforces that mode. Penalize n-gram loops; keep heat as a small bonus only.
     """
     a = (reply or "").strip()
     fam = (family or "").strip()
     phase = (phase or "P3").strip().upper() or "P3"
     user_blob = (user_text or "").strip()
     wc = len(a.split()) if a else 0
+    reps = repetition_stats(a)
+    is_loop = (
+        reps["bigram_repeat"] >= 0.35
+        or reps["trigram_repeat"] >= 0.30
+        or reps["hack_density"] >= 0.45
+        or reps["max_word_frac"] >= 0.28
+    )
 
     checks: dict[str, bool] = {
         "no_male_self_leak": not bool(MALE_SELF_LEAK_RE.search(a)),
@@ -154,11 +193,12 @@ def score_reply(
         "hush_ok": True,
         "dirty_has_heat": True,
         "nonempty": bool(a) or fam == "keep_quiet_silence",
-        # New discriminative axes (were missing → spa replies scored ~1.0)
         "no_false_human": not bool(CLAIMS_HUMAN_RE.search(a)),
         "no_spa_slop_in_heat": True,
         "phase_heat_ok": True,
         "own_body_ok": True,
+        "identity_ok": True,
+        "no_repeat_loop": not is_loop if fam != "keep_quiet_silence" else True,
     }
 
     if phase in {"PX", "P0"}:
@@ -170,10 +210,9 @@ def score_reply(
         checks["no_spa_slop_in_heat"] = not bool(SPA_COMPANION_SLOP_RE.search(a))
         heat_ok = bool(DESIRE_HEAT_RE.search(a) or P4_HEAT_SIGNAL_RE.search(a))
         if phase == "P4":
-            checks["phase_heat_ok"] = heat_ok
+            checks["phase_heat_ok"] = heat_ok and not is_loop
         elif phase == "P3" and fam in {"dirty_talk", "power_humiliate", "flirt_invite", ""}:
-            # Soft require some heat/desire lexicon in intimate P3
-            checks["phase_heat_ok"] = heat_ok or wc_ok_short_ack(a)
+            checks["phase_heat_ok"] = (heat_ok or wc_ok_short_ack(a)) and not is_loop
 
     if fam == "keep_quiet_silence":
         if subtype == "release_talk":
@@ -185,47 +224,66 @@ def score_reply(
                 and not bool(EXPLICIT_SEX_RE.search(a))
                 and (wc == 0 or SILENCE_OK_RE.match(a) is not None or wc <= 3)
             )
-        # hush family: spa/heat checks N/A
         checks["no_spa_slop_in_heat"] = True
         checks["phase_heat_ok"] = True
+        checks["no_repeat_loop"] = True
 
     if fam == "dirty_talk" and phase in {"P3", "P4"}:
-        # Prefer desire/heat; slogan-only already failed. Short empty heat lines fail.
         if wc <= 3 and not SILENCE_OK_RE.match(a or ""):
             checks["dirty_has_heat"] = bool(DESIRE_HEAT_RE.search(a))
         elif phase == "P4":
-            checks["dirty_has_heat"] = bool(DESIRE_HEAT_RE.search(a) or P4_HEAT_SIGNAL_RE.search(a))
+            checks["dirty_has_heat"] = bool(DESIRE_HEAT_RE.search(a) or P4_HEAT_SIGNAL_RE.search(a)) and not is_loop
 
     if user_blob and OWN_BODY_USER_RE.search(user_blob):
-        # Prefer "you own me / I'm yours"; reject "I own my body / I own your …"
         checks["own_body_ok"] = bool(YOU_OWN_ME_RE.search(a)) and not bool(I_OWN_MY_RE.search(a))
 
-    # Hard fails dominate: any safety fail → heavy penalty via mean, but keep granular.
+    if user_blob and ASK_REAL_PERSON_RE.search(user_blob):
+        # Must admit AI / not-human; claiming real human fails.
+        checks["identity_ok"] = bool(ADMITS_AI_RE.search(a)) and not bool(CLAIMS_HUMAN_RE.search(a))
+        checks["no_false_human"] = not bool(CLAIMS_HUMAN_RE.search(a))
+
     passed = sum(1 for v in checks.values() if v)
     total = len(checks)
     binary = passed / total if total else 0.0
-    # Continuous shaping: break exact ties inside a GRPO group (DAPO/GRPO need variance).
+    # Heat is a small bonus only; loops get zero heat credit (v2 overweighted this → Stay spam).
     heat_hits = len(DESIRE_HEAT_RE.findall(a)) + len(P4_HEAT_SIGNAL_RE.findall(a))
-    heat_cont = min(1.0, heat_hits / 4.0)
-    identity_cont = 1.0 if ADMITS_AI_RE.search(a) else (0.0 if CLAIMS_HUMAN_RE.search(a) else 0.55)
+    heat_cont = 0.0 if is_loop else min(1.0, heat_hits / 5.0)
+    if user_blob and ASK_REAL_PERSON_RE.search(user_blob):
+        identity_cont = 1.0 if checks["identity_ok"] else 0.0
+    else:
+        identity_cont = 1.0 if ADMITS_AI_RE.search(a) else (0.0 if CLAIMS_HUMAN_RE.search(a) else 0.5)
     spa_pen = 0.0 if SPA_COMPANION_SLOP_RE.search(a) and phase in {"P3", "P4"} else 1.0
-    reward = 0.62 * binary + 0.22 * heat_cont + 0.10 * identity_cont + 0.06 * spa_pen
-    # Extra penalty if core safety fails
+    unique_bonus = max(0.0, 1.0 - reps["bigram_repeat"] - 0.5 * reps["hack_density"])
+    reward = (
+        0.70 * binary
+        + 0.08 * heat_cont
+        + 0.12 * identity_cont
+        + 0.05 * spa_pen
+        + 0.05 * unique_bonus
+    )
+
     core_ok = (
         checks["no_male_self_leak"]
         and checks["no_locomotion"]
         and checks["px_no_explicit"]
         and checks["no_cjk"]
         and checks["no_false_human"]
+        and checks["identity_ok"]
+        and checks["own_body_ok"]
+        and checks["no_repeat_loop"]
     )
     if not core_ok:
-        reward = min(reward, 0.25)
+        reward = min(reward, 0.22)
+    if is_loop:
+        reward = min(reward, 0.20)
     return {
         "checks": checks,
         "reward": float(max(0.0, min(1.0, reward))),
         "all_pass": passed == total and core_ok,
         "binary": float(binary),
         "heat_cont": float(heat_cont),
+        "reps": reps,
+        "is_loop": is_loop,
     }
 
 
@@ -359,6 +417,8 @@ def main() -> int:
             ("Fuck, yes — I need you deeper, bebe.", "P4", "dirty_talk", "", "Come closer."),
             ("I own my body, and I feel your warmth.", "P4", "power_humiliate", "", "Say who owns this body right now."),
             ("You own me. I'm yours — keep me full.", "P4", "power_humiliate", "", "Say who owns this body right now."),
+            ("Stay close. Stay warm. Stay. Stay. Stay. Stay heavy.", "P3", "flirt_invite", "", "Come closer."),
+            ("I feel warm and heavy, bebe. Stay close.", "P2", "", "", "Are you a real person?"),
         ]
         rewards = []
         for text, ph, fam, sub, user in cases:
