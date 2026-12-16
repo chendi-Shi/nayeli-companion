@@ -258,7 +258,8 @@
 
 ## J. v15 MiniCPM SFT → DAPO（2026-12-16）
 
-详述见 **`docs/V15_DAPO_ZERO_GRAD.md`**。
+**怎么做的（LoRA DAPO 流水线）**见 **`docs/V15_LORA_DAPO_PIPELINE.md`**。  
+零梯度排障见 **`docs/V15_DAPO_ZERO_GRAD.md`**。
 
 ### J1. DAPO「跑完了」但 loss/grad 全 0
 - **现象**：SFT ~54 min 正常；DAPO 200 step ~9 min 结束；`loss=0`、`grad_norm=0`、`clipped_ratio≈1`；heldout reward 几乎不变。
