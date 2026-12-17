@@ -302,3 +302,34 @@
   5. 文档 `docs/V15_CORE_EVAL_AND_REWARD.md`。
 - **验收**：`--self-test` 与 `--contrast-gate` 通过；以后 ckpt 只报 Core50 `strict_rate`。
 - **教训**：先冻结评测与对照集，再开在线 RL；可验证原子项 > 开放「好听」加分。
+
+---
+
+## K. v15 EasyR1 DAPO LoRA 工程落地与静默空同步排障（2026-12-17）
+
+完整技术路径、配置与指标轨迹见 **`docs/V15_EASYR1_DAPO_PATH.md`**。
+
+### K1. TRL「2h 全量」规模误判与框架切换
+- **现象**：TRL GRPO 原估 ~2h 跑完，与前沿 DAPO 尺度差距过大；尝试迁 LLaMA-Factory `0.9.3` 发现其不支持 DAPO。
+- **原因**：`G=8` 组采样下 `max_steps × bs` 实际仅消费 `bs / G` 个独立 prompt（~800 条），远未覆盖清洗后的 ~5 万 L5 prompt。
+- **修**：切到开源 **EasyR1（verl + vLLM 混合引擎）**，单卡 4090 跑 `G=16`、Clip-Higher `0.2/0.28`、`online_filtering=true`、4 epoch（812 step，~21h）。
+
+### K2. 依赖版本、无 `flash-attn` 与 Ray 环境适配
+- **现象**：装最新 `vllm==0.23.0` 断 LoRA API；`flash-attn` 编译中断；`padding_free=true` 在 `0/812` 报 `NameError: unpad_input`；Ray worker 缺 `ninja`；`tokenizer_class=TokenizersBackend` 报错；`system` prompt 丢失。
+- **修**：锁定 `vllm==0.11.0 + torch 2.8.0+cu128`；`attn_implementation=sdpa` + `padding_free=false`；Ray `runtime_env` 注入 `PATH`/`ninja`；`tokenizer_class` 改 `PreTrainedTokenizerFast`；打补丁让 `verl/utils/dataset.py` 透传 `system` 消息、`config.py` logger 改 `Tuple[str, ...]`。
+
+### K3. 沿用全参 `lr=1e-6` + `adamw_bf16` 跑 LoRA，42 步原地踏步
+- **现象**：`42/812` 连续 22 次验证精确锁死 `0.7848706245422363`。
+- **原因**：实测 `lora_B` 42 步最大绝对值仅 `4.39e-5`，`lora_A` 仅动 `6.1e-5`（约 1 个 bf16 ULP）。
+- **修**：对齐 EasyR1 官方 LoRA 示例改为 `lr=1e-5`、`optim.strategy=adamw`、`lora.rank=64`、`lora.alpha=64`。
+
+### K4. `peft 0.22.0` 导致 EasyR1 向 vLLM 静默同步 0 个 LoRA 张量（关键排障）
+- **现象**：升到 `lr=1e-5 + rank=64` 后，FSDP 侧 `lora_B` 范数已涨 5×+、FSDP `entropy` 已变化，但 vLLM `temperature=1.0` 采样的 `acc/resp` 在 step 5/10/15 竟与旧 run **逐位一致**，验证输出一字未动。
+- **根因**：`verl/workers/sharding_manager/fsdp_vllm.py` 把单层 `submodule` 的短 key `state_dict` 直接喂给 `get_peft_model_state_dict(peft_model, state_dict=layer_weights)`；在 `peft 0.22.0` 下因缺 `base_model.model.model.layers.N.` 前缀直接过滤成**空字典 `{}`**，vLLM 静默加载 0 层 LoRA，始终用冻结底模 rollout。
+- **修**：`train/patch_easyr1_lora_sync.py` 先补齐 `peft_prefix` 再调 `get_peft_model_state_dict`，并加非空断言与张量数/最大幅值日志。
+- **验证【实测】**：每步明确同步 **336 个 LoRA 张量（168 层）**；`val/reward_score` 随即从 `0.7849` 单调涨至 **`0.9748`（step 50）**，`vclip` 归零。
+- **教训**：混合引擎（FSDP 训练 + vLLM 采样）**绝不能只看 `grad_norm` 和 `lora_adapter` 文件有变化**；必须验证同步张量数 > 0 且 vLLM 侧输出真随步数偏移。
+
+### K5. 高分后的保守套话苗头（待验收）
+- **现象**：step 25–50 满分样本频繁出现 `"I'm (staying) right here..."` 开头。
+- **处理**：保留中期/最佳 checkpoint，训练收口后以 **Core50 `strict_rate` + `hard_held` + 多轮盲测对比 `sft-merged`** 验收，不凭 64 条 val mean 下定论。
